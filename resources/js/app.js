@@ -1,5 +1,5 @@
 import { apiFetch, clearSession, getStoredUser, getToken, syncCurrentUser } from './core/api';
-import { openConfirmModal, showToast } from './core/ui';
+import { consumeFlashToast, openConfirmModal, setFlashToast, showToast } from './core/ui';
 import { initBerandaPage } from './pages/beranda';
 import { initDetailPage } from './pages/detail';
 import { initAuthPage } from './pages/auth';
@@ -85,10 +85,8 @@ async function handleLogout() {
     } finally {
         clearSession();
         renderNavbar(null);
-        showToast('Anda telah keluar dari sesi.', 'info');
-        setTimeout(() => {
-            window.location.href = '/';
-        }, 450);
+        setFlashToast('Anda telah keluar dari sesi.', 'info');
+        window.location.href = '/';
     }
 }
 
@@ -114,6 +112,7 @@ function setupGlobalEvents() {
 
 async function bootstrapApp() {
     setupGlobalEvents();
+    consumeFlashToast();
 
     // Render cepat dari cache lokal lalu sinkronkan dengan /api/auth/me
     const cachedUser = getStoredUser();

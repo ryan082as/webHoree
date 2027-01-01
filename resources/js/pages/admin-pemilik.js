@@ -5,6 +5,7 @@ import {
     debounce,
     escapeHTML,
     openConfirmModal,
+    setFlashToast,
     showFieldErrors,
     showToast,
 } from '../core/ui';
@@ -18,12 +19,12 @@ export function initAdminPemilikPage(currentUser) {
 
     // Route guard: khusus Admin
     if (!currentUser) {
-        showToast('Silakan masuk sebagai Admin terlebih dahulu.', 'error');
+        setFlashToast('Silakan masuk sebagai Admin terlebih dahulu.', 'error');
         window.location.href = '/login';
         return;
     }
     if (currentUser.role !== 'admin') {
-        showToast('Halaman Kelola Pemilik UMKM hanya dapat diakses oleh Admin.', 'error');
+        setFlashToast('Halaman Kelola Pemilik UMKM hanya dapat diakses oleh Admin.', 'error');
         window.location.href = '/';
         return;
     }

@@ -8,6 +8,7 @@ import {
     formatRupiah,
     openConfirmModal,
     renderStarsHTML,
+    setFlashToast,
     showFieldErrors,
     showToast,
 } from '../core/ui';
@@ -21,12 +22,12 @@ export function initKelolaPage(currentUser) {
 
     // Route guard: khusus Pemilik UMKM
     if (!currentUser) {
-        showToast('Silakan masuk sebagai Pemilik UMKM terlebih dahulu.', 'error');
+        setFlashToast('Silakan masuk sebagai Pemilik UMKM terlebih dahulu.', 'error');
         window.location.href = '/login';
         return;
     }
     if (currentUser.role !== 'pemilik_umkm') {
-        showToast('Halaman Kelola Toko hanya dapat diakses oleh akun Pemilik UMKM.', 'error');
+        setFlashToast('Halaman Kelola Toko hanya dapat diakses oleh akun Pemilik UMKM.', 'error');
         window.location.href = '/';
         return;
     }
@@ -623,8 +624,9 @@ export function initKelolaPage(currentUser) {
                 method: 'POST',
                 body: JSON.stringify({ teks_pesan: teks }),
             });
+            if (input) input.value = '';
             showToast(res.message || 'Balasan berhasil dikirim.', 'success');
-            fetchOwnerUlasan({ reset: true });
+            await fetchOwnerUlasan({ reset: true });
         } catch (err) {
             showToast(err.message || 'Gagal mengirim balasan.', 'error');
         } finally {

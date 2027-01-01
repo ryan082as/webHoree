@@ -58,6 +58,30 @@ export function showToast(message, type = 'success') {
     setTimeout(remove, 4200);
 }
 
+const FLASH_TOAST_KEY = 'petarasa_flash_toast';
+
+export function setFlashToast(message, type = 'info') {
+    try {
+        sessionStorage.setItem(FLASH_TOAST_KEY, JSON.stringify({ message, type }));
+    } catch {
+        // Abaikan jika sessionStorage tidak tersedia
+    }
+}
+
+export function consumeFlashToast() {
+    try {
+        const raw = sessionStorage.getItem(FLASH_TOAST_KEY);
+        if (!raw) return;
+        sessionStorage.removeItem(FLASH_TOAST_KEY);
+        const parsed = JSON.parse(raw);
+        if (parsed?.message) {
+            showToast(parsed.message, parsed.type || 'info');
+        }
+    } catch {
+        // Abaikan galat parsing
+    }
+}
+
 /**
  * Modal konfirmasi Neo-Brutalism pengganti window.confirm().
  */
