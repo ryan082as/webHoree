@@ -2,11 +2,198 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
-@source "../**/*.blade.php";
-@source "../**/*.js";
-@source "../**/*.vue";
+@source '../**/*.blade.php';
+@source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --color-neo-bg: #E4E6E8;
+    --color-neo-card: #F4F4F4;
+    --color-neo-surface: #ECEEEF;
+    --color-neo-ink: #111111;
+    --color-neo-muted: #5C6166;
+    --color-neo-mint: #52B79B;
+    --color-neo-mint-dark: #3D987F;
+    --color-neo-mint-soft: #DCFCE7;
+    --color-neo-danger: #DC2626;
+    --color-neo-danger-bg: #FEE2E2;
+}
+
+@layer base {
+    html,
+    body {
+        background-color: var(--color-neo-bg);
+        color: var(--color-neo-ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+.neo-card {
+    background-color: var(--color-neo-card);
+    border: 2px solid var(--color-neo-ink);
+    box-shadow: 4px 4px 0 0 var(--color-neo-ink);
+}
+
+.neo-card-sm {
+    background-color: var(--color-neo-card);
+    border: 2px solid var(--color-neo-ink);
+    box-shadow: 3px 3px 0 0 var(--color-neo-ink);
+}
+
+.neo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 2px solid var(--color-neo-ink);
+    box-shadow: 3px 3px 0 0 var(--color-neo-ink);
+    padding: 0.55rem 0.95rem;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.neo-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 var(--color-neo-ink);
+}
+
+.neo-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 var(--color-neo-ink);
+}
+
+.neo-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.neo-btn-primary {
+    background-color: var(--color-neo-mint);
+    color: var(--color-neo-ink);
+}
+
+.neo-btn-primary:hover:not(:disabled) {
+    background-color: #46a88c;
+}
+
+.neo-btn-outline {
+    background-color: var(--color-neo-card);
+    color: var(--color-neo-ink);
+}
+
+.neo-btn-outline:hover:not(:disabled) {
+    background-color: #FFFFFF;
+}
+
+.neo-btn-danger {
+    background-color: var(--color-neo-danger-bg);
+    color: #991B1B;
+}
+
+.neo-btn-danger:hover:not(:disabled) {
+    background-color: #fecaca;
+}
+
+.neo-btn-dark {
+    background-color: var(--color-neo-ink);
+    color: #FFFFFF;
+}
+
+.neo-input {
+    width: 100%;
+    background-color: #FFFFFF;
+    border: 2px solid var(--color-neo-ink);
+    padding: 0.6rem 0.85rem;
+    font-size: 0.9rem;
+    color: var(--color-neo-ink);
+    outline: none;
+    transition: box-shadow 0.12s ease;
+}
+
+.neo-input:focus {
+    box-shadow: 3px 3px 0 0 var(--color-neo-mint);
+}
+
+.neo-input-error {
+    border-color: var(--color-neo-danger) !important;
+    background-color: #FEF2F2;
+}
+
+.neo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.42rem 0.78rem;
+    border: 2px solid var(--color-neo-ink);
+    background-color: var(--color-neo-card);
+    color: var(--color-neo-ink);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.12s ease;
+}
+
+.neo-chip:hover {
+    background-color: #FFFFFF;
+}
+
+.neo-chip-active {
+    background-color: var(--color-neo-mint) !important;
+    font-weight: 900;
+    box-shadow: 2px 2px 0 0 var(--color-neo-ink);
+}
+
+.neo-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-neo-ink);
+    margin-bottom: 0.35rem;
+}
+
+.field-error {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #991B1B;
+    min-height: 0;
+}
+
+.neo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border: 1.5px solid var(--color-neo-ink);
+}
+
+.skeleton-pulse {
+    animation: neoPulse 1.4s ease-in-out infinite;
+    background-color: #D5D9DD;
+}
+
+@keyframes neoPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
 }
