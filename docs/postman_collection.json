@@ -1,0 +1,414 @@
+{
+  "info": {
+    "_postman_id": "a9c4b1e2-74d8-4f21-b865-91f2a701e84a",
+    "name": "petaRasa Web — Laravel 12 RESTful API",
+    "description": "Koleksi lengkap 25 endpoint RESTful API petaRasa (Petunjuk Pasti Kuliner Pilihan) untuk UAS Pemrograman Web Informatika UMM. Mencakup Autentikasi Laravel Sanctum (Bearer Token), Katalog Publik dengan Scroll Pagination, CRUD Ulasan Pengguna, Panel Kelola Toko Pemilik UMKM, serta Panel Kelola Pemilik UMKM Admin.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "bearer_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearer_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Autentikasi (Sanctum Bearer)",
+      "item": [
+        {
+          "name": "Register Pengguna Baru",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Raka Pratama\",\n  \"email\": \"raka.mahasiswa@petarasa.id\",\n  \"password\": \"petarasa123\",\n  \"password_confirmation\": \"petarasa123\"\n}"
+            },
+            "url": "{{base_url}}/auth/register"
+          }
+        },
+        {
+          "name": "Login (Simpan Token Otomatis)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('bearer_token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@petarasa.id\",\n  \"password\": \"petarasa123\"\n}"
+            },
+            "url": "{{base_url}}/auth/login",
+            "description": "Akun uji (password semua akun: petarasa123):\n- Admin: admin@petarasa.id\n- Pemilik UMKM: kontainer@petarasa.id | almeera@petarasa.id | cakcull@petarasa.id\n- Pengguna: mahasiswa@petarasa.id"
+          }
+        },
+        {
+          "name": "Profil Sesi Aktif (/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": "{{base_url}}/auth/me"
+          }
+        },
+        {
+          "name": "Logout (Revoke Token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": "{{base_url}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Publik — Beranda, Peta, Detail & Regulasi SOP",
+      "item": [
+        {
+          "name": "Daftar Gerai (Search, Filter, Sort, Scroll Pagination)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/gerai?per_page=6&page=1&sort=rating_desc",
+              "host": ["{{base_url}}"],
+              "path": ["gerai"],
+              "query": [
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "kategori", "value": "Makanan Berat", "disabled": true },
+                { "key": "is_buka", "value": "1", "disabled": true },
+                { "key": "sort", "value": "rating_desc" },
+                { "key": "per_page", "value": "6" },
+                { "key": "page", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Koordinat Peta Semua Gerai",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/gerai/peta"
+          }
+        },
+        {
+          "name": "Detail Gerai by ID",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/gerai/1"
+          }
+        },
+        {
+          "name": "Daftar Menu Gerai (Scroll Pagination)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/gerai/1/menus?per_page=8&page=1&sort=default",
+              "host": ["{{base_url}}"],
+              "path": ["gerai", "1", "menus"],
+              "query": [
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "sort", "value": "default" },
+                { "key": "per_page", "value": "8" },
+                { "key": "page", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar Ulasan Gerai + Balasan (Scroll Pagination)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/gerai/1/ulasan?per_page=5&page=1",
+              "host": ["{{base_url}}"],
+              "path": ["gerai", "1", "ulasan"],
+              "query": [
+                { "key": "rating", "value": "5", "disabled": true },
+                { "key": "per_page", "value": "5" },
+                { "key": "page", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Daftar Dokumen Regulasi & SOP",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/regulasi"
+          }
+        },
+        {
+          "name": "Detail Dokumen Regulasi by Slug",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/regulasi/halal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Pengguna — CRUD Ulasan (Role: pengguna)",
+      "item": [
+        {
+          "name": "Tambah Ulasan Baru (1 per Gerai)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating_bintang\": 5,\n  \"isi_ulasan\": \"Porsi lauk warteg sangat lengkap, bersih, dan ramah di kantong mahasiswa UMM.\"\n}"
+            },
+            "url": "{{base_url}}/gerai/2/ulasan"
+          }
+        },
+        {
+          "name": "Edit Ulasan Milik Sendiri",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating_bintang\": 4,\n  \"isi_ulasan\": \"Lauk enak dan cepat disajikan, sangat cocok untuk makan siang di sela kuliah.\"\n}"
+            },
+            "url": "{{base_url}}/ulasan/1"
+          }
+        },
+        {
+          "name": "Hapus Ulasan (Milik Sendiri / Pemilik Gerai)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/ulasan/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Pemilik UMKM — Kelola Toko (Role: pemilik_umkm)",
+      "item": [
+        {
+          "name": "Profil Gerai Milik Sendiri",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/pemilik/gerai"
+          }
+        },
+        {
+          "name": "Update Profil & Upload Foto Gerai (FormData + _method=PATCH)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "_method", "value": "PATCH", "type": "text" },
+                { "key": "nama_pemilik", "value": "Tim Pengelola Kontainer Cafe UMM", "type": "text" },
+                { "key": "kategori", "value": "Minuman & Kopi", "type": "text" },
+                { "key": "lokasi_kota", "value": "Jl. Raya Tlogomas No. 246, Kampus III UMM, Malang", "type": "text" },
+                { "key": "latitude", "value": "-7.9212000", "type": "text" },
+                { "key": "longitude", "value": "112.5993000", "type": "text" },
+                { "key": "tahun_berdiri", "value": "2023", "type": "text" },
+                { "key": "jam_buka", "value": "08:00", "type": "text" },
+                { "key": "jam_tutup", "value": "22:00", "type": "text" },
+                { "key": "sertifikat_halal", "value": "1", "type": "text" },
+                { "key": "izin_pirt_bpom", "value": "1", "type": "text" },
+                { "key": "terdaftar_online_food", "value": "1", "type": "text" },
+                { "key": "adopsi_qris", "value": "1", "type": "text" },
+                { "key": "foto", "type": "file", "src": "", "disabled": true }
+              ]
+            },
+            "url": "{{base_url}}/pemilik/gerai/1"
+          }
+        },
+        {
+          "name": "Toggle Status Operasional BUKA / TUTUP",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_buka\": false\n}"
+            },
+            "url": "{{base_url}}/pemilik/gerai/1/status"
+          }
+        },
+        {
+          "name": "Tambah Menu Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Es Kopi Susu Gula Aren UMM\",\n  \"deskripsi\": \"Espresso Arabika Dampit dengan susu segar dan gula aren asli.\",\n  \"harga\": 18000,\n  \"is_favorit\": true\n}"
+            },
+            "url": "{{base_url}}/pemilik/gerai/1/menus"
+          }
+        },
+        {
+          "name": "Edit Menu",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Es Kopi Susu Gula Aren UMM (Large)\",\n  \"deskripsi\": \"Espresso Arabika Dampit ukuran besar dengan susu segar.\",\n  \"harga\": 22000,\n  \"is_favorit\": true\n}"
+            },
+            "url": "{{base_url}}/pemilik/menus/1"
+          }
+        },
+        {
+          "name": "Hapus Menu",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/pemilik/menus/1"
+          }
+        },
+        {
+          "name": "Balas Ulasan Pelanggan (Balasan Resmi Gerai)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"teks_pesan\": \"Terima kasih atas ulasannya! Kami tunggu kedatangan berikutnya di gerai.\"\n}"
+            },
+            "url": "{{base_url}}/pemilik/ulasan/1/balasan"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Admin — Kelola Pemilik UMKM (Role: admin)",
+      "item": [
+        {
+          "name": "Daftar Pemilik UMKM (Search & Scroll Pagination)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/admin/pemilik-umkm?per_page=8&page=1",
+              "host": ["{{base_url}}"],
+              "path": ["admin", "pemilik-umkm"],
+              "query": [
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "per_page", "value": "8" },
+                { "key": "page", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah Pemilik UMKM (Hanya nama_umkm, email, password)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_umkm\": \"Warung Rawon Tlogomas\",\n  \"email\": \"rawontlogomas@petarasa.id\",\n  \"password\": \"petarasa123\"\n}"
+            },
+            "url": "{{base_url}}/admin/pemilik-umkm"
+          }
+        },
+        {
+          "name": "Edit Pemilik UMKM (Password Opsional)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama_umkm\": \"Warung Rawon Tlogomas Spesial\",\n  \"email\": \"rawontlogomas@petarasa.id\"\n}"
+            },
+            "url": "{{base_url}}/admin/pemilik-umkm/15"
+          }
+        },
+        {
+          "name": "Hapus Pemilik UMKM (Cascade Gerai, Menu, Ulasan)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{base_url}}/admin/pemilik-umkm/15"
+          }
+        }
+      ]
+    }
+  ]
+}
