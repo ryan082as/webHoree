@@ -21,9 +21,6 @@
             <div>
                 <span class="neo-badge bg-neo-mint mb-2">Administrator</span>
                 <h1 class="text-xl sm:text-2xl font-black uppercase tracking-tight">Kelola Pemilik UMKM</h1>
-                <p class="text-xs sm:text-sm text-neo-muted mt-1">
-                    Pengelolaan akun pemilik UMKM (Nama UMKM, Email, dan Kata Sandi).
-                </p>
             </div>
             <button type="button" id="btn-open-add-owner" class="neo-btn neo-btn-primary shrink-0">
                 + Tambah Pemilik UMKM
