@@ -17,7 +17,6 @@ Sistem menerapkan pemisahan tampilan dan hak akses berbasis tiga peran utama (*R
 a. **Pengguna (`pengguna`) dan Pengunjung Publik**
    - **Beranda (`/`):** Menampilkan katalog gerai UMKM kuliner secara publik (*read-only*) dilengkapi pencarian asinkron dengan jeda (*debounce*), filter kategori (`Semua`, `Makanan`, `Minuman`, `Makanan & Minuman`) dan status `Buka`, pengurutan (`A–Z`, `Z–A`, `Tertinggi`, `Terendah`), *scroll pagination* berbasis `IntersectionObserver`, tampilan peta interaktif (*OpenStreetMap/Leaflet*), dan informasi cuaca Malang secara *real-time* (*Open-Meteo*).
    - **Detail Gerai (`/gerai/{id}`):** Menyajikan profil usaha, peta lokasi mini, tab **Menu** dengan *scroll pagination*, pencarian, dan pengurutan harga, tab **Ulasan** dengan *scroll pagination*, filter bintang, serta balasan resmi pemilik gerai, dan tab **Rapor Audit** empat pilar kelayakan UMKM. Pengguna terautentikasi dapat membuat, menyunting, dan menghapus ulasannya sendiri (dibatasi satu ulasan per pengguna per gerai).
-   - **Regulasi & SOP (`/docs/{slug}`):** Menyediakan panduan praktis sertifikasi Halal, izin P-IRT, dan standar higiene sanitasi dapur kuliner.
 
 b. **Pemilik UMKM (`pemilik_umkm`)**
    - Mengakses **Beranda** serta **Detail Gerai** seperti pengguna umum.
@@ -38,7 +37,7 @@ Antarmuka petaRasa dibangun mengikuti *style guideline* **Neo-Brutalism** (latar
 ### 2.1. Arsitektur Aplikasi
 
 **Modular Architecture.** Proyek mengadopsi pendekatan monolitik modular dalam satu repositori Laravel 12 agar siap dijalankan secara langsung di lingkungan **Laragon**:
-- **Lapisan Routing & Controller (`app/Http/Controllers/Api/*`):** Menyediakan 25 endpoint RESTful di bawah prefiks `/api/...` yang terpisah dari *Blade shell controller* (`WebPageController`).
+- **Lapisan Routing & Controller (`app/Http/Controllers/Api/*`):** Menyediakan 23 endpoint RESTful di bawah prefiks `/api/...` yang terpisah dari *Blade shell controller* (`WebPageController`).
 - **Lapisan Validasi & Transformasi (`app/Http/Requests/*`, `app/Http/Resources/*`):** Setiap permintaan *write* divalidasi melalui kelas `FormRequest` terpisah dengan pesan galat berbahasa Indonesia, dan setiap respons diserialisasi secara konsisten melalui `JsonResource`.
 - **Lapisan Layanan Bisnis & Otorisasi (`app/Services/AssessmentService.php`, `app/Policies/*`, `app/Http/Middleware/CheckRole.php`):** Menangani kalkulasi skor kelayakan empat pilar, perlindungan peran, serta isolasi kepemilikan data antar-pengguna.
 - **Lapisan Frontend Asinkron (`resources/views/*`, `resources/js/core/*`, `resources/js/pages/*`):** Berinteraksi ke *backend* secara terpusat melalui klien `apiFetch` pada `resources/js/core/api.js` dengan injeksi otomatis *header* `Authorization: Bearer <token>`.
@@ -209,7 +208,7 @@ Spesifikasi lengkap, contoh *payload*, dan koleksi Postman siap impor tersedia p
 | Kelompok | Metode & Endpoint | Akses | Fungsi Utama |
 | :--- | :--- | :--- | :--- |
 | **Autentikasi** | `POST /api/auth/register` · `POST /api/auth/login` · `GET /api/auth/me` · `POST /api/auth/logout` | Publik / Bearer | Registrasi (`pengguna`), penerbitan *Bearer token*, cek sesi, & *revoke token* |
-| **Katalog Publik** | `GET /api/gerai` · `GET /api/gerai/peta` · `GET /api/gerai/{gerai}` · `GET /api/gerai/{gerai}/menus` · `GET /api/gerai/{gerai}/ulasan` · `GET /api/regulasi[/{slug}]` | Publik | Katalog gerai, peta koordinat, detail gerai, menu, ulasan + balasan, & SOP (*search, filter, sort, scroll pagination*) |
+| **Katalog Publik** | `GET /api/gerai` · `GET /api/gerai/peta` · `GET /api/gerai/{gerai}` · `GET /api/gerai/{gerai}/menus` · `GET /api/gerai/{gerai}/ulasan` | Publik | Katalog gerai, peta koordinat, detail gerai, menu, & ulasan + balasan (*search, filter, sort, scroll pagination*) |
 | **Ulasan Pengguna** | `POST /api/gerai/{gerai}/ulasan` · `PATCH /api/ulasan/{ulasan}` · `DELETE /api/ulasan/{ulasan}` | Bearer (`pengguna` / `pemilik_umkm`) | Tambah ulasan unik (1 per gerai), sunting ulasan sendiri, & hapus ulasan |
 | **Kelola Toko** | `GET /api/pemilik/gerai` · `PATCH /api/pemilik/gerai/{gerai}` · `PATCH /api/pemilik/gerai/{gerai}/status` · `POST /api/pemilik/gerai/{gerai}/menus` · `PATCH/DELETE /api/pemilik/menus/{menu}` · `POST /api/pemilik/ulasan/{ulasan}/balasan` | Bearer (`pemilik_umkm`) | Kelola profil & foto gerai (`_method=PATCH`), status `BUKA/TUTUP`, CRUD menu, & kirim balasan resmi |
 | **Kelola Pemilik** | `GET /api/admin/pemilik-umkm` · `POST /api/admin/pemilik-umkm` · `PATCH /api/admin/pemilik-umkm/{user}` · `DELETE /api/admin/pemilik-umkm/{user}` | Bearer (`admin`) | Manajemen akun pemilik UMKM (`nama_umkm`, `email`, `password`) secara atomik |
@@ -231,6 +230,6 @@ Pengujian dilakukan melalui dua lapisan verifikasi independen:
 
 Berdasarkan tahapan perancangan, implementasi, dan pengujian empiris terhadap aplikasi **petaRasa Web**, dapat disimpulkan beberapa hal berikut:
 
-a. Arsitektur basis data relasional 5 tabel pada MySQL 8.0 yang dipadukan dengan 25 *endpoint* Laravel 12 RESTful API, autentikasi Sanctum *Bearer Token*, *role middleware*, *Policy*, dan `FormRequest` telah memenuhi standar keamanan akses, validasi ketat, serta konsistensi respons *JSON* lintas kode status (`200`, `201`, `401`, `403`, `404`, `409`, `422`).
+a. Arsitektur basis data relasional 5 tabel pada MySQL 8.0 yang dipadukan dengan 23 *endpoint* Laravel 12 RESTful API, autentikasi Sanctum *Bearer Token*, *role middleware*, *Policy*, dan `FormRequest` telah memenuhi standar keamanan akses, validasi ketat, serta konsistensi respons *JSON* lintas kode status (`200`, `201`, `401`, `403`, `404`, `409`, `422`).
 b. Integrasi antarmuka berbasis PHP Blade, Tailwind CSS v4 (*Neo-Brutalism*), dan JavaScript *Fetch API* berhasil menghadirkan pengalaman interaksi asinkron tanpa muat ulang halaman, lengkap dengan *scroll pagination* pada seluruh daftar data, lima *UI state* terkelola, serta integrasi API eksternal (OpenStreetMap/Nominatim & Open-Meteo) dengan mekanisme *fallback* yang tangguh.
 c. Verifikasi otomatis PHPUnit (9/9 *test*, 96 *assertion*) dan pengujian *end-to-end browser* pada seluruh peran (`pengguna`, `pemilik_umkm`, `admin`) menunjukkan bahwa seluruh fungsionalitas utama berjalan akurat tanpa galat pada *browser console*, sehingga aplikasi siap digunakan maupun dikembangkan lebih lanjut.

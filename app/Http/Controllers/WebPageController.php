@@ -37,11 +37,4 @@ class WebPageController extends Controller
     {
         return view('pages.admin-pemilik');
     }
-
-    public function regulasi(string $slug = 'halal'): View
-    {
-        return view('pages.regulasi', [
-            'activeSlug' => strtolower(trim($slug)),
-        ]);
-    }
 }

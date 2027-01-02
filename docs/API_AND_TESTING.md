@@ -36,9 +36,9 @@ Dokumen ini memaparkan kontrak antarmuka pemrograman aplikasi (*Application Prog
 
 ---
 
-## 2. Daftar Lengkap 25 Endpoint RESTful API
+## 2. Daftar Lengkap 23 Endpoint RESTful API
 
-Tabel 1 merangkum seluruh 25 endpoint aktif yang terdaftar pada `routes/api.php`.
+Tabel 1 merangkum seluruh 23 endpoint aktif yang terdaftar pada `routes/api.php`.
 
 | No. | Metode | Endpoint | Akses & Role | Ringkasan Fungsional | Kode Status |
 | :-: | :--- | :--- | :--- | :--- | :--- |
@@ -51,22 +51,20 @@ Tabel 1 merangkum seluruh 25 endpoint aktif yang terdaftar pada `routes/api.php`
 | 7 | `GET` | `/api/gerai/{gerai}` | Publik | Detail profil gerai, skor 4 pilar, rata-rata rating, & agregasi | `200`, `404` |
 | 8 | `GET` | `/api/gerai/{gerai}/menus` | Publik | Daftar menu gerai (`search`, `sort`, `per_page`, `page`) | `200`, `404` |
 | 9 | `GET` | `/api/gerai/{gerai}/ulasan` | Publik | Daftar ulasan & balasan resmi (`rating`, `per_page`, `page`) | `200`, `404` |
-| 10 | `GET` | `/api/regulasi` | Publik | Indeks dokumen SOP & regulasi UMKM kuliner | `200` |
-| 11 | `GET` | `/api/regulasi/{slug}` | Publik | Detail dokumen SOP (`halal`, `pirt`, `higiene`) | `200`, `404` |
-| 12 | `POST` | `/api/gerai/{gerai}/ulasan` | Bearer (`pengguna`) | Menulis ulasan & rating 1–5 (dibatasi 1 ulasan per pengguna per gerai) | `201`, `401`, `403`, `409`, `422` |
-| 13 | `PATCH` | `/api/ulasan/{ulasan}` | Bearer (`pengguna` pembuat) | Menyunting rating & teks ulasan milik sendiri | `200`, `401`, `403`, `404`, `422` |
-| 14 | `DELETE` | `/api/ulasan/{ulasan}` | Bearer (`pengguna`/`pemilik_umkm`) | Menghapus ulasan (oleh pembuat atau pemilik gerai terkait) | `200`, `401`, `403`, `404` |
-| 15 | `GET` | `/api/pemilik/gerai` | Bearer (`pemilik_umkm`) | Mengambil data gerai yang terikat pada akun pemilik login | `200`, `401`, `403`, `404` |
-| 16 | `PATCH` | `/api/pemilik/gerai/{gerai}` | Bearer (`pemilik_umkm` pemilik) | Memperbarui profil, jam, koordinat, & foto (`POST` + `_method=PATCH`) | `200`, `401`, `403`, `422` |
-| 17 | `PATCH` | `/api/pemilik/gerai/{gerai}/status` | Bearer (`pemilik_umkm` pemilik) | Mengubah status operasional `is_buka` (`true`/`false`) | `200`, `401`, `403`, `422` |
-| 18 | `POST` | `/api/pemilik/gerai/{gerai}/menus` | Bearer (`pemilik_umkm` pemilik) | Menambahkan item menu baru pada gerai sendiri | `201`, `401`, `403`, `422` |
-| 19 | `PATCH` | `/api/pemilik/menus/{menu}` | Bearer (`pemilik_umkm` pemilik) | Memperbarui nama, deskripsi, harga, & tanda favorit menu | `200`, `401`, `403`, `404`, `422` |
-| 20 | `DELETE` | `/api/pemilik/menus/{menu}` | Bearer (`pemilik_umkm` pemilik) | Menghapus item menu milik sendiri | `200`, `401`, `403`, `404` |
-| 21 | `POST` | `/api/pemilik/ulasan/{ulasan}/balasan` | Bearer (`pemilik_umkm` pemilik) | Mengirim balasan resmi gerai terhadap ulasan pelanggan | `201`, `401`, `403`, `422` |
-| 22 | `GET` | `/api/admin/pemilik-umkm` | Bearer (`admin`) | Daftar akun pemilik UMKM (`search`, `per_page`, `page`) | `200`, `401`, `403` |
-| 23 | `POST` | `/api/admin/pemilik-umkm` | Bearer (`admin`) | Membuat akun pemilik (`nama_umkm`, `email`, `password`) + gerai atomik | `201`, `401`, `403`, `422` |
-| 24 | `PATCH` | `/api/admin/pemilik-umkm/{user}` | Bearer (`admin`) | Mengubah `nama_umkm`, `email`, & `password` (opsional) secara atomik | `200`, `401`, `403`, `404`, `422` |
-| 25 | `DELETE` | `/api/admin/pemilik-umkm/{user}` | Bearer (`admin`) | Menghapus akun pemilik beserta gerai, foto, menu, & ulasan (*cascade*) | `200`, `401`, `403`, `404` |
+| 10 | `POST` | `/api/gerai/{gerai}/ulasan` | Bearer (`pengguna`) | Menulis ulasan & rating 1–5 (dibatasi 1 ulasan per pengguna per gerai) | `201`, `401`, `403`, `409`, `422` |
+| 11 | `PATCH` | `/api/ulasan/{ulasan}` | Bearer (`pengguna` pembuat) | Menyunting rating & teks ulasan milik sendiri | `200`, `401`, `403`, `404`, `422` |
+| 12 | `DELETE` | `/api/ulasan/{ulasan}` | Bearer (`pengguna`/`pemilik_umkm`) | Menghapus ulasan (oleh pembuat atau pemilik gerai terkait) | `200`, `401`, `403`, `404` |
+| 13 | `GET` | `/api/pemilik/gerai` | Bearer (`pemilik_umkm`) | Mengambil data gerai yang terikat pada akun pemilik login | `200`, `401`, `403`, `404` |
+| 14 | `PATCH` | `/api/pemilik/gerai/{gerai}` | Bearer (`pemilik_umkm` pemilik) | Memperbarui profil, jam, koordinat, & foto (`POST` + `_method=PATCH`) | `200`, `401`, `403`, `422` |
+| 15 | `PATCH` | `/api/pemilik/gerai/{gerai}/status` | Bearer (`pemilik_umkm` pemilik) | Mengubah status operasional `is_buka` (`true`/`false`) | `200`, `401`, `403`, `422` |
+| 16 | `POST` | `/api/pemilik/gerai/{gerai}/menus` | Bearer (`pemilik_umkm` pemilik) | Menambahkan item menu baru pada gerai sendiri | `201`, `401`, `403`, `422` |
+| 17 | `PATCH` | `/api/pemilik/menus/{menu}` | Bearer (`pemilik_umkm` pemilik) | Memperbarui nama, deskripsi, harga, & tanda favorit menu | `200`, `401`, `403`, `404`, `422` |
+| 18 | `DELETE` | `/api/pemilik/menus/{menu}` | Bearer (`pemilik_umkm` pemilik) | Menghapus item menu milik sendiri | `200`, `401`, `403`, `404` |
+| 19 | `POST` | `/api/pemilik/ulasan/{ulasan}/balasan` | Bearer (`pemilik_umkm` pemilik) | Mengirim balasan resmi gerai terhadap ulasan pelanggan | `201`, `401`, `403`, `422` |
+| 20 | `GET` | `/api/admin/pemilik-umkm` | Bearer (`admin`) | Daftar akun pemilik UMKM (`search`, `per_page`, `page`) | `200`, `401`, `403` |
+| 21 | `POST` | `/api/admin/pemilik-umkm` | Bearer (`admin`) | Membuat akun pemilik (`nama_umkm`, `email`, `password`) + gerai atomik | `201`, `401`, `403`, `422` |
+| 22 | `PATCH` | `/api/admin/pemilik-umkm/{user}` | Bearer (`admin`) | Mengubah `nama_umkm`, `email`, & `password` (opsional) secara atomik | `200`, `401`, `403`, `404`, `422` |
+| 23 | `DELETE` | `/api/admin/pemilik-umkm/{user}` | Bearer (`admin`) | Menghapus akun pemilik beserta gerai, foto, menu, & ulasan (*cascade*) | `200`, `401`, `403`, `404` |
 
 ### 2.1. Contoh Respons *Failure Path* Terstruktur
 
@@ -115,7 +113,7 @@ Pengujian otomatis dijalankan melalui perintah `php artisan test` pada basis dat
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | `AssessmentServiceTest` | Formula pembobotan skor 4 pilar ($0{,}30H + 0{,}30K + 0{,}20P + 0{,}20O$) | Akurasi skor & batas 4 klasifikasi kelayakan | **PASS** |
 | 2 | `ExampleTest` | Ketersediaan rute halaman Beranda (`/`) | HTTP `200` pada *Blade shell* | **PASS** |
-| 3 | `PetaRasaApiTest` | Katalog publik: pencarian, filter kategori & buka, pengurutan, *scroll pagination* | `200`, `has_more`, `meta.total`, `/gerai/peta`, `/regulasi` | **PASS** |
+| 3 | `PetaRasaApiTest` | Katalog publik: pencarian, filter kategori & buka, pengurutan (`az`, `za`, `rating_desc`, `rating_asc`), *scroll pagination* | `200`, `has_more`, `meta.total`, `/gerai/peta` | **PASS** |
 | 4 | `PetaRasaApiTest` | Paginasi, pencarian, pengurutan harga menu, serta filter rating ulasan | `200`, `404` untuk ID tidak ditemukan | **PASS** |
 | 5 | `PetaRasaApiTest` | Registrasi publik (anti-*privilege escalation*) dan pencabutan token *logout* | `201`, `role` tetap `pengguna`, `401` pasca-*logout* | **PASS** |
 | 6 | `PetaRasaApiTest` | Penolakan kredensial keliru dan masukan kosong pada *login* | `401` kredensial salah, `422` validasi kolom | **PASS** |
@@ -131,9 +129,9 @@ Verifikasi langsung dijalankan pada `http://127.0.0.1:8000` mencakup *viewport d
 
 | No. | Alur Pengujian | Skenario Terverifikasi | Galat Konsol | Hasil |
 | :-: | :--- | :--- | :-: | :-: |
-| 1 | **Beranda Publik & Regulasi SOP** | *Scroll pagination* (`6 → 12 → 14` gerai), *debounce search* (`Bakso`), filter kategori & *Sedang Buka*, pengurutan rating, *toggle* Peta Leaflet (14 *marker*), banner cuaca Open-Meteo, tampilan *mobile* `375px` tanpa *horizontal overflow*, serta tab SOP `/docs` | `0` | **PASS** |
+| 1 | **Beranda Publik** | *Scroll pagination* (`6 → 12 → 14` gerai), *debounce search* (`Bakso`), filter kategori (`Semua`, `Makanan`, `Minuman`, `Makanan & Minuman`) & `Buka`, pengurutan (`A–Z`, `Z–A`, `Tertinggi`, `Terendah`), *toggle* Peta Leaflet (14 *marker*), banner cuaca Open-Meteo, tampilan *mobile* `375px` tanpa *horizontal overflow* | `0` | **PASS** |
 | 2 | **Detail Gerai (`/gerai/1`)** | Profil hero, *mini-map* Leaflet, *scroll pagination* Menu (`8 → 16`) + cari & urutkan termurah, *scroll pagination* Ulasan (`5 → 12`) + filter bintang, tab Rapor Audit 4 pilar, serta verifikasi ketiadaan fitur *follower* | `0` | **PASS** |
-| 3 | **Peran Pengguna (`mahasiswa@petarasa.id`)** | Navigasi terbatas (`Beranda`, `Regulasi SOP`), *route guard* `/kelola` & `/admin/pemilik` beserta *flash toast* penolakan akses, CRUD ulasan penuh pada `/gerai/2` tanpa *reload* dan menggunakan modal konfirmasi kustom | `0` | **PASS** |
+| 3 | **Peran Pengguna (`mahasiswa@petarasa.id`)** | Navigasi terbatas (`Beranda`), *route guard* `/kelola` & `/admin/pemilik` beserta *flash toast* penolakan akses, CRUD ulasan penuh pada `/gerai/2` tanpa *reload* dan menggunakan modal konfirmasi kustom | `0` | **PASS** |
 | 4 | **Peran Pemilik UMKM (`kontainer@petarasa.id`)** | Navigasi `Kelola Toko`, *toggle* `BUKA/TUTUP`, modal Edit Toko (`nama_usaha` *read-only* + tombol *geocoding* Nominatim), *scroll pagination* & CRUD menu, modal ulasan (*scroll pagination* + kirim balasan + reset input), dan *redirect* aman saat *logout* | `0` | **PASS** |
 | 5 | **Peran Admin (`admin@petarasa.id`)** | Navigasi `Kelola Pemilik UMKM`, *scroll pagination* (`8 → 14`), verifikasi modal tepat 3 kolom (`Nama UMKM`, `Email`, `Password`), pesan galat `422` per-kolom saat submit kosong, serta operasi Tambah, Edit (sandi opsional), dan Hapus | `0` | **PASS** |
 

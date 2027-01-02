@@ -5,7 +5,6 @@ import { initDetailPage } from './pages/detail';
 import { initAuthPage } from './pages/auth';
 import { initKelolaPage } from './pages/kelola';
 import { initAdminPemilikPage } from './pages/admin-pemilik';
-import { initRegulasiPage } from './pages/regulasi';
 
 const ROLE_LABELS = {
     pengguna: 'PENGGUNA',
@@ -138,9 +137,6 @@ async function bootstrapApp() {
             break;
         case 'admin-pemilik':
             initAdminPemilikPage(verifiedUser);
-            break;
-        case 'regulasi':
-            initRegulasiPage();
             break;
         default:
             break;

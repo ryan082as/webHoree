@@ -19,15 +19,13 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-// 2. Endpoint Publik (Beranda, Peta, Detail Gerai, Menu, Ulasan, Regulasi SOP)
+// 2. Endpoint Publik (Beranda, Peta, Detail Gerai, Menu, Ulasan)
 Route::middleware('throttle:api')->group(function () {
     Route::get('/gerai', [GeraiController::class, 'index']);
     Route::get('/gerai/peta', [GeraiController::class, 'peta']);
     Route::get('/gerai/{gerai}', [GeraiController::class, 'show']);
     Route::get('/gerai/{gerai}/menus', [MenuController::class, 'index']);
     Route::get('/gerai/{gerai}/ulasan', [UlasanController::class, 'index']);
-    Route::get('/regulasi', [GeraiController::class, 'regulasiIndex']);
-    Route::get('/regulasi/{slug}', [GeraiController::class, 'regulasiShow']);
 });
 
 // 3. Endpoint Terproteksi (Auth + Role-Based Access Control)

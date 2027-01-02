@@ -95,25 +95,4 @@ class GeraiController extends Controller
 
         return new GeraiResource($gerai);
     }
-
-    public function regulasiIndex(): JsonResponse
-    {
-        return response()->json([
-            'data' => array_values(AssessmentService::REGULASI_SOP),
-        ]);
-    }
-
-    public function regulasiShow(string $slug): JsonResponse
-    {
-        $key = strtolower(trim($slug));
-        if (! isset(AssessmentService::REGULASI_SOP[$key])) {
-            return response()->json([
-                'message' => 'Dokumen panduan regulasi tidak ditemukan.',
-            ], 404);
-        }
-
-        return response()->json([
-            'data' => AssessmentService::REGULASI_SOP[$key],
-        ]);
-    }
 }

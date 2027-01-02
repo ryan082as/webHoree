@@ -44,11 +44,6 @@
                    class="hidden font-mono text-xs font-extrabold uppercase tracking-wider px-3 py-2 border-2 border-neo-ink bg-neo-mint shadow-[2px_2px_0_#111111] hover:bg-[#46a88c] transition">
                     Kelola Pemilik UMKM
                 </a>
-
-                <a href="{{ route('regulasi', ['slug' => 'halal']) }}" data-nav="regulasi"
-                   class="font-mono text-xs font-extrabold uppercase tracking-wider px-3 py-2 border-2 border-transparent hover:border-neo-ink hover:bg-white transition">
-                    Regulasi SOP
-                </a>
             </nav>
 
             {{-- Auth / Account Controls --}}
@@ -90,9 +85,6 @@
             </a>
             <a href="{{ route('admin.pemilik') }}" id="nav-admin-mobile" class="hidden font-mono text-xs font-extrabold uppercase px-3 py-2 border-2 border-neo-ink bg-neo-mint">
                 Kelola Pemilik UMKM
-            </a>
-            <a href="{{ route('regulasi', ['slug' => 'halal']) }}" class="block font-mono text-xs font-extrabold uppercase px-3 py-2 border-2 border-neo-ink bg-neo-card">
-                Regulasi SOP
             </a>
             <div id="mobile-user-info" class="hidden pt-2 border-t border-neo-ink/20 text-xs font-mono">
                 Masuk sebagai: <strong id="mobile-user-label">-</strong>
