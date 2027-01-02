@@ -16,9 +16,9 @@
 
     {{-- Catalog Toolbar: Search, View Switcher, Category/Open Chips & Sort --}}
     <section class="mb-6 space-y-4">
-        <div class="flex flex-col sm:flex-row gap-3">
+        <div class="flex items-stretch gap-2">
             {{-- Search Input --}}
-            <div class="relative flex-1">
+            <div class="relative flex-1 min-w-0">
                 <label for="search-gerai" class="sr-only">Cari gerai kuliner</label>
                 <input
                     id="search-gerai"
@@ -39,7 +39,7 @@
             </div>
 
             {{-- View Mode Toggle: Toko / Map (External API #2: Leaflet OSM) --}}
-            <div class="inline-flex border-2 border-neo-ink bg-neo-card shrink-0 self-end sm:self-auto" role="group" aria-label="Mode tampilan">
+            <div class="inline-flex border-2 border-neo-ink bg-neo-card shrink-0" role="group" aria-label="Mode tampilan">
                 <button type="button" id="btn-view-grid" class="font-mono text-[11px] font-black uppercase px-2.5 py-1.5 bg-neo-mint border-r-2 border-neo-ink cursor-pointer">
                     Toko
                 </button>
