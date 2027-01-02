@@ -65,7 +65,16 @@
                 </button>
             </div>
 
-            <div class="shrink-0 ml-auto">
+            <div class="flex items-center gap-2 shrink-0 ml-auto">
+                <button type="button" id="btn-refresh-gerai"
+                        title="Muat Ulang" aria-label="Muat Ulang"
+                        class="w-9 h-9 border-2 border-neo-ink bg-white hover:bg-neo-mint shadow-[2px_2px_0_#111111] flex items-center justify-center transition cursor-pointer">
+                    <svg id="icon-refresh-gerai" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                        <polyline points="21 3 21 9 15 9"/>
+                    </svg>
+                </button>
+
                 <label for="sort-gerai" class="sr-only">Urutkan gerai</label>
                 <select id="sort-gerai" aria-label="Urutkan gerai"
                         class="neo-input !w-auto !py-1.5 font-mono text-xs font-bold uppercase cursor-pointer">
@@ -128,16 +137,13 @@
             </button>
         </div>
 
-        {{-- Scroll Pagination Sentinel + Status + Fallback Button --}}
+        {{-- Scroll Pagination Sentinel + Status --}}
         <div id="gerai-scroll-footer" class="mt-8 flex flex-col items-center justify-center gap-3">
             <div id="gerai-sentinel" class="w-full h-2" aria-hidden="true"></div>
             <div id="gerai-loading-more" class="hidden items-center gap-2 font-mono text-xs font-bold uppercase text-neo-muted">
                 <span class="w-4 h-4 border-2 border-neo-ink border-t-neo-mint rounded-full animate-spin inline-block"></span>
                 Memuat data...
             </div>
-            <button type="button" id="btn-load-more-gerai" class="hidden neo-btn neo-btn-outline">
-                Muat Lainnya
-            </button>
             <p id="gerai-end-note" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
                 Seluruh data ditampilkan
             </p>

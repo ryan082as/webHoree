@@ -8,6 +8,8 @@ export function initBerandaPage() {
 
     const searchInput = document.getElementById('search-gerai');
     const clearSearchBtn = document.getElementById('btn-clear-search');
+    const refreshBtn = document.getElementById('btn-refresh-gerai');
+    const refreshIcon = document.getElementById('icon-refresh-gerai');
     const sortSelect = document.getElementById('sort-gerai');
     const categoryContainer = document.getElementById('category-chips');
     const filterBukaBtn = document.getElementById('btn-filter-buka');
@@ -20,7 +22,6 @@ export function initBerandaPage() {
     const errorMsg = document.getElementById('gerai-error-message');
     const emptyState = document.getElementById('gerai-empty-state');
     const loadingMoreEl = document.getElementById('gerai-loading-more');
-    const loadMoreBtn = document.getElementById('btn-load-more-gerai');
     const endNoteEl = document.getElementById('gerai-end-note');
     const sentinelEl = document.getElementById('gerai-sentinel');
 
@@ -158,8 +159,10 @@ export function initBerandaPage() {
 
         errorState?.classList.add('hidden');
         emptyState?.classList.add('hidden');
-        loadMoreBtn?.classList.add('hidden');
         endNoteEl?.classList.add('hidden');
+        if (reset) {
+            refreshIcon?.classList.add('animate-spin');
+        }
 
         if (reset) {
             state.page = 1;
@@ -194,14 +197,10 @@ export function initBerandaPage() {
 
             if (state.loadedCount === 0) {
                 emptyState?.classList.remove('hidden');
-            } else {
-                if (state.hasMore) {
-                    loadMoreBtn?.classList.remove('hidden');
-                } else {
-                    endNoteEl?.classList.remove('hidden');
-                    if (endNoteEl) {
-                        endNoteEl.textContent = `${state.total} dari ${state.total} gerai ditampilkan`;
-                    }
+            } else if (!state.hasMore) {
+                endNoteEl?.classList.remove('hidden');
+                if (endNoteEl) {
+                    endNoteEl.textContent = `${state.total} dari ${state.total} gerai ditampilkan`;
                 }
             }
         } catch (err) {
@@ -210,13 +209,11 @@ export function initBerandaPage() {
                 gridEl.innerHTML = '';
                 errorState?.classList.remove('hidden');
                 if (errorMsg) errorMsg.textContent = err?.message || 'Koneksi ke server terganggu.';
-            } else {
-                loadMoreBtn?.classList.remove('hidden');
-                if (loadMoreBtn) loadMoreBtn.textContent = 'Muat Ulang';
             }
         } finally {
             if (seq === state.reqSeq) {
                 state.loading = false;
+                refreshIcon?.classList.remove('animate-spin');
                 loadingMoreEl?.classList.add('hidden');
                 loadingMoreEl?.classList.remove('flex');
             }
@@ -367,9 +364,11 @@ export function initBerandaPage() {
     resetInlineBtn?.addEventListener('click', resetAllFilters);
     resetEmptyBtn?.addEventListener('click', resetAllFilters);
     retryBtn?.addEventListener('click', () => fetchGeraiPage({ reset: true }));
-    loadMoreBtn?.addEventListener('click', () => {
-        if (loadMoreBtn) loadMoreBtn.textContent = 'Muat Lainnya';
-        fetchGeraiPage({ reset: false });
+    refreshBtn?.addEventListener('click', () => {
+        fetchGeraiPage({ reset: true });
+        if (state.viewMode === 'map') {
+            refreshMapMarkers();
+        }
     });
 
     btnViewGrid?.addEventListener('click', () => {
