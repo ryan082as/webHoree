@@ -110,12 +110,8 @@
                             Menu (<span id="tab-count-menu">0</span>)
                         </button>
                         <button type="button" data-tab="ulasan" role="tab"
-                                class="detail-tab-btn font-mono text-xs font-extrabold uppercase px-3.5 py-2 border-r-2 border-neo-ink bg-neo-card hover:bg-white cursor-pointer">
-                            Ulasan (<span id="tab-count-ulasan">0</span>)
-                        </button>
-                        <button type="button" data-tab="audit" role="tab"
                                 class="detail-tab-btn font-mono text-xs font-extrabold uppercase px-3.5 py-2 bg-neo-card hover:bg-white cursor-pointer">
-                            Rapor Audit
+                            Ulasan (<span id="tab-count-ulasan">0</span>)
                         </button>
                     </div>
                 </div>
@@ -234,15 +230,6 @@
                         <p id="detail-ulasan-end" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
                             Seluruh ulasan ditampilkan
                         </p>
-                    </div>
-                </div>
-
-                {{-- TAB 3: RAPOR AUDIT 4 PILAR --}}
-                <div id="panel-audit" class="hidden p-4 sm:p-6 space-y-5">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="audit-pillars-grid"></div>
-                    <div class="border-2 border-neo-ink bg-white p-4">
-                        <p class="font-mono text-xs font-black uppercase tracking-wider mb-1">Catatan Rekomendasi Asesor</p>
-                        <p id="audit-rekomendasi" class="text-sm text-neo-muted leading-relaxed">-</p>
                     </div>
                 </div>
             </section>

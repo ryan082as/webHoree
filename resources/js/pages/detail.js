@@ -25,7 +25,6 @@ export function initDetailPage(currentUser) {
     const tabBtns = document.querySelectorAll('.detail-tab-btn');
     const panelMenu = document.getElementById('panel-menu');
     const panelUlasan = document.getElementById('panel-ulasan');
-    const panelAudit = document.getElementById('panel-audit');
     const tabTitle = document.getElementById('detail-tab-title');
     const tabSubtitle = document.getElementById('detail-tab-subtitle');
 
@@ -124,40 +123,6 @@ export function initDetailPage(currentUser) {
                     <p>${escapeHTML(gerai.lokasi_kota)} (${escapeHTML(gerai.latitude)}, ${escapeHTML(gerai.longitude)})</p>
                 `;
             }
-        }
-    }
-
-    function renderAuditTab(gerai) {
-        const grid = document.getElementById('audit-pillars-grid');
-        const rek = document.getElementById('audit-rekomendasi');
-        const aspek = gerai.skor_aspek || {};
-
-        const pillars = [
-            { label: 'Higiene & Sanitasi (Bobot 30%)', val: aspek.higiene_sanitasi ?? 0 },
-            { label: 'Keuangan & HPP (Bobot 30%)', val: aspek.keuangan_hpp ?? 0 },
-            { label: 'Pemasaran Digital (Bobot 20%)', val: aspek.pemasaran_digital ?? 0 },
-            { label: 'Operasional Dapur (Bobot 20%)', val: aspek.operasional_dapur ?? 0 },
-        ];
-
-        if (grid) {
-            grid.innerHTML = pillars
-                .map(
-                    (p) => `
-                <div class="border-2 border-neo-ink bg-white p-4">
-                    <div class="flex items-center justify-between font-mono text-xs font-extrabold uppercase mb-2">
-                        <span>${escapeHTML(p.label)}</span>
-                        <span class="bg-neo-mint px-1.5 py-0.5 border border-neo-ink">${escapeHTML(p.val)}/100</span>
-                    </div>
-                    <div class="w-full h-3.5 border-2 border-neo-ink bg-neo-surface">
-                        <div class="h-full bg-neo-mint" style="width:${Math.max(0, Math.min(100, Number(p.val)))}%"></div>
-                    </div>
-                </div>
-            `
-                )
-                .join('');
-        }
-        if (rek) {
-            rek.textContent = gerai.rekomendasi_asesor || 'Belum ada catatan asesor.';
         }
     }
 
@@ -567,20 +532,16 @@ export function initDetailPage(currentUser) {
 
         panelMenu?.classList.toggle('hidden', nextTab !== 'menu');
         panelUlasan?.classList.toggle('hidden', nextTab !== 'ulasan');
-        panelAudit?.classList.toggle('hidden', nextTab !== 'audit');
 
         if (nextTab === 'menu') {
             if (tabTitle) tabTitle.textContent = 'Daftar Menu';
             if (tabSubtitle) tabSubtitle.textContent = 'Daftar menu dan harga gerai.';
-        } else if (nextTab === 'ulasan') {
+        } else {
             if (tabTitle) tabTitle.textContent = 'Ulasan Pelanggan';
             if (tabSubtitle) tabSubtitle.textContent = 'Penilaian pelanggan dan tanggapan gerai.';
             if (!ulasanState.initialized) {
                 fetchUlasan({ reset: true });
             }
-        } else {
-            if (tabTitle) tabTitle.textContent = 'Rapor Audit 4 Pilar';
-            if (tabSubtitle) tabSubtitle.textContent = 'Bobot: Higiene 30%, Keuangan 30%, Pemasaran 20%, Operasional 20%.';
         }
     }
 
@@ -676,7 +637,6 @@ export function initDetailPage(currentUser) {
             }
 
             updateSummaryBadges(g.rating_rata_rata, g.jumlah_ulasan, g.jumlah_menu);
-            renderAuditTab(g);
             renderMiniMap(g);
 
             skeletonEl?.classList.add('hidden');
