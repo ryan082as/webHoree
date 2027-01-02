@@ -5,12 +5,9 @@ namespace App\Services;
 class AssessmentService
 {
     public const KATEGORI_LIST = [
-        'Makanan Berat',
-        'Minuman & Kopi',
-        'Snack & Oleh-oleh',
-        'Frozen Food',
-        'Bakery & Pastry',
-        'Katering',
+        'Makanan',
+        'Minuman',
+        'Makanan & Minuman',
     ];
 
     public const REGULASI_SOP = [

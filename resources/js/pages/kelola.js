@@ -225,7 +225,7 @@ export function initKelolaPage(currentUser) {
         clearFieldErrors(formEditToko, 'error-toko-');
         document.getElementById('edit-toko-nama-usaha').value = gerai.nama_usaha || '';
         document.getElementById('edit-toko-pemilik').value = gerai.nama_pemilik || '';
-        document.getElementById('edit-toko-kategori').value = gerai.kategori || 'Makanan Berat';
+        document.getElementById('edit-toko-kategori').value = gerai.kategori || 'Makanan';
         document.getElementById('edit-toko-lokasi').value = gerai.lokasi_kota || '';
         document.getElementById('edit-toko-lat').value = gerai.latitude ?? '';
         document.getElementById('edit-toko-lng').value = gerai.longitude ?? '';

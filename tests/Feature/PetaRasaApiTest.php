@@ -36,10 +36,23 @@ class PetaRasaApiTest extends TestCase
             ->assertJsonCount(2, 'data')
             ->assertJsonPath('has_more', false);
 
-        $search = $this->getJson('/api/gerai?search=Bakso&kategori=Makanan%20Berat&is_buka=1');
+        $search = $this->getJson('/api/gerai?search=Bakso&kategori=Makanan%20%26%20Minuman&is_buka=1');
         $search->assertOk()
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.nama_usaha', 'BAKSO MALANG CAK CULL');
+
+        $sortZa = $this->getJson('/api/gerai?sort=za&per_page=14');
+        $sortZa->assertOk();
+        $this->assertSame('Warung Lalapan Cak Udi', $sortZa->json('data.0.nama_usaha'));
+
+        $sortDesc = $this->getJson('/api/gerai?sort=rating_desc&per_page=14');
+        $sortDesc->assertOk();
+        $sortAsc = $this->getJson('/api/gerai?sort=rating_asc&per_page=14');
+        $sortAsc->assertOk();
+        $this->assertGreaterThanOrEqual(
+            (float) $sortAsc->json('data.0.rating_rata_rata'),
+            (float) $sortDesc->json('data.0.rating_rata_rata')
+        );
 
         $peta = $this->getJson('/api/gerai/peta');
         $peta->assertOk()->assertJsonCount(14, 'data');

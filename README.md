@@ -15,7 +15,7 @@ Berdasarkan permasalahan tersebut, dirancang sistem web **petaRasa** (*"Petunjuk
 Sistem menerapkan pemisahan tampilan dan hak akses berbasis tiga peran utama (*Role-Based Views*) tanpa menyertakan fitur pengikut (*follower*):
 
 a. **Pengguna (`pengguna`) dan Pengunjung Publik**
-   - **Beranda (`/`):** Menampilkan katalog gerai UMKM kuliner secara publik (*read-only*) dilengkapi pencarian asinkron dengan jeda (*debounce*), filter kategori kuliner, filter status *Hanya Sedang Buka*, pengurutan (*Nama A–Z, Z–A, Rating Tertinggi*), *scroll pagination* berbasis `IntersectionObserver`, tampilan peta interaktif (*OpenStreetMap/Leaflet*), dan informasi cuaca Malang secara *real-time* (*Open-Meteo*).
+   - **Beranda (`/`):** Menampilkan katalog gerai UMKM kuliner secara publik (*read-only*) dilengkapi pencarian asinkron dengan jeda (*debounce*), filter kategori (`Semua`, `Makanan`, `Minuman`, `Makanan & Minuman`) dan status `Buka`, pengurutan (`A–Z`, `Z–A`, `Tertinggi`, `Terendah`), *scroll pagination* berbasis `IntersectionObserver`, tampilan peta interaktif (*OpenStreetMap/Leaflet*), dan informasi cuaca Malang secara *real-time* (*Open-Meteo*).
    - **Detail Gerai (`/gerai/{id}`):** Menyajikan profil usaha, peta lokasi mini, tab **Menu** dengan *scroll pagination*, pencarian, dan pengurutan harga, tab **Ulasan** dengan *scroll pagination*, filter bintang, serta balasan resmi pemilik gerai, dan tab **Rapor Audit** empat pilar kelayakan UMKM. Pengguna terautentikasi dapat membuat, menyunting, dan menghapus ulasannya sendiri (dibatasi satu ulasan per pengguna per gerai).
    - **Regulasi & SOP (`/docs/{slug}`):** Menyediakan panduan praktis sertifikasi Halal, izin P-IRT, dan standar higiene sanitasi dapur kuliner.
 

@@ -115,7 +115,7 @@
               "path": ["gerai"],
               "query": [
                 { "key": "search", "value": "", "disabled": true },
-                { "key": "kategori", "value": "Makanan Berat", "disabled": true },
+                { "key": "kategori", "value": "Makanan", "disabled": true },
                 { "key": "is_buka", "value": "1", "disabled": true },
                 { "key": "sort", "value": "rating_desc" },
                 { "key": "per_page", "value": "6" },
@@ -263,7 +263,7 @@
               "formdata": [
                 { "key": "_method", "value": "PATCH", "type": "text" },
                 { "key": "nama_pemilik", "value": "Tim Pengelola Kontainer Cafe UMM", "type": "text" },
-                { "key": "kategori", "value": "Minuman & Kopi", "type": "text" },
+                { "key": "kategori", "value": "Makanan & Minuman", "type": "text" },
                 { "key": "lokasi_kota", "value": "Jl. Raya Tlogomas No. 246, Kampus III UMM, Malang", "type": "text" },
                 { "key": "latitude", "value": "-7.9212000", "type": "text" },
                 { "key": "longitude", "value": "112.5993000", "type": "text" },

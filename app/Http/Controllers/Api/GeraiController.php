@@ -15,7 +15,7 @@ class GeraiController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         $perPage = max(1, min(50, (int) $request->query('per_page', 6)));
-        $sort = (string) $request->query('sort', 'default');
+        $sort = (string) $request->query('sort', 'az');
 
         $query = UmkmGerai::query()
             ->withAvg('ulasan', 'rating_bintang')
@@ -31,11 +31,10 @@ class GeraiController extends Controller
         }
 
         match ($sort) {
-            'az' => $query->orderBy('nama_usaha', 'asc'),
-            'za' => $query->orderBy('nama_usaha', 'desc'),
-            'rating' => $query->orderByDesc('ulasan_avg_rating_bintang')->orderByDesc('ulasan_count')->orderBy('nama_usaha', 'asc'),
-            'skor' => $query->orderByDesc('skor_total')->orderBy('nama_usaha', 'asc'),
-            default => $query->orderBy('id', 'asc'),
+            'za' => $query->orderBy('nama_usaha', 'desc')->orderBy('id', 'asc'),
+            'rating_desc', 'rating' => $query->orderByDesc('ulasan_avg_rating_bintang')->orderByDesc('ulasan_count')->orderBy('nama_usaha', 'asc'),
+            'rating_asc' => $query->orderBy('ulasan_avg_rating_bintang', 'asc')->orderBy('ulasan_count', 'asc')->orderBy('nama_usaha', 'asc'),
+            default => $query->orderBy('nama_usaha', 'asc')->orderBy('id', 'asc'),
         };
 
         $paginator = $query->paginate($perPage);

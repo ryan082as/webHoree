@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('user_id')->unique()->constrained('users')->cascadeOnDelete();
             $table->string('nama_usaha', 150);
             $table->string('nama_pemilik', 150)->default('Pemilik UMKM');
-            $table->string('kategori', 60)->default('Makanan Berat')->index();
+            $table->string('kategori', 60)->default('Makanan')->index();
             $table->string('lokasi_kota', 255)->default('Area Kampus UMM, Tlogomas, Malang');
             $table->decimal('latitude', 10, 7)->nullable();
             $table->decimal('longitude', 10, 7)->nullable();

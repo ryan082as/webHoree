@@ -54,11 +54,10 @@
                         Urutkan:
                     </label>
                     <select id="sort-gerai" class="neo-input !w-auto !py-2 font-mono text-xs font-bold uppercase cursor-pointer">
-                        <option value="default">Populer UMM</option>
-                        <option value="az">Nama A - Z</option>
-                        <option value="za">Nama Z - A</option>
-                        <option value="rating">Rating Tertinggi</option>
-                        <option value="skor">Skor Audit Tertinggi</option>
+                        <option value="az">A - Z</option>
+                        <option value="za">Z - A</option>
+                        <option value="rating_desc">Tertinggi</option>
+                        <option value="rating_asc">Terendah</option>
                     </select>
                 </div>
 
@@ -74,9 +73,9 @@
             </div>
         </div>
 
-        {{-- Category Chips + Open Only Toggle --}}
-        <div class="flex flex-wrap items-center justify-between gap-2">
-            <div id="category-chips" class="flex items-center gap-2 overflow-x-auto pb-1">
+        {{-- Category Chips + Open Toggle (Single Row) --}}
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            <div id="category-chips" class="flex items-center gap-2 shrink-0">
                 <button type="button" class="neo-chip neo-chip-active" data-kategori="Semua">Semua</button>
                 @foreach($kategoriList as $kat)
                     <button type="button" class="neo-chip" data-kategori="{{ $kat }}">{{ $kat }}</button>
@@ -85,7 +84,7 @@
 
             <button type="button" id="btn-filter-buka" class="neo-chip shrink-0" aria-pressed="false">
                 <span class="w-2 h-2 rounded-full bg-green-700 inline-block"></span>
-                Hanya Sedang Buka
+                Buka
             </button>
         </div>
 

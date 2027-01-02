@@ -62,7 +62,7 @@ class AdminPemilikController extends Controller
 
             $gerai = new UmkmGerai([
                 'nama_pemilik' => $validated['nama_umkm'],
-                'kategori' => 'Makanan Berat',
+                'kategori' => 'Makanan',
                 'lokasi_kota' => 'Area Kampus UMM, Tlogomas, Malang',
                 'latitude' => -7.9212000,
                 'longitude' => 112.5993000,

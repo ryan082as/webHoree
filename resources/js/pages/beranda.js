@@ -36,7 +36,7 @@ export function initBerandaPage() {
         search: '',
         kategori: 'Semua',
         onlyOpen: false,
-        sort: 'default',
+        sort: 'az',
         viewMode: 'grid',
         page: 1,
         hasMore: true,
@@ -132,7 +132,7 @@ export function initBerandaPage() {
         if (state.search) params.set('search', state.search);
         if (state.kategori && state.kategori !== 'Semua') params.set('kategori', state.kategori);
         if (state.onlyOpen) params.set('is_buka', '1');
-        if (state.sort && state.sort !== 'default') params.set('sort', state.sort);
+        if (state.sort) params.set('sort', state.sort);
         return params;
     }
 
@@ -141,7 +141,7 @@ export function initBerandaPage() {
             state.search !== '' ||
             state.kategori !== 'Semua' ||
             state.onlyOpen ||
-            state.sort !== 'default';
+            state.sort !== 'az';
         resetInlineBtn?.classList.toggle('hidden', !hasActiveFilter);
         clearSearchBtn?.classList.toggle('hidden', state.search === '');
     }
@@ -319,9 +319,9 @@ export function initBerandaPage() {
         state.search = '';
         state.kategori = 'Semua';
         state.onlyOpen = false;
-        state.sort = 'default';
+        state.sort = 'az';
         if (searchInput) searchInput.value = '';
-        if (sortSelect) sortSelect.value = 'default';
+        if (sortSelect) sortSelect.value = 'az';
         filterBukaBtn?.classList.remove('neo-chip-active');
         filterBukaBtn?.setAttribute('aria-pressed', 'false');
         categoryContainer?.querySelectorAll('[data-kategori]').forEach((btn) => {
