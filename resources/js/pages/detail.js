@@ -362,19 +362,22 @@ export function initDetailPage(currentUser) {
         }
     }
 
-    // Star picker helper
+    // Star picker helper (outline hollow stars -> solid black when selected)
     function bindStarPicker(containerSelector, btnClass, inputId, labelId) {
         const container = document.querySelector(containerSelector);
         const hiddenInput = document.getElementById(inputId);
         const label = document.getElementById(labelId);
 
         function paint(val) {
-            if (hiddenInput) hiddenInput.value = String(val);
-            if (label) label.textContent = `(${val} / 5)`;
+            const numericVal = Number(val) || 0;
+            if (hiddenInput) hiddenInput.value = numericVal > 0 ? String(numericVal) : '';
+            if (label) label.textContent = `(${numericVal} / 5)`;
             container?.querySelectorAll(`.${btnClass}`).forEach((b) => {
                 const s = Number(b.dataset.star);
-                b.classList.toggle('bg-amber-300', s <= val);
-                b.classList.toggle('bg-neo-surface', s > val);
+                const svg = b.querySelector('.star-svg');
+                if (svg) {
+                    svg.setAttribute('fill', s <= numericVal ? '#111111' : 'none');
+                }
             });
         }
 
@@ -389,6 +392,7 @@ export function initDetailPage(currentUser) {
 
     const paintCreateStars = bindStarPicker('#star-picker-create', 'star-btn', 'input-rating-create', 'star-label-create');
     const paintEditStars = bindStarPicker('#star-picker-edit', 'star-edit-btn', 'edit-rating-input', 'star-label-edit');
+    paintCreateStars(0);
 
     // Review form visibility based on role
     const reviewFormBox = document.getElementById('review-form-box');
@@ -408,7 +412,8 @@ export function initDetailPage(currentUser) {
         }
 
         try {
-            const rating = Number(document.getElementById('input-rating-create')?.value || 5);
+            const rawRating = document.getElementById('input-rating-create')?.value;
+            const rating = rawRating ? Number(rawRating) : null;
             const isi = document.getElementById('input-isi-ulasan')?.value || '';
             const res = await apiFetch(`/gerai/${geraiId}/ulasan`, {
                 method: 'POST',
@@ -416,7 +421,7 @@ export function initDetailPage(currentUser) {
             });
             showToast(res?.message || 'Ulasan berhasil dikirim.', 'success');
             formCreateUlasan.reset();
-            paintCreateStars(5);
+            paintCreateStars(0);
             fetchUlasan({ reset: true });
         } catch (err) {
             if (err.status === 422 && err.errors) {

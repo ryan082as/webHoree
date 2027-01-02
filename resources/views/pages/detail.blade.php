@@ -158,19 +158,28 @@
                             Tulis Ulasan Anda
                         </h3>
                         <form id="form-create-ulasan" class="space-y-3" novalidate>
-                            <div>
-                                <span class="neo-label">Rating Bintang</span>
-                                <div id="star-picker-create" class="flex items-center gap-1.5">
-                                    @for($s = 1; $s <= 5; $s++)
-                                        <button type="button" data-star="{{ $s }}"
-                                                class="star-btn w-9 h-9 border-2 border-neo-ink font-black text-base bg-amber-300 cursor-pointer">
-                                            ★
-                                        </button>
-                                    @endfor
-                                    <span id="star-label-create" class="font-mono text-xs font-extrabold ml-2">(5 / 5)</span>
+                            <div class="flex flex-wrap items-end justify-between gap-3">
+                                <div>
+                                    <span class="neo-label">Rating Bintang</span>
+                                    <div id="star-picker-create" class="flex items-center gap-1">
+                                        @for($s = 1; $s <= 5; $s++)
+                                            <button type="button" data-star="{{ $s }}"
+                                                    aria-label="Beri {{ $s }} bintang"
+                                                    class="star-btn p-0.5 cursor-pointer transition-transform hover:scale-110">
+                                                <svg class="star-svg w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                                </svg>
+                                            </button>
+                                        @endfor
+                                        <span id="star-label-create" class="font-mono text-xs font-extrabold ml-2">(0 / 5)</span>
+                                    </div>
+                                    <input type="hidden" name="rating_bintang" id="input-rating-create" value="">
+                                    <span id="error-rating_bintang" class="field-error"></span>
                                 </div>
-                                <input type="hidden" name="rating_bintang" id="input-rating-create" value="5">
-                                <span id="error-rating_bintang" class="field-error"></span>
+
+                                <button type="submit" id="btn-submit-ulasan" class="neo-btn neo-btn-primary shrink-0">
+                                    Kirim Ulasan &rarr;
+                                </button>
                             </div>
 
                             <div>
@@ -179,12 +188,6 @@
                                           placeholder="Tulis penilaian rasa, kebersihan, atau layanan..."
                                           class="neo-input"></textarea>
                                 <span id="error-isi_ulasan" class="field-error"></span>
-                            </div>
-
-                            <div class="flex justify-end">
-                                <button type="submit" id="btn-submit-ulasan" class="neo-btn neo-btn-primary">
-                                    Kirim Ulasan &rarr;
-                                </button>
                             </div>
                         </form>
                     </div>
@@ -234,16 +237,19 @@
                 <input type="hidden" id="edit-ulasan-id">
                 <div>
                     <span class="neo-label">Rating Bintang</span>
-                    <div id="star-picker-edit" class="flex items-center gap-1.5">
+                    <div id="star-picker-edit" class="flex items-center gap-1">
                         @for($s = 1; $s <= 5; $s++)
                             <button type="button" data-star="{{ $s }}"
-                                    class="star-edit-btn w-9 h-9 border-2 border-neo-ink font-black text-base bg-amber-300 cursor-pointer">
-                                ★
+                                    aria-label="Beri {{ $s }} bintang"
+                                    class="star-edit-btn p-0.5 cursor-pointer transition-transform hover:scale-110">
+                                <svg class="star-svg w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
                             </button>
                         @endfor
-                        <span id="star-label-edit" class="font-mono text-xs font-extrabold ml-2">(5 / 5)</span>
+                        <span id="star-label-edit" class="font-mono text-xs font-extrabold ml-2">(0 / 5)</span>
                     </div>
-                    <input type="hidden" name="rating_bintang" id="edit-rating-input" value="5">
+                    <input type="hidden" name="rating_bintang" id="edit-rating-input" value="">
                     <span id="error-edit-rating_bintang" class="field-error"></span>
                 </div>
                 <div>
