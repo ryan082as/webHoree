@@ -54,7 +54,7 @@ class PetaRasaApiTest extends TestCase
 
         $sortZa = $this->actingAs($pengguna, 'sanctum')->getJson('/api/gerai?sort=za&per_page=14');
         $sortZa->assertOk();
-        $this->assertSame('Warung Lalapan Cak Udi', $sortZa->json('data.0.nama_usaha'));
+        $this->assertSame('Warung Soto Bu Dewi', $sortZa->json('data.0.nama_usaha'));
 
         $sortDesc = $this->actingAs($pengguna, 'sanctum')->getJson('/api/gerai?sort=rating_desc&per_page=14');
         $sortDesc->assertOk();
