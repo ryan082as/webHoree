@@ -146,4 +146,4 @@ dengan $H$ adalah skor higiene sanitasi, $K$ skor keuangan & HPP, $P$ skor pemas
 ### Integrasi API Publik Eksternal & Mekanisme *Fallback*
 
 1. **OpenStreetMap + Nominatim + Leaflet:** Digunakan untuk memetakan koordinat gerai sekitar Kampus UMM serta pencarian koordinat otomatis dari alamat pada modal *Edit Toko*. Jika koneksi gagal atau melebihi batas waktu (*timeout*), antarmuka otomatis beralih ke tampilan *fallback* berupa kartu alamat teks dan tautan langsung Google Maps tanpa menimbulkan galat pada *browser console*.
-2. **Open-Meteo Weather API:** Digunakan untuk menampilkan kondisi cuaca Malang secara *real-time* beserta pintasan rekomendasi kategori kuliner. Jika permintaan gagal, sistem menampilkan penanda informasi statis secara halus.
+2. **Open-Meteo Weather API:** Digunakan untuk menampilkan kondisi cuaca Malang (`Cuaca Hari Ini`) secara *real-time*. Jika permintaan gagal, sistem menampilkan penanda informasi statis secara halus.

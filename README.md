@@ -46,7 +46,7 @@ Antarmuka petaRasa dibangun mengikuti *style guideline* **Neo-Brutalism** (latar
 
 **External Public API Integration & Fallback.** Sistem mengintegrasikan dua layanan publik eksternal secara langsung pada sisi klien (`resources/js/core/externalApis.js`):
 1. **OpenStreetMap + Nominatim + Leaflet:** Visualisasi titik lokasi gerai kuliner di sekitar Kampus UMM dan fitur pencarian koordinat otomatis dari alamat pada formulir *Edit Toko*. Apabila koneksi eksternal gagal atau melewati batas waktu (*timeout*), antarmuka otomatis menampilkan *fallback* berupa kartu alamat teks dan tautan Google Maps tanpa menghasilkan galat konsol.
-2. **Open-Meteo Weather API:** Menampilkan suhu dan kondisi cuaca terkini Kota Malang beserta rekomendasi kategori kuliner yang relevan, dengan *fallback* banner informasi statis apabila layanan tidak terjangkau.
+2. **Open-Meteo Weather API:** Menampilkan suhu dan kondisi cuaca terkini Kota Malang (`Cuaca Hari Ini`) secara *real-time*, dengan *fallback* label statis apabila layanan tidak terjangkau.
 
 ### 2.2. *Entity Relationship Diagram* (ERD) dan Model Penilaian
 
@@ -222,7 +222,7 @@ Pengujian dilakukan melalui dua lapisan verifikasi independen:
 | Lapisan Pengujian | Perintah / Lingkungan | Cakupan Verifikasi | Hasil |
 | :--- | :--- | :--- | :--- |
 | **Otomatis (PHPUnit)** | `php artisan test` (MySQL `petarasa_web_test`) | 9 skenario (*Unit & Feature*): formula audit, katalog wajib autentikasi (`401`) + *scroll pagination*, anti-eskalasi *role*, kode `200/201/401/403/404/409/422`, *upload* foto, CRUD menu/ulasan/admin | **9/9 Passed (107 assertions, 2,25s)** |
-| **Antarmuka (*Browser E2E*)** | `http://127.0.0.1:8000` (`1280×800` & `375×812`) | Seluruh 5 alur peran (Publik, Detail, Pengguna, Pemilik UMKM, Admin), *scroll pagination*, Peta Leaflet, Cuaca Open-Meteo, validasi `422` per-kolom, *route guard* + *flash toast*, & modal konfirmasi kustom | **5/5 Alur Passed · 0 Console Errors** |
+| **Antarmuka (*Browser E2E*)** | `http://127.0.0.1:8000` (`1280×800` & `375×812`) | Gerbang wajib login (`/login`), Beranda (`Toko`/`Map`, *scroll pagination*, cuaca Open-Meteo), Detail Gerai (peta + pin Google Maps, tab Menu & Ulasan), Pengguna, Pemilik UMKM, & Admin; validasi `422` per-kolom, *route guard* + *flash toast*, & modal konfirmasi kustom | **Seluruh Alur Passed · 0 Console Errors** |
 
 ---
 
