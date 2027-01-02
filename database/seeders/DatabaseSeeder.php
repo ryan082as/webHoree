@@ -187,7 +187,7 @@ class DatabaseSeeder extends Seeder
                 'latitude' => -7.9265000,
                 'longitude' => 112.6024000,
                 'tahun_berdiri' => 2021,
-                'foto_path' => 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80',
+                'foto_path' => 'gerai/kopi-senja-tlogomas.jpg',
                 'is_buka' => true,
                 'jam_buka' => '09:00',
                 'jam_tutup' => '23:00',
@@ -217,7 +217,7 @@ class DatabaseSeeder extends Seeder
                 'latitude' => -7.9168000,
                 'longitude' => 112.5875000,
                 'tahun_berdiri' => 2018,
-                'foto_path' => 'https://images.unsplash.com/photo-1555244162-803834f70033?w=600&q=80',
+                'foto_path' => 'gerai/dapur-katering-sengkaling.jpg',
                 'is_buka' => true,
                 'jam_buka' => '07:00',
                 'jam_tutup' => '18:00',
@@ -247,7 +247,7 @@ class DatabaseSeeder extends Seeder
                 'latitude' => -7.9182000,
                 'longitude' => 112.5920000,
                 'tahun_berdiri' => 2022,
-                'foto_path' => 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80',
+                'foto_path' => 'gerai/bakery-pastry-dau.jpg',
                 'is_buka' => true,
                 'jam_buka' => '07:00',
                 'jam_tutup' => '20:00',
@@ -277,7 +277,7 @@ class DatabaseSeeder extends Seeder
                 'latitude' => -7.9289000,
                 'longitude' => 112.6041000,
                 'tahun_berdiri' => 2016,
-                'foto_path' => 'https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=600&q=80',
+                'foto_path' => 'gerai/keripik-apel-malang-jaya.jpg',
                 'is_buka' => true,
                 'jam_buka' => '08:00',
                 'jam_tutup' => '21:00',
@@ -307,7 +307,7 @@ class DatabaseSeeder extends Seeder
                 'latitude' => -7.9234000,
                 'longitude' => 112.5944000,
                 'tahun_berdiri' => 2022,
-                'foto_path' => 'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80',
+                'foto_path' => 'gerai/dimsum-frozen-landungsari.jpg',
                 'is_buka' => false,
                 'jam_buka' => '09:00',
                 'jam_tutup' => '19:00',
@@ -336,7 +336,7 @@ class DatabaseSeeder extends Seeder
                 'latitude' => -7.9242000,
                 'longitude' => 112.5961000,
                 'tahun_berdiri' => 2018,
-                'foto_path' => 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=600&q=80',
+                'foto_path' => 'gerai/warung-lalapan-cak-udi.jpg',
                 'is_buka' => true,
                 'jam_buka' => '16:00',
                 'jam_tutup' => '23:30',
@@ -365,7 +365,7 @@ class DatabaseSeeder extends Seeder
                 'latitude' => -7.9395000,
                 'longitude' => 112.6089000,
                 'tahun_berdiri' => 2023,
-                'foto_path' => 'https://images.unsplash.com/photo-1558857563-b371033873b8?w=600&q=80',
+                'foto_path' => 'gerai/kedai-teh-boba-dinoyo.jpg',
                 'is_buka' => true,
                 'jam_buka' => '10:00',
                 'jam_tutup' => '21:30',
@@ -394,7 +394,7 @@ class DatabaseSeeder extends Seeder
                 'latitude' => -7.9585000,
                 'longitude' => 112.6134000,
                 'tahun_berdiri' => 2019,
-                'foto_path' => 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=600&q=80',
+                'foto_path' => 'gerai/terang-bulan-martabak-sumbersari.jpg',
                 'is_buka' => false,
                 'jam_buka' => '17:00',
                 'jam_tutup' => '23:00',
@@ -423,7 +423,7 @@ class DatabaseSeeder extends Seeder
                 'latitude' => -7.9228000,
                 'longitude' => 112.6009000,
                 'tahun_berdiri' => 2015,
-                'foto_path' => 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80',
+                'foto_path' => 'gerai/soto-lamongan-cak-har.jpg',
                 'is_buka' => true,
                 'jam_buka' => '06:00',
                 'jam_tutup' => '20:00',
@@ -452,7 +452,7 @@ class DatabaseSeeder extends Seeder
                 'latitude' => -7.9151000,
                 'longitude' => 112.5902000,
                 'tahun_berdiri' => 2023,
-                'foto_path' => 'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80',
+                'foto_path' => 'gerai/donat-kentang-kampus.jpg',
                 'is_buka' => true,
                 'jam_buka' => '08:00',
                 'jam_tutup' => '19:30',
@@ -481,7 +481,7 @@ class DatabaseSeeder extends Seeder
                 'latitude' => -7.9250000,
                 'longitude' => 112.6056000,
                 'tahun_berdiri' => 2020,
-                'foto_path' => 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=600&q=80',
+                'foto_path' => 'gerai/ungkep-bebek-bu-endang.jpg',
                 'is_buka' => true,
                 'jam_buka' => '08:00',
                 'jam_tutup' => '17:00',
@@ -599,17 +599,13 @@ class DatabaseSeeder extends Seeder
     private function publishSeedPhotos(): void
     {
         $assetsDir = database_path('seeders/assets');
-        $files = [
-            'kontainer-cafe-umm.jpg',
-            'almeera-warteg.jpg',
-            'bakso-malang-cak-cull.jpg',
-        ];
+        if (! File::isDirectory($assetsDir)) {
+            return;
+        }
 
-        foreach ($files as $file) {
-            $source = $assetsDir.DIRECTORY_SEPARATOR.$file;
-            if (File::exists($source)) {
-                Storage::disk('public')->put('gerai/'.$file, File::get($source));
-            }
+        foreach (File::files($assetsDir) as $file) {
+            $name = $file->getFilename();
+            Storage::disk('public')->put('gerai/'.$name, File::get($file->getPathname()));
         }
     }
 }
