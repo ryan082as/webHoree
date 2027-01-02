@@ -69,8 +69,6 @@
                             <p id="detail-alamat" class="text-sm font-medium mt-3 leading-relaxed">
                                 -
                             </p>
-
-                            <div id="detail-legal-badges" class="flex flex-wrap gap-2 mt-3"></div>
                         </div>
 
                         <div class="pt-3 border-t-2 border-neo-ink/15 flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold">

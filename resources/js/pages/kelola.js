@@ -232,10 +232,6 @@ export function initKelolaPage(currentUser) {
         document.getElementById('edit-toko-tahun').value = gerai.tahun_berdiri || 2024;
         document.getElementById('edit-toko-buka').value = gerai.jam_buka || '08:00';
         document.getElementById('edit-toko-tutup').value = gerai.jam_tutup || '21:00';
-        document.getElementById('edit-toko-halal').checked = Boolean(gerai.sertifikat_halal);
-        document.getElementById('edit-toko-pirt').checked = Boolean(gerai.izin_pirt_bpom);
-        document.getElementById('edit-toko-online').checked = Boolean(gerai.terdaftar_online_food);
-        document.getElementById('edit-toko-qris').checked = Boolean(gerai.adopsi_qris);
         if (fotoInput) fotoInput.value = '';
         if (fotoPreview) fotoPreview.src = gerai.foto_url || '/images/petarasa-logo.png';
 
@@ -293,10 +289,6 @@ export function initKelolaPage(currentUser) {
         formData.append('tahun_berdiri', document.getElementById('edit-toko-tahun').value);
         formData.append('jam_buka', document.getElementById('edit-toko-buka').value);
         formData.append('jam_tutup', document.getElementById('edit-toko-tutup').value);
-        formData.append('sertifikat_halal', document.getElementById('edit-toko-halal').checked ? '1' : '0');
-        formData.append('izin_pirt_bpom', document.getElementById('edit-toko-pirt').checked ? '1' : '0');
-        formData.append('terdaftar_online_food', document.getElementById('edit-toko-online').checked ? '1' : '0');
-        formData.append('adopsi_qris', document.getElementById('edit-toko-qris').checked ? '1' : '0');
 
         if (fotoInput?.files?.[0]) {
             formData.append('foto', fotoInput.files[0]);

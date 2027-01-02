@@ -656,19 +656,6 @@ export function initDetailPage(currentUser) {
                 gmaps.href = `https://www.google.com/maps/search/?api=1&query=${q}`;
             }
 
-            const legalEl = document.getElementById('detail-legal-badges');
-            if (legalEl) {
-                const items = [
-                    g.sertifikat_halal ? '✓ Sertifikat Halal' : null,
-                    g.izin_pirt_bpom ? '✓ Izin P-IRT / BPOM' : null,
-                    g.terdaftar_online_food ? '✓ Online Food' : null,
-                    g.adopsi_qris ? '✓ Pembayaran QRIS' : null,
-                ].filter(Boolean);
-                legalEl.innerHTML = items
-                    .map((label) => `<span class="neo-badge bg-white">${escapeHTML(label)}</span>`)
-                    .join('');
-            }
-
             updateSummaryBadges(g.rating_rata_rata, g.jumlah_ulasan, g.jumlah_menu);
             renderAuditTab(g);
             renderMiniMap(g);

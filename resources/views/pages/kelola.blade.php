@@ -202,25 +202,6 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2 pt-1 text-xs font-mono font-bold">
-                    <label class="flex items-center gap-2 border border-neo-ink bg-white px-2.5 py-2 cursor-pointer">
-                        <input type="checkbox" id="edit-toko-halal" name="sertifikat_halal" class="w-4 h-4">
-                        Sertifikat Halal
-                    </label>
-                    <label class="flex items-center gap-2 border border-neo-ink bg-white px-2.5 py-2 cursor-pointer">
-                        <input type="checkbox" id="edit-toko-pirt" name="izin_pirt_bpom" class="w-4 h-4">
-                        Izin P-IRT / BPOM
-                    </label>
-                    <label class="flex items-center gap-2 border border-neo-ink bg-white px-2.5 py-2 cursor-pointer">
-                        <input type="checkbox" id="edit-toko-online" name="terdaftar_online_food" class="w-4 h-4">
-                        Online Food
-                    </label>
-                    <label class="flex items-center gap-2 border border-neo-ink bg-white px-2.5 py-2 cursor-pointer">
-                        <input type="checkbox" id="edit-toko-qris" name="adopsi_qris" class="w-4 h-4">
-                        Pembayaran QRIS
-                    </label>
-                </div>
-
                 <div class="flex justify-end gap-2 pt-3 border-t-2 border-neo-ink/15">
                     <button type="button" id="btn-cancel-edit-toko" class="neo-btn neo-btn-outline">Batal</button>
                     <button type="submit" id="btn-save-edit-toko" class="neo-btn neo-btn-primary">Simpan Perubahan</button>
