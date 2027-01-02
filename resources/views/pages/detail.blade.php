@@ -71,12 +71,8 @@
                             </p>
                         </div>
 
-                        <div class="pt-3 border-t-2 border-neo-ink/15 flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold">
+                        <div class="pt-3 border-t-2 border-neo-ink/15 flex items-center justify-between gap-2 text-xs font-mono font-bold">
                             <span id="detail-jam">Jam Operasional: -</span>
-                            <a id="detail-gmaps-link" href="#" target="_blank" rel="noopener noreferrer"
-                               class="underline font-extrabold text-neo-ink hover:text-neo-mint-dark">
-                                Buka Rute di Google Maps &nearr;
-                            </a>
                         </div>
                     </div>
                 </div>
@@ -88,7 +84,17 @@
                     <h2 class="font-mono text-xs font-black uppercase tracking-wider">Peta Lokasi</h2>
                     <span id="detail-coords" class="font-mono text-[11px] font-bold text-neo-muted">-</span>
                 </div>
-                <div id="detail-map-canvas" class="w-full h-56 border-2 border-neo-ink bg-neo-surface"></div>
+                <div class="relative">
+                    <div id="detail-map-canvas" class="w-full h-56 border-2 border-neo-ink bg-neo-surface"></div>
+                    <a id="detail-gmaps-link" href="#" target="_blank" rel="noopener noreferrer"
+                       title="Buka Rute di Google Maps" aria-label="Buka Rute di Google Maps"
+                       class="absolute bottom-7 right-3 z-[500] w-11 h-11 rounded-full border-2 border-neo-ink bg-white hover:bg-neo-mint shadow-[3px_3px_0_#111111] flex items-center justify-center transition hover:-translate-x-0.5 hover:-translate-y-0.5">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#52B79B" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+                            <circle cx="12" cy="9" r="2.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+                        </svg>
+                    </a>
+                </div>
                 <div id="detail-map-fallback" class="hidden p-3.5 border-2 border-neo-ink bg-amber-50 text-xs"></div>
             </section>
 
