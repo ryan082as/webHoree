@@ -24,9 +24,9 @@
         </button>
     </section>
 
-    {{-- Catalog Toolbar: Search, Sort, View Switcher, Category & Open Filter --}}
+    {{-- Catalog Toolbar: Search, View Switcher, Category/Open Chips & Sort --}}
     <section class="mb-6 space-y-4">
-        <div class="flex flex-col lg:flex-row gap-3">
+        <div class="flex flex-col sm:flex-row gap-3">
             {{-- Search Input --}}
             <div class="relative flex-1">
                 <label for="search-gerai" class="sr-only">Cari gerai kuliner</label>
@@ -47,45 +47,43 @@
                 </button>
             </div>
 
-            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
-                {{-- Sort Select --}}
-                <div class="flex items-center gap-2 flex-1 sm:flex-initial">
-                    <label for="sort-gerai" class="font-mono text-[11px] font-extrabold uppercase whitespace-nowrap">
-                        Urutkan:
-                    </label>
-                    <select id="sort-gerai" class="neo-input !w-auto !py-2 font-mono text-xs font-bold uppercase cursor-pointer">
-                        <option value="az">A - Z</option>
-                        <option value="za">Z - A</option>
-                        <option value="rating_desc">Tertinggi</option>
-                        <option value="rating_asc">Terendah</option>
-                    </select>
-                </div>
-
-                {{-- View Mode Toggle: Grid / Peta (External API #2: Leaflet OSM) --}}
-                <div class="inline-flex border-2 border-neo-ink bg-neo-card shrink-0" role="group" aria-label="Mode tampilan">
-                    <button type="button" id="btn-view-grid" class="font-mono text-xs font-black uppercase px-3 py-2 bg-neo-mint border-r-2 border-neo-ink cursor-pointer">
-                        Grid
-                    </button>
-                    <button type="button" id="btn-view-map" class="font-mono text-xs font-extrabold uppercase px-3 py-2 bg-neo-card hover:bg-white cursor-pointer">
-                        Peta
-                    </button>
-                </div>
+            {{-- View Mode Toggle: Grid / Peta (External API #2: Leaflet OSM) --}}
+            <div class="inline-flex border-2 border-neo-ink bg-neo-card shrink-0 self-end sm:self-auto" role="group" aria-label="Mode tampilan">
+                <button type="button" id="btn-view-grid" class="font-mono text-xs font-black uppercase px-3 py-2 bg-neo-mint border-r-2 border-neo-ink cursor-pointer">
+                    Grid
+                </button>
+                <button type="button" id="btn-view-map" class="font-mono text-xs font-extrabold uppercase px-3 py-2 bg-neo-card hover:bg-white cursor-pointer">
+                    Peta
+                </button>
             </div>
         </div>
 
-        {{-- Category Chips + Open Toggle (Single Row) --}}
-        <div class="flex items-center gap-2 overflow-x-auto pb-1">
-            <div id="category-chips" class="flex items-center gap-2 shrink-0">
-                <button type="button" class="neo-chip neo-chip-active" data-kategori="Semua">Semua</button>
-                @foreach($kategoriList as $kat)
-                    <button type="button" class="neo-chip" data-kategori="{{ $kat }}">{{ $kat }}</button>
-                @endforeach
+        {{-- Category Chips + Open Toggle (Left) & Sort Select (Right) --}}
+        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 min-w-0">
+                <div id="category-chips" class="flex items-center gap-2 shrink-0">
+                    <button type="button" class="neo-chip neo-chip-active" data-kategori="Semua">Semua</button>
+                    @foreach($kategoriList as $kat)
+                        <button type="button" class="neo-chip" data-kategori="{{ $kat }}">{{ $kat }}</button>
+                    @endforeach
+                </div>
+
+                <button type="button" id="btn-filter-buka" class="neo-chip shrink-0" aria-pressed="false">
+                    <span class="w-2 h-2 rounded-full bg-green-700 inline-block"></span>
+                    Buka
+                </button>
             </div>
 
-            <button type="button" id="btn-filter-buka" class="neo-chip shrink-0" aria-pressed="false">
-                <span class="w-2 h-2 rounded-full bg-green-700 inline-block"></span>
-                Buka
-            </button>
+            <div class="shrink-0 ml-auto">
+                <label for="sort-gerai" class="sr-only">Urutkan gerai</label>
+                <select id="sort-gerai" aria-label="Urutkan gerai"
+                        class="neo-input !w-auto !py-1.5 font-mono text-xs font-bold uppercase cursor-pointer">
+                    <option value="az">A - Z</option>
+                    <option value="za">Z - A</option>
+                    <option value="rating_desc">Tertinggi</option>
+                    <option value="rating_asc">Terendah</option>
+                </select>
+            </div>
         </div>
 
         {{-- Active Result Counter --}}
