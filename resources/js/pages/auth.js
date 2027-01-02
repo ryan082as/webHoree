@@ -57,11 +57,18 @@ export function initAuthPage(currentUser) {
     tabLogin?.addEventListener('click', () => setMode('login'));
     tabRegister?.addEventListener('click', () => setMode('register'));
 
+    const iconPwShow = document.getElementById('icon-pw-show');
+    const iconPwHide = document.getElementById('icon-pw-hide');
+
     togglePwBtn?.addEventListener('click', () => {
         if (!pwInput) return;
         const hidden = pwInput.type === 'password';
         pwInput.type = hidden ? 'text' : 'password';
-        togglePwBtn.textContent = hidden ? 'Tutup' : 'Lihat';
+        iconPwShow?.classList.toggle('hidden', hidden);
+        iconPwHide?.classList.toggle('hidden', !hidden);
+        const label = hidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi';
+        togglePwBtn.setAttribute('aria-label', label);
+        togglePwBtn.setAttribute('title', label);
     });
 
     document.querySelectorAll('.quick-fill-btn').forEach((btn) => {
