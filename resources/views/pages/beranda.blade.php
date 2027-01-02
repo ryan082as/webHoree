@@ -87,10 +87,9 @@
             </div>
         </div>
 
-        {{-- Active Result Counter --}}
-        <div class="flex items-center justify-between text-xs font-mono font-bold text-neo-muted">
-            <span id="gerai-counter">Memuat katalog gerai...</span>
-            <button type="button" id="btn-reset-filters-inline" class="hidden underline text-neo-ink cursor-pointer">
+        {{-- Inline Reset Filter (Only shown when filter active) --}}
+        <div id="gerai-filter-bar" class="hidden justify-end text-xs font-mono font-bold">
+            <button type="button" id="btn-reset-filters-inline" class="underline text-neo-ink cursor-pointer">
                 Reset Filter
             </button>
         </div>

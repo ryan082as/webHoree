@@ -11,7 +11,7 @@ export function initBerandaPage() {
     const sortSelect = document.getElementById('sort-gerai');
     const categoryContainer = document.getElementById('category-chips');
     const filterBukaBtn = document.getElementById('btn-filter-buka');
-    const counterEl = document.getElementById('gerai-counter');
+    const filterBarEl = document.getElementById('gerai-filter-bar');
     const resetInlineBtn = document.getElementById('btn-reset-filters-inline');
     const resetEmptyBtn = document.getElementById('btn-reset-filters-empty');
     const retryBtn = document.getElementById('btn-retry-gerai');
@@ -142,7 +142,8 @@ export function initBerandaPage() {
             state.kategori !== 'Semua' ||
             state.onlyOpen ||
             state.sort !== 'az';
-        resetInlineBtn?.classList.toggle('hidden', !hasActiveFilter);
+        filterBarEl?.classList.toggle('hidden', !hasActiveFilter);
+        filterBarEl?.classList.toggle('flex', hasActiveFilter);
         clearSearchBtn?.classList.toggle('hidden', state.search === '');
     }
 
@@ -164,7 +165,6 @@ export function initBerandaPage() {
             state.hasMore = true;
             state.loadedCount = 0;
             renderSkeletonCards(6);
-            if (counterEl) counterEl.textContent = 'Memuat katalog gerai...';
         } else {
             loadingMoreEl?.classList.remove('hidden');
             loadingMoreEl?.classList.add('flex');
@@ -193,11 +193,7 @@ export function initBerandaPage() {
 
             if (state.loadedCount === 0) {
                 emptyState?.classList.remove('hidden');
-                if (counterEl) counterEl.textContent = '0 dari 0 gerai';
             } else {
-                if (counterEl) {
-                    counterEl.textContent = `${state.loadedCount} dari ${state.total} gerai`;
-                }
                 if (state.hasMore) {
                     loadMoreBtn?.classList.remove('hidden');
                 } else {
@@ -213,7 +209,6 @@ export function initBerandaPage() {
                 gridEl.innerHTML = '';
                 errorState?.classList.remove('hidden');
                 if (errorMsg) errorMsg.textContent = err?.message || 'Koneksi ke server terganggu.';
-                if (counterEl) counterEl.textContent = 'Gagal memuat data';
             } else {
                 loadMoreBtn?.classList.remove('hidden');
                 if (loadMoreBtn) loadMoreBtn.textContent = 'Muat Ulang';
