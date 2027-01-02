@@ -53,13 +53,33 @@ export function initDetailPage(currentUser) {
 
     let activeTab = 'menu';
 
+    function getStatusFromSkor(skor, ulasanCount) {
+        if (ulasanCount <= 0) return 'Belum Dinilai';
+        if (skor >= 85) return 'Sangat Layak';
+        if (skor >= 70) return 'Cukup Layak';
+        if (skor >= 55) return 'Perlu Pembinaan';
+        return 'Risiko Tinggi';
+    }
+
     function updateSummaryBadges(ratingAvg, ulasanCount, menuCount = null) {
+        const avg = Number(ratingAvg || 0);
+        const count = Number(ulasanCount || 0);
+        const skor = count > 0 ? Math.round(avg * 20) : 0;
+
         const ratingPill = document.getElementById('detail-rating-pill');
         if (ratingPill) {
-            ratingPill.textContent = `★ ${Number(ratingAvg || 0).toFixed(1)} (${ulasanCount} ulasan)`;
+            ratingPill.textContent = `★ ${avg.toFixed(1)} (${count} ulasan)`;
+        }
+        const skorPill = document.getElementById('detail-skor-pill');
+        if (skorPill) {
+            skorPill.textContent = `Skor ${skor}/100`;
+        }
+        const statusBadge = document.getElementById('detail-status-kelayakan');
+        if (statusBadge) {
+            statusBadge.textContent = getStatusFromSkor(skor, count);
         }
         const tabUlasanCount = document.getElementById('tab-count-ulasan');
-        if (tabUlasanCount) tabUlasanCount.textContent = String(ulasanCount);
+        if (tabUlasanCount) tabUlasanCount.textContent = String(count);
         if (menuCount !== null) {
             const tabMenuCount = document.getElementById('tab-count-menu');
             if (tabMenuCount) tabMenuCount.textContent = String(menuCount);
@@ -641,7 +661,6 @@ export function initDetailPage(currentUser) {
             }
 
             document.getElementById('detail-kategori').textContent = g.kategori;
-            document.getElementById('detail-skor-pill').textContent = `Skor Audit ${g.skor_total}/100`;
             document.getElementById('detail-nama').textContent = g.nama_usaha;
             document.getElementById('detail-meta').textContent = `PEMILIK: ${g.nama_pemilik} • BERDIRI ${g.tahun_berdiri}`;
             document.getElementById('detail-alamat').textContent = g.lokasi_kota;

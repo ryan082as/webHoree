@@ -70,8 +70,10 @@ export function initBerandaPage() {
         const isBuka = Boolean(item.is_buka);
         const statusClass = isBuka ? 'bg-green-100 text-green-900' : 'bg-red-100 text-red-900';
         const statusText = isBuka ? 'BUKA' : 'TUTUP';
-        const ratingNum = Number(item.rating_rata_rata || 0).toFixed(1);
+        const ratingVal = Number(item.rating_rata_rata || 0);
+        const ratingNum = ratingVal.toFixed(1);
         const ulasanCount = Number(item.jumlah_ulasan || 0);
+        const skorUlasan = ulasanCount > 0 ? Math.round(ratingVal * 20) : 0;
         const menuCount = Number(item.jumlah_menu || 0);
         const fotoUrl = escapeHTML(item.foto_url || '/images/petarasa-logo.png');
 
@@ -86,7 +88,7 @@ export function initBerandaPage() {
                             ${statusText}
                         </span>
                         <span class="neo-badge bg-neo-mint absolute top-2.5 left-2.5">
-                            Skor ${escapeHTML(item.skor_total)}
+                            Skor ${escapeHTML(skorUlasan)}
                         </span>
                     </a>
 

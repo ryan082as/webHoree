@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Services\AssessmentService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -13,6 +14,11 @@ class GeraiResource extends JsonResource
         $avgRaw = $attrs['ulasan_avg_rating_bintang'] ?? null;
         $jumlahUlasan = isset($attrs['ulasan_count']) ? (int) $attrs['ulasan_count'] : 0;
         $jumlahMenu = isset($attrs['menus_count']) ? (int) $attrs['menus_count'] : 0;
+        $ratingAvg = $avgRaw !== null ? round((float) $avgRaw, 1) : 0.0;
+        $skorDariUlasan = $jumlahUlasan > 0 ? (int) round($ratingAvg * 20) : 0;
+        $statusKelayakan = $jumlahUlasan > 0
+            ? app(AssessmentService::class)->tentukanStatusKelayakan($skorDariUlasan)
+            : 'Belum Dinilai';
 
         return [
             'id' => $this->id,
@@ -34,8 +40,9 @@ class GeraiResource extends JsonResource
             'izin_pirt_bpom' => (bool) $this->izin_pirt_bpom,
             'terdaftar_online_food' => (bool) $this->terdaftar_online_food,
             'adopsi_qris' => (bool) $this->adopsi_qris,
-            'skor_total' => (int) $this->skor_total,
-            'status_kelayakan' => $this->status_kelayakan,
+            'skor_total' => $skorDariUlasan,
+            'skor_audit' => (int) $this->skor_total,
+            'status_kelayakan' => $statusKelayakan,
             'skor_aspek' => [
                 'higiene_sanitasi' => (int) $this->skor_higiene,
                 'keuangan_hpp' => (int) $this->skor_keuangan,
@@ -43,7 +50,7 @@ class GeraiResource extends JsonResource
                 'operasional_dapur' => (int) $this->skor_operasional,
             ],
             'rekomendasi_asesor' => $this->rekomendasi_asesor,
-            'rating_rata_rata' => $avgRaw !== null ? round((float) $avgRaw, 1) : 0.0,
+            'rating_rata_rata' => $ratingAvg,
             'jumlah_ulasan' => $jumlahUlasan,
             'jumlah_menu' => $jumlahMenu,
             'created_at' => $this->created_at?->toIso8601String(),

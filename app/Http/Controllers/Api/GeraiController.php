@@ -65,6 +65,8 @@ class GeraiController extends Controller
         $markers = $query->orderBy('id', 'asc')->get()->map(function (UmkmGerai $g) {
             $attrs = $g->getAttributes();
             $avg = $attrs['ulasan_avg_rating_bintang'] ?? null;
+            $ratingAvg = $avg !== null ? round((float) $avg, 1) : 0.0;
+            $jumlahUlasan = (int) ($attrs['ulasan_count'] ?? 0);
 
             return [
                 'id' => $g->id,
@@ -76,9 +78,9 @@ class GeraiController extends Controller
                 'is_buka' => (bool) $g->is_buka,
                 'jam_buka' => $g->jam_buka,
                 'jam_tutup' => $g->jam_tutup,
-                'skor_total' => (int) $g->skor_total,
-                'rating_rata_rata' => $avg !== null ? round((float) $avg, 1) : 0.0,
-                'jumlah_ulasan' => (int) ($attrs['ulasan_count'] ?? 0),
+                'skor_total' => $jumlahUlasan > 0 ? (int) round($ratingAvg * 20) : 0,
+                'rating_rata_rata' => $ratingAvg,
+                'jumlah_ulasan' => $jumlahUlasan,
             ];
         });
 
