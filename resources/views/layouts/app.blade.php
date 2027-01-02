@@ -25,33 +25,33 @@
 <body class="min-h-screen flex flex-col bg-neo-bg text-neo-ink" data-page="@yield('page', 'beranda')">
     {{-- Sticky Top Neo-Brutalist Navbar --}}
     <header id="app-header" class="{{ $isAuthPage ? '' : 'hidden ' }}sticky top-0 z-40 bg-neo-card border-b-2 border-neo-ink">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-            <a href="{{ $isAuthPage ? route('login') : route('beranda') }}" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+            <a href="{{ $isAuthPage ? route('login') : route('beranda') }}" class="flex items-center gap-2 shrink-0 group">
                 <img
                     src="{{ asset('images/petarasa-logo.png') }}"
                     alt="Logo petaRasa"
-                    class="w-10 h-10 object-contain"
+                    class="w-8 h-8 object-contain"
                 >
-                <span class="text-base sm:text-lg font-black tracking-wider uppercase leading-none">PETARASA</span>
+                <span class="text-sm sm:text-base font-black tracking-wider uppercase leading-none">PETARASA</span>
             </a>
 
             @if(!$isAuthPage)
                 {{-- Desktop Nav --}}
-                <nav class="hidden md:flex items-center gap-2" aria-label="Navigasi Utama">
+                <nav class="hidden md:flex items-center gap-1.5" aria-label="Navigasi Utama">
                     <a href="{{ route('beranda') }}" data-nav="beranda"
-                       class="font-mono text-xs font-extrabold uppercase tracking-wider px-3 py-2 border-2 border-transparent hover:border-neo-ink hover:bg-white transition">
+                       class="font-mono text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1.5 border-2 border-transparent hover:border-neo-ink hover:bg-white transition">
                         Beranda
                     </a>
 
                     {{-- Menu khusus Pemilik UMKM (ditampilkan dinamis oleh JS sesuai role) --}}
                     <a href="{{ route('kelola') }}" id="nav-kelola-desktop" data-nav="kelola"
-                       class="hidden font-mono text-xs font-extrabold uppercase tracking-wider px-3 py-2 border-2 border-neo-ink bg-neo-mint shadow-[2px_2px_0_#111111] hover:bg-[#46a88c] transition">
+                       class="hidden font-mono text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1.5 border-2 border-neo-ink bg-neo-mint shadow-[2px_2px_0_#111111] hover:bg-[#46a88c] transition">
                         Kelola Toko
                     </a>
 
                     {{-- Menu khusus Admin (ditampilkan dinamis oleh JS sesuai role) --}}
                     <a href="{{ route('admin.pemilik') }}" id="nav-admin-desktop" data-nav="admin-pemilik"
-                       class="hidden font-mono text-xs font-extrabold uppercase tracking-wider px-3 py-2 border-2 border-neo-ink bg-neo-mint shadow-[2px_2px_0_#111111] hover:bg-[#46a88c] transition">
+                       class="hidden font-mono text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1.5 border-2 border-neo-ink bg-neo-mint shadow-[2px_2px_0_#111111] hover:bg-[#46a88c] transition">
                         Kelola Pemilik UMKM
                     </a>
                 </nav>

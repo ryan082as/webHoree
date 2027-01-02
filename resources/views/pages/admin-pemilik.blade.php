@@ -15,12 +15,12 @@
         <button type="button" id="btn-retry-admin" class="neo-btn neo-btn-primary">Muat Ulang</button>
     </div>
 
-    <div id="admin-content" class="hidden space-y-6">
+    <div id="admin-content" class="hidden space-y-4">
         {{-- Header Panel --}}
-        <section class="neo-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <span class="neo-badge bg-neo-mint mb-2">Administrator</span>
-                <h1 class="text-xl sm:text-2xl font-black uppercase tracking-tight">Kelola Pemilik UMKM</h1>
+        <section class="neo-card p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <span class="neo-badge bg-neo-mint">Administrator</span>
+                <h1 class="text-base sm:text-lg font-black uppercase tracking-tight">Kelola Pemilik UMKM</h1>
             </div>
             <button type="button" id="btn-open-add-owner" class="neo-btn neo-btn-primary shrink-0">
                 + Tambah Pemilik UMKM
@@ -29,10 +29,10 @@
 
         {{-- Search & Scroll-Paginated Table --}}
         <section class="neo-card overflow-hidden">
-            <div class="p-4 sm:p-5 border-b-2 border-neo-ink bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex-1">
+            <div class="p-3 sm:p-4 border-b-2 border-neo-ink bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex-1 max-w-md">
                     <label for="admin-owner-search" class="sr-only">Cari nama UMKM atau email</label>
-                    <input id="admin-owner-search" type="search"
+                    <input id="admin-owner-search" type="text" inputmode="search"
                            placeholder="Cari berdasarkan nama UMKM atau alamat email..."
                            class="neo-input">
                 </div>

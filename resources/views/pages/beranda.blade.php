@@ -40,10 +40,10 @@
 
             {{-- View Mode Toggle: Toko / Map (External API #2: Leaflet OSM) --}}
             <div class="inline-flex border-2 border-neo-ink bg-neo-card shrink-0 self-end sm:self-auto" role="group" aria-label="Mode tampilan">
-                <button type="button" id="btn-view-grid" class="font-mono text-xs font-black uppercase px-3 py-2 bg-neo-mint border-r-2 border-neo-ink cursor-pointer">
+                <button type="button" id="btn-view-grid" class="font-mono text-[11px] font-black uppercase px-2.5 py-1.5 bg-neo-mint border-r-2 border-neo-ink cursor-pointer">
                     Toko
                 </button>
-                <button type="button" id="btn-view-map" class="font-mono text-xs font-extrabold uppercase px-3 py-2 bg-neo-card hover:bg-white cursor-pointer">
+                <button type="button" id="btn-view-map" class="font-mono text-[11px] font-extrabold uppercase px-2.5 py-1.5 bg-neo-card hover:bg-white cursor-pointer">
                     Map
                 </button>
             </div>
@@ -68,8 +68,8 @@
             <div class="flex items-center gap-2 shrink-0 ml-auto">
                 <button type="button" id="btn-refresh-gerai"
                         title="Muat Ulang" aria-label="Muat Ulang"
-                        class="w-9 h-9 border-2 border-neo-ink bg-white hover:bg-neo-mint shadow-[2px_2px_0_#111111] flex items-center justify-center transition cursor-pointer">
-                    <svg id="icon-refresh-gerai" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                        class="w-8 h-8 border-2 border-neo-ink bg-white hover:bg-neo-mint shadow-[2px_2px_0_#111111] flex items-center justify-center transition cursor-pointer">
+                    <svg id="icon-refresh-gerai" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
                         <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
                         <polyline points="21 3 21 9 15 9"/>
                     </svg>
@@ -77,7 +77,7 @@
 
                 <label for="sort-gerai" class="sr-only">Urutkan gerai</label>
                 <select id="sort-gerai" aria-label="Urutkan gerai"
-                        class="neo-input !w-auto !py-1.5 font-mono text-xs font-bold uppercase cursor-pointer">
+                        class="neo-input !w-auto !py-1 font-mono text-[11px] font-bold uppercase cursor-pointer">
                     <option value="az">A - Z</option>
                     <option value="za">Z - A</option>
                     <option value="rating_desc">Tertinggi</option>
