@@ -18,12 +18,7 @@
                     alt="Logo petaRasa"
                     class="w-10 h-10 object-contain"
                 >
-                <div>
-                    <span class="block text-base sm:text-lg font-black tracking-wider uppercase leading-none">PETARASA</span>
-                    <span class="hidden sm:block font-mono text-[10px] font-bold text-neo-muted tracking-wide uppercase mt-0.5">
-                        Kuliner UMKM Malang &amp; UMM
-                    </span>
-                </div>
+                <span class="text-base sm:text-lg font-black tracking-wider uppercase leading-none">PETARASA</span>
             </a>
 
             {{-- Desktop Nav --}}
