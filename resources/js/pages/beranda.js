@@ -56,9 +56,8 @@ export function initBerandaPage() {
                 <article class="neo-card overflow-hidden">
                     <div class="h-44 skeleton-pulse border-b-2 border-neo-ink"></div>
                     <div class="p-4 space-y-3">
-                        <div class="h-5 w-3/4 skeleton-pulse"></div>
                         <div class="h-4 w-1/2 skeleton-pulse"></div>
-                        <div class="h-4 w-full skeleton-pulse"></div>
+                        <div class="h-5 w-3/4 skeleton-pulse"></div>
                         <div class="h-9 w-full skeleton-pulse"></div>
                     </div>
                 </article>
@@ -104,10 +103,6 @@ export function initBerandaPage() {
                                 ${escapeHTML(item.nama_usaha)}
                             </a>
                         </h2>
-
-                        <p class="text-xs text-neo-muted line-clamp-2 leading-relaxed">
-                            ${escapeHTML(item.lokasi_kota)}
-                        </p>
                     </div>
                 </div>
 
