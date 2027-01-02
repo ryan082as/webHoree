@@ -193,17 +193,17 @@ export function initBerandaPage() {
 
             if (state.loadedCount === 0) {
                 emptyState?.classList.remove('hidden');
-                if (counterEl) counterEl.textContent = 'Menampilkan 0 dari 0 gerai';
+                if (counterEl) counterEl.textContent = '0 dari 0 gerai';
             } else {
                 if (counterEl) {
-                    counterEl.textContent = `Menampilkan ${state.loadedCount} dari ${state.total} gerai UMKM`;
+                    counterEl.textContent = `${state.loadedCount} dari ${state.total} gerai`;
                 }
                 if (state.hasMore) {
                     loadMoreBtn?.classList.remove('hidden');
                 } else {
                     endNoteEl?.classList.remove('hidden');
                     if (endNoteEl) {
-                        endNoteEl.textContent = `Semua ${state.total} gerai telah ditampilkan`;
+                        endNoteEl.textContent = `${state.total} dari ${state.total} gerai ditampilkan`;
                     }
                 }
             }
@@ -212,11 +212,11 @@ export function initBerandaPage() {
             if (reset) {
                 gridEl.innerHTML = '';
                 errorState?.classList.remove('hidden');
-                if (errorMsg) errorMsg.textContent = err?.message || 'Gagal menghubungi API katalog gerai.';
+                if (errorMsg) errorMsg.textContent = err?.message || 'Koneksi ke server terganggu.';
                 if (counterEl) counterEl.textContent = 'Gagal memuat data';
             } else {
                 loadMoreBtn?.classList.remove('hidden');
-                if (loadMoreBtn) loadMoreBtn.textContent = 'Gagal Memuat — Coba Lagi';
+                if (loadMoreBtn) loadMoreBtn.textContent = 'Muat Ulang';
             }
         } finally {
             if (seq === state.reqSeq) {
@@ -297,8 +297,8 @@ export function initBerandaPage() {
                         )
                         .join('');
                     mapFallback.innerHTML = `
-                        <p class="font-mono font-black uppercase mb-2">Mode Fallback Peta (OpenStreetMap tidak terjangkau)</p>
-                        <ul>${listHtml || '<li>Tidak ada lokasi untuk filter ini.</li>'}</ul>
+                        <p class="font-mono font-black uppercase mb-2">Peta tidak tersedia. Daftar lokasi:</p>
+                        <ul>${listHtml || '<li>Data lokasi tidak tersedia.</li>'}</ul>
                     `;
                 }
             }
@@ -372,7 +372,7 @@ export function initBerandaPage() {
     resetEmptyBtn?.addEventListener('click', resetAllFilters);
     retryBtn?.addEventListener('click', () => fetchGeraiPage({ reset: true }));
     loadMoreBtn?.addEventListener('click', () => {
-        if (loadMoreBtn) loadMoreBtn.textContent = 'Muat Lebih Banyak Gerai';
+        if (loadMoreBtn) loadMoreBtn.textContent = 'Muat Lainnya';
         fetchGeraiPage({ reset: false });
     });
 
@@ -417,8 +417,8 @@ export function initBerandaPage() {
         if (iconEl) iconEl.textContent = weather.icon;
         if (titleEl) {
             titleEl.textContent = weather.ok
-                ? `Cuaca Kampus UMM Malang: ${weather.temperature}°C • ${weather.label}`
-                : 'Rekomendasi Kuliner Sekitar Kampus UMM (Mode Fallback)';
+                ? `Cuaca UMM: ${weather.temperature}°C • ${weather.label}`
+                : 'Kuliner Area Kampus UMM';
         }
         if (subEl) subEl.textContent = weather.saran;
 

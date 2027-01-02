@@ -12,10 +12,10 @@
             </span>
             <div>
                 <p id="weather-title" class="font-mono text-xs font-black uppercase tracking-wide">
-                    Memuat Cuaca Area Kampus UMM Malang...
+                    Cuaca Area UMM
                 </p>
                 <p id="weather-subtitle" class="text-xs text-neo-muted mt-0.5">
-                    Menghubungkan ke layanan Open-Meteo untuk rekomendasi kuliner.
+                    Memuat data cuaca Malang.
                 </p>
             </div>
         </div>
@@ -33,7 +33,7 @@
                 <input
                     id="search-gerai"
                     type="search"
-                    placeholder="Cari nama gerai, pemilik, atau lokasi di Malang..."
+                    placeholder="Cari gerai, pemilik, atau lokasi..."
                     class="neo-input pr-10"
                     autocomplete="off"
                 >
@@ -104,10 +104,10 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
                     <h2 class="font-mono text-xs font-black uppercase tracking-wider">
-                        Peta Sebaran Gerai Kuliner (OpenStreetMap)
+                        Peta Sebaran Gerai
                     </h2>
                     <p class="text-xs text-neo-muted">
-                        Klik pin lokasi pada peta untuk melihat status buka, rating, dan membuka detail gerai.
+                        Pilih penanda untuk melihat ringkasan gerai.
                     </p>
                 </div>
                 <span id="map-marker-count" class="neo-badge bg-neo-mint">0 Lokasi</span>
@@ -123,10 +123,10 @@
 
         {{-- Error State --}}
         <div id="gerai-error-state" class="hidden neo-card p-8 text-center">
-            <p class="font-mono text-sm font-black uppercase text-red-700 mb-1">Gagal Memuat Katalog Gerai</p>
-            <p id="gerai-error-message" class="text-sm text-neo-muted mb-4">Terjadi gangguan koneksi ke server API.</p>
+            <p class="font-mono text-sm font-black uppercase text-red-700 mb-1">Data Gagal Dimuat</p>
+            <p id="gerai-error-message" class="text-sm text-neo-muted mb-4">Koneksi ke server terganggu.</p>
             <button type="button" id="btn-retry-gerai" class="neo-btn neo-btn-primary">
-                Coba Hubungkan Lagi
+                Muat Ulang
             </button>
         </div>
 
@@ -134,10 +134,10 @@
         <div id="gerai-empty-state" class="hidden neo-card p-8 text-center">
             <p class="font-mono text-sm font-black uppercase mb-1">Gerai Tidak Ditemukan</p>
             <p class="text-sm text-neo-muted mb-4">
-                Tidak ada gerai UMKM yang cocok dengan kata kunci atau filter yang dipilih.
+                Tidak ada data gerai yang sesuai dengan filter.
             </p>
             <button type="button" id="btn-reset-filters-empty" class="neo-btn neo-btn-primary">
-                Reset Pencarian &amp; Filter
+                Reset Filter
             </button>
         </div>
 
@@ -146,13 +146,13 @@
             <div id="gerai-sentinel" class="w-full h-2" aria-hidden="true"></div>
             <div id="gerai-loading-more" class="hidden items-center gap-2 font-mono text-xs font-bold uppercase text-neo-muted">
                 <span class="w-4 h-4 border-2 border-neo-ink border-t-neo-mint rounded-full animate-spin inline-block"></span>
-                Memuat gerai lainnya...
+                Memuat data...
             </div>
             <button type="button" id="btn-load-more-gerai" class="hidden neo-btn neo-btn-outline">
-                Muat Lebih Banyak Gerai
+                Muat Lainnya
             </button>
             <p id="gerai-end-note" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
-                Semua gerai telah ditampilkan
+                Seluruh data ditampilkan
             </p>
         </div>
     </section>

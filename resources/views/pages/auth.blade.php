@@ -13,7 +13,7 @@
                 </div>
                 <h1 id="auth-heading" class="text-xl font-black uppercase tracking-wider">Masuk petaRasa</h1>
                 <p id="auth-subheading" class="text-xs text-neo-muted mt-1">
-                    Masuk sebagai Pengguna, Pemilik UMKM, atau Admin untuk mengakses fitur lengkap.
+                    Autentikasi akun Pengguna, Pemilik UMKM, atau Admin.
                 </p>
             </div>
 
@@ -66,7 +66,7 @@
                 {{-- Demo Accounts Reference for Evaluators --}}
                 <div class="mt-6 pt-4 border-t-2 border-neo-ink/15">
                     <p class="font-mono text-[11px] font-black uppercase tracking-wide mb-2">
-                        Akun Uji Cepat (Password: <span class="bg-white px-1 border border-neo-ink">petarasa123</span>)
+                        Akun Uji (Sandi: <span class="bg-white px-1 border border-neo-ink">petarasa123</span>)
                     </p>
                     <div class="grid grid-cols-1 gap-1.5 text-[11px] font-mono">
                         <button type="button" data-quick-email="mahasiswa@petarasa.id"

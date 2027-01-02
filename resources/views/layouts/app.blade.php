@@ -112,7 +112,7 @@
                 &copy; 2026 PETARASA UMKM &bull; PETUNJUK PASTI KULINER PILIHAN
             </p>
             <p class="font-mono text-[11px] font-semibold text-neo-muted">
-                Pemrograman Web &bull; Laravel RESTful API + PHP Blade &bull; Informatika UMM
+                Informatika UMM &bull; Pemrograman Web
             </p>
         </div>
     </footer>
@@ -126,17 +126,17 @@
     <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/70 items-center justify-center p-4" role="dialog" aria-modal="true">
         <div class="neo-card w-full max-w-md p-5 sm:p-6">
             <h3 id="confirm-modal-title" class="font-mono text-sm font-black uppercase tracking-wider mb-2">
-                Konfirmasi Tindakan
+                Konfirmasi
             </h3>
             <p id="confirm-modal-message" class="text-sm text-neo-muted leading-relaxed mb-5">
-                Apakah Anda yakin ingin melanjutkan?
+                Lanjutkan tindakan ini?
             </p>
             <div class="flex items-center justify-end gap-2.5">
                 <button type="button" id="confirm-modal-cancel" class="neo-btn neo-btn-outline">
                     Batal
                 </button>
                 <button type="button" id="confirm-modal-ok" class="neo-btn neo-btn-danger">
-                    Ya, Lanjutkan
+                    Lanjutkan
                 </button>
             </div>
         </div>

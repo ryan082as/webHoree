@@ -24,7 +24,7 @@ class PemilikGeraiController extends Controller
 
         if (! $gerai) {
             return response()->json([
-                'message' => 'Gerai UMKM untuk akun Anda belum ditemukan. Hubungi Admin petaRasa.',
+                'message' => 'Gerai belum terhubung dengan akun ini.',
             ], 404);
         }
 
@@ -61,7 +61,7 @@ class PemilikGeraiController extends Controller
             ->loadCount(['menus', 'ulasan']);
 
         return (new GeraiResource($gerai))
-            ->additional(['message' => 'Profil gerai berhasil diperbarui.'])
+            ->additional(['message' => 'Profil gerai diperbarui.'])
             ->response()
             ->setStatusCode(200);
     }
@@ -87,7 +87,7 @@ class PemilikGeraiController extends Controller
         $label = $gerai->is_buka ? 'BUKA' : 'TUTUP';
 
         return (new GeraiResource($gerai))
-            ->additional(['message' => "Status gerai berhasil diubah menjadi {$label}."])
+            ->additional(['message' => "Status gerai diubah menjadi {$label}."])
             ->response()
             ->setStatusCode(200);
     }

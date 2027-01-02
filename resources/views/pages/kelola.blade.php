@@ -12,9 +12,9 @@
 
     {{-- Error / Forbidden State --}}
     <div id="kelola-error" class="hidden neo-card p-8 text-center">
-        <p class="font-mono text-sm font-black uppercase text-red-700 mb-1">Akses Kelola Toko Gagal</p>
-        <p id="kelola-error-msg" class="text-sm text-neo-muted mb-4">Terjadi kesalahan saat memuat data gerai Anda.</p>
-        <button type="button" id="btn-retry-kelola" class="neo-btn neo-btn-primary">Coba Lagi</button>
+        <p class="font-mono text-sm font-black uppercase text-red-700 mb-1">Data Gerai Gagal Dimuat</p>
+        <p id="kelola-error-msg" class="text-sm text-neo-muted mb-4">Koneksi ke server terganggu.</p>
+        <button type="button" id="btn-retry-kelola" class="neo-btn neo-btn-primary">Muat Ulang</button>
     </div>
 
     {{-- Main Kelola Toko Content --}}
@@ -60,10 +60,10 @@
             <div class="p-4 sm:p-5 border-b-2 border-neo-ink bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h2 class="font-mono text-sm font-black uppercase tracking-wider">
-                        Daftar Menu Gerai (<span id="kelola-menu-total">0</span>)
+                        Daftar Menu (<span id="kelola-menu-total">0</span>)
                     </h2>
                     <p class="text-xs text-neo-muted mt-0.5">
-                        Kelola seluruh menu secara asinkron. Scroll ke bawah untuk memuat halaman menu berikutnya.
+                        Pengelolaan menu dan harga gerai.
                     </p>
                 </div>
 
@@ -90,8 +90,8 @@
                 <div id="kelola-menu-list" class="divide-y-2 divide-neo-ink/15 border-2 border-neo-ink bg-white"></div>
 
                 <div id="kelola-menu-empty" class="hidden p-8 text-center border-2 border-neo-ink bg-white">
-                    <p class="font-mono text-xs font-black uppercase mb-1">Belum Ada Menu</p>
-                    <p class="text-xs text-neo-muted mb-3">Tambahkan menu pertama untuk gerai Anda atau ubah kata kunci pencarian.</p>
+                    <p class="font-mono text-xs font-black uppercase mb-1">Menu Tidak Ditemukan</p>
+                    <p class="text-xs text-neo-muted mb-3">Belum ada menu terdaftar atau kata kunci tidak sesuai.</p>
                     <button type="button" id="btn-empty-add-menu" class="neo-btn neo-btn-primary">+ Tambah Menu</button>
                 </div>
 
@@ -99,13 +99,13 @@
                     <div id="kelola-menu-sentinel" class="w-full h-2" aria-hidden="true"></div>
                     <div id="kelola-menu-loading" class="hidden items-center gap-2 font-mono text-xs font-bold uppercase text-neo-muted">
                         <span class="w-4 h-4 border-2 border-neo-ink border-t-neo-mint rounded-full animate-spin inline-block"></span>
-                        Memuat menu lainnya...
+                        Memuat menu...
                     </div>
                     <button type="button" id="btn-kelola-load-more-menu" class="hidden neo-btn neo-btn-outline">
-                        Muat Menu Lainnya
+                        Muat Lainnya
                     </button>
                     <p id="kelola-menu-end" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
-                        Semua menu telah ditampilkan
+                        Seluruh menu ditampilkan
                     </p>
                 </div>
             </div>
@@ -122,10 +122,10 @@
 
             <form id="form-edit-toko" class="space-y-3.5" novalidate>
                 <div>
-                    <label for="edit-toko-nama-usaha" class="neo-label">Nama UMKM (Dikelola Admin)</label>
+                    <label for="edit-toko-nama-usaha" class="neo-label">Nama UMKM</label>
                     <input id="edit-toko-nama-usaha" type="text" readonly
                            class="neo-input !bg-neo-surface !text-neo-muted cursor-not-allowed">
-                    <span class="text-[11px] text-neo-muted">Hubungi Admin petaRasa jika ingin mengubah nama resmi UMKM.</span>
+                    <span class="text-[11px] text-neo-muted">Perubahan nama UMKM dilakukan oleh Admin.</span>
                 </div>
 
                 {{-- Upload Foto FormData --}}
@@ -164,7 +164,7 @@
                         <label for="edit-toko-lokasi" class="neo-label !mb-0">Alamat Lokasi Gerai</label>
                         <button type="button" id="btn-geocode-alamat"
                                 class="font-mono text-[10px] font-black uppercase px-2 py-1 border border-neo-ink bg-neo-mint hover:bg-[#46a88c] cursor-pointer">
-                            Cari Koordinat Otomatis
+                            Deteksi Koordinat
                         </button>
                     </div>
                     <input id="edit-toko-lokasi" name="lokasi_kota" type="text" class="neo-input">
@@ -271,7 +271,7 @@
                     <h3 class="font-mono text-sm font-black uppercase tracking-wider">
                         Ulasan Pelanggan (<span id="owner-ulasan-total">0</span>)
                     </h3>
-                    <p class="text-xs text-neo-muted">Balas ulasan atas nama gerai atau hapus ulasan yang tidak sesuai.</p>
+                    <p class="text-xs text-neo-muted">Tanggapi atau moderasi ulasan gerai.</p>
                 </div>
                 <button type="button" id="btn-close-ulasan-owner" class="neo-btn neo-btn-outline !px-2.5 !py-1">&times;</button>
             </div>
@@ -279,19 +279,19 @@
             <div id="owner-ulasan-scroll-container" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 bg-neo-card">
                 <div id="owner-ulasan-list" class="space-y-3"></div>
                 <div id="owner-ulasan-empty" class="hidden p-6 text-center border-2 border-neo-ink bg-white text-xs font-mono font-bold uppercase text-neo-muted">
-                    Belum ada ulasan masuk untuk gerai Anda.
+                    Belum ada ulasan.
                 </div>
                 <div class="flex flex-col items-center gap-2 pt-1">
                     <div id="owner-ulasan-sentinel" class="w-full h-2"></div>
                     <div id="owner-ulasan-loading" class="hidden items-center gap-2 font-mono text-xs font-bold uppercase text-neo-muted">
                         <span class="w-4 h-4 border-2 border-neo-ink border-t-neo-mint rounded-full animate-spin inline-block"></span>
-                        Memuat ulasan lainnya...
+                        Memuat ulasan...
                     </div>
                     <button type="button" id="btn-owner-load-more-ulasan" class="hidden neo-btn neo-btn-outline">
-                        Muat Ulasan Lainnya
+                        Muat Lainnya
                     </button>
                     <p id="owner-ulasan-end" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
-                        Semua ulasan telah ditampilkan
+                        Seluruh ulasan ditampilkan
                     </p>
                 </div>
             </div>

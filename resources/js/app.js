@@ -71,8 +71,8 @@ function renderNavbar(user) {
 async function handleLogout() {
     const confirmed = await openConfirmModal({
         title: 'Konfirmasi Keluar',
-        message: 'Apakah Anda yakin ingin keluar dari sesi akun petaRasa saat ini?',
-        confirmLabel: 'Keluar Sekarang',
+        message: 'Keluar dari sesi petaRasa?',
+        confirmLabel: 'Keluar',
         variant: 'danger',
     });
 
@@ -85,7 +85,7 @@ async function handleLogout() {
     } finally {
         clearSession();
         renderNavbar(null);
-        setFlashToast('Anda telah keluar dari sesi.', 'info');
+        setFlashToast('Sesi diakhiri.', 'info');
         window.location.href = '/';
     }
 }

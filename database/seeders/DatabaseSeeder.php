@@ -589,7 +589,7 @@ class DatabaseSeeder extends Seeder
                     BalasanUlasan::create([
                         'ulasan_id' => $ulasan->id,
                         'user_id' => $owner->id,
-                        'teks_pesan' => "Terima kasih banyak kak {$reviewer->name} atas ulasan dan dukungannya untuk {$gerai->nama_usaha}! Ditunggu kedatangannya kembali.",
+                        'teks_pesan' => "Terima kasih atas ulasan yang diberikan untuk {$gerai->nama_usaha}. Masukan dicatat sebagai bahan evaluasi layanan.",
                     ]);
                 }
             }

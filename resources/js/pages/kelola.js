@@ -22,12 +22,12 @@ export function initKelolaPage(currentUser) {
 
     // Route guard: khusus Pemilik UMKM
     if (!currentUser) {
-        setFlashToast('Silakan masuk sebagai Pemilik UMKM terlebih dahulu.', 'error');
+        setFlashToast('Akses memerlukan akun Pemilik UMKM.', 'error');
         window.location.href = '/login';
         return;
     }
     if (currentUser.role !== 'pemilik_umkm') {
-        setFlashToast('Halaman Kelola Toko hanya dapat diakses oleh akun Pemilik UMKM.', 'error');
+        setFlashToast('Akses Kelola Toko terbatas untuk Pemilik UMKM.', 'error');
         window.location.href = '/';
         return;
     }
@@ -176,7 +176,7 @@ export function initKelolaPage(currentUser) {
                 menuLoadMoreBtn?.classList.remove('hidden');
             } else {
                 menuEndEl?.classList.remove('hidden');
-                if (menuEndEl) menuEndEl.textContent = `Semua ${menuState.total} menu telah ditampilkan`;
+                if (menuEndEl) menuEndEl.textContent = `${menuState.total} dari ${menuState.total} menu ditampilkan`;
             }
         } catch (err) {
             if (seq === menuState.seq) {
@@ -268,13 +268,13 @@ export function initKelolaPage(currentUser) {
             if (res.ok) {
                 document.getElementById('edit-toko-lat').value = String(res.latitude);
                 document.getElementById('edit-toko-lng').value = String(res.longitude);
-                showToast('Koordinat lokasi ditemukan dari OpenStreetMap Nominatim.', 'success');
+                showToast('Koordinat berhasil diperoleh.', 'success');
             } else {
                 showToast(res.message, 'info');
             }
         } finally {
             btnGeocode.disabled = false;
-            btnGeocode.textContent = 'Cari Koordinat Otomatis';
+            btnGeocode.textContent = 'Deteksi Koordinat';
         }
     });
 
@@ -419,8 +419,8 @@ export function initKelolaPage(currentUser) {
             const nama = delBtn.dataset.nama || 'menu ini';
             const ok = await openConfirmModal({
                 title: 'Hapus Menu',
-                message: `Yakin ingin menghapus "${nama}" dari daftar menu gerai Anda?`,
-                confirmLabel: 'Hapus Menu',
+                message: `Hapus menu "${nama}"?`,
+                confirmLabel: 'Hapus',
                 variant: 'danger',
             });
             if (!ok) return;
@@ -614,7 +614,7 @@ export function initKelolaPage(currentUser) {
         const btn = form.querySelector('button[type="submit"]');
         const teks = input?.value?.trim() || '';
         if (!teks) {
-            showToast('Tulis isi balasan terlebih dahulu.', 'error');
+            showToast('Isi balasan wajib diisi.', 'error');
             return;
         }
 
@@ -639,9 +639,9 @@ export function initKelolaPage(currentUser) {
         if (!delBtn) return;
 
         const ok = await openConfirmModal({
-            title: 'Hapus Ulasan Pelanggan',
-            message: `Hapus ulasan dari "${delBtn.dataset.nama}" beserta seluruh balasannya?`,
-            confirmLabel: 'Hapus Ulasan',
+            title: 'Hapus Ulasan',
+            message: `Hapus ulasan "${delBtn.dataset.nama}" beserta balasannya?`,
+            confirmLabel: 'Hapus',
             variant: 'danger',
         });
         if (!ok) return;

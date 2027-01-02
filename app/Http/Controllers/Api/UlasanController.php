@@ -60,7 +60,7 @@ class UlasanController extends Controller
 
         if ($alreadyReviewed) {
             return response()->json([
-                'message' => 'Anda sudah menulis ulasan untuk gerai ini. Gunakan tombol Edit pada ulasan Anda.',
+                'message' => 'Ulasan pada gerai ini sudah tercatat. Gunakan fitur Edit untuk memperbarui.',
             ], 409);
         }
 
@@ -75,7 +75,7 @@ class UlasanController extends Controller
         $ulasan->load(['user', 'balasan.user']);
 
         return (new UlasanResource($ulasan))
-            ->additional(['message' => 'Ulasan Anda berhasil dikirim.'])
+            ->additional(['message' => 'Ulasan tersimpan.'])
             ->response()
             ->setStatusCode(201);
     }
@@ -93,7 +93,7 @@ class UlasanController extends Controller
         $ulasan->load(['user', 'balasan.user']);
 
         return (new UlasanResource($ulasan))
-            ->additional(['message' => 'Ulasan berhasil diperbarui.'])
+            ->additional(['message' => 'Ulasan diperbarui.'])
             ->response()
             ->setStatusCode(200);
     }
@@ -105,7 +105,7 @@ class UlasanController extends Controller
         $ulasan->delete();
 
         return response()->json([
-            'message' => 'Ulasan berhasil dihapus.',
+            'message' => 'Ulasan dihapus.',
         ], 200);
     }
 
@@ -122,7 +122,7 @@ class UlasanController extends Controller
         $balasan->load('user');
 
         return (new BalasanResource($balasan))
-            ->additional(['message' => 'Balasan resmi gerai berhasil dikirim.'])
+            ->additional(['message' => 'Balasan terkirim.'])
             ->response()
             ->setStatusCode(201);
     }

@@ -28,7 +28,7 @@ class AuthController extends Controller
         $token = $user->createToken('petarasa-web')->plainTextToken;
 
         return response()->json([
-            'message' => 'Pendaftaran akun berhasil.',
+            'message' => 'Akun terdaftar.',
             'user' => new UserResource($user),
             'token' => $token,
         ], 201);
@@ -45,14 +45,14 @@ class AuthController extends Controller
 
         if (! $user || ! Hash::check($validated['password'], $user->password)) {
             return response()->json([
-                'message' => 'Alamat email atau kata sandi tidak sesuai.',
+                'message' => 'Email atau kata sandi tidak sesuai.',
             ], 401);
         }
 
         $token = $user->createToken('petarasa-web')->plainTextToken;
 
         return response()->json([
-            'message' => 'Berhasil masuk ke petaRasa.',
+            'message' => 'Autentikasi berhasil.',
             'user' => new UserResource($user),
             'token' => $token,
         ], 200);
@@ -73,7 +73,7 @@ class AuthController extends Controller
         $request->user()?->currentAccessToken()?->delete();
 
         return response()->json([
-            'message' => 'Berhasil keluar dari sesi.',
+            'message' => 'Sesi diakhiri.',
         ], 200);
     }
 }

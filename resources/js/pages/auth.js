@@ -45,13 +45,13 @@ export function initAuthPage(currentUser) {
         tabRegister?.classList.toggle('bg-neo-surface', !isRegister);
 
         nameWrap?.classList.toggle('hidden', !isRegister);
-        if (heading) heading.textContent = isRegister ? 'Daftar Pengguna Baru' : 'Masuk petaRasa';
+        if (heading) heading.textContent = isRegister ? 'Daftar Pengguna' : 'Masuk petaRasa';
         if (subheading) {
             subheading.textContent = isRegister
-                ? 'Buat akun Pengguna untuk menulis, mengedit, dan mengelola ulasan gerai.'
-                : 'Masuk sebagai Pengguna, Pemilik UMKM, atau Admin untuk mengakses fitur lengkap.';
+                ? 'Registrasi akun Pengguna untuk mengelola ulasan.'
+                : 'Autentikasi akun Pengguna, Pemilik UMKM, atau Admin.';
         }
-        if (submitBtn) submitBtn.textContent = isRegister ? 'Daftar Sekarang →' : 'Masuk →';
+        if (submitBtn) submitBtn.textContent = isRegister ? 'Daftar →' : 'Masuk →';
     }
 
     tabLogin?.addEventListener('click', () => setMode('login'));
@@ -99,7 +99,7 @@ export function initAuthPage(currentUser) {
             });
 
             setSession(res.token, res.user);
-            showToast(res.message || 'Berhasil masuk!', 'success');
+            showToast(res.message || 'Autentikasi berhasil.', 'success');
 
             const role = res.user?.role;
             setTimeout(() => {
@@ -117,7 +117,7 @@ export function initAuthPage(currentUser) {
         } finally {
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.textContent = mode === 'register' ? 'Daftar Sekarang →' : 'Masuk →';
+                submitBtn.textContent = mode === 'register' ? 'Daftar →' : 'Masuk →';
             }
         }
     });

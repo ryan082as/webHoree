@@ -83,7 +83,7 @@ class AdminPemilikController extends Controller
             $gerai->skor_operasional = 75;
             $gerai->skor_total = $skorTotal;
             $gerai->status_kelayakan = $statusKelayakan;
-            $gerai->rekomendasi_asesor = 'Gerai baru terdaftar oleh Admin. Pemilik UMKM dipersilakan melengkapi profil, foto, dan daftar menu melalui menu Kelola Toko.';
+            $gerai->rekomendasi_asesor = 'Gerai terdaftar oleh Admin. Kelengkapan profil dan menu dikelola melalui panel Kelola Toko.';
             $gerai->save();
 
             return $user;
@@ -92,7 +92,7 @@ class AdminPemilikController extends Controller
         $owner->load(['gerai' => fn ($q) => $q->withCount(['menus', 'ulasan'])]);
 
         return (new PemilikUmkmResource($owner))
-            ->additional(['message' => 'Akun pemilik UMKM dan gerai berhasil dibuat.'])
+            ->additional(['message' => 'Akun pemilik UMKM dibuat.'])
             ->response()
             ->setStatusCode(201);
     }
@@ -131,7 +131,7 @@ class AdminPemilikController extends Controller
         $user->load(['gerai' => fn ($q) => $q->withCount(['menus', 'ulasan'])]);
 
         return (new PemilikUmkmResource($user))
-            ->additional(['message' => 'Data pemilik UMKM berhasil diperbarui.'])
+            ->additional(['message' => 'Data pemilik UMKM diperbarui.'])
             ->response()
             ->setStatusCode(200);
     }
@@ -161,7 +161,7 @@ class AdminPemilikController extends Controller
         }
 
         return response()->json([
-            'message' => 'Akun pemilik UMKM beserta data gerainya berhasil dihapus.',
+            'message' => 'Akun pemilik UMKM dihapus.',
         ], 200);
     }
 }

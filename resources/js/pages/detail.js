@@ -100,7 +100,7 @@ export function initDetailPage(currentUser) {
             if (fallback) {
                 fallback.classList.remove('hidden');
                 fallback.innerHTML = `
-                    <p class="font-mono font-black uppercase mb-1">Mode Fallback Peta</p>
+                    <p class="font-mono font-black uppercase mb-1">Peta Tidak Tersedia</p>
                     <p>${escapeHTML(gerai.lokasi_kota)} (${escapeHTML(gerai.latitude)}, ${escapeHTML(gerai.longitude)})</p>
                 `;
             }
@@ -137,7 +137,7 @@ export function initDetailPage(currentUser) {
                 .join('');
         }
         if (rek) {
-            rek.textContent = gerai.rekomendasi_asesor || 'Belum ada catatan rekomendasi asesor.';
+            rek.textContent = gerai.rekomendasi_asesor || 'Belum ada catatan asesor.';
         }
     }
 
@@ -220,12 +220,12 @@ export function initDetailPage(currentUser) {
                 menuLoadMoreBtn?.classList.remove('hidden');
             } else {
                 menuEndEl?.classList.remove('hidden');
-                if (menuEndEl) menuEndEl.textContent = `Semua ${menuState.total} menu telah ditampilkan`;
+                if (menuEndEl) menuEndEl.textContent = `${menuState.total} dari ${menuState.total} menu ditampilkan`;
             }
         } catch {
             if (seq === menuState.seq) {
                 menuLoadMoreBtn?.classList.remove('hidden');
-                if (menuLoadMoreBtn) menuLoadMoreBtn.textContent = 'Gagal Memuat Menu — Coba Lagi';
+                if (menuLoadMoreBtn) menuLoadMoreBtn.textContent = 'Muat Ulang';
             }
         } finally {
             if (seq === menuState.seq) {
@@ -351,7 +351,7 @@ export function initDetailPage(currentUser) {
             if (summary) {
                 updateSummaryBadges(summary.rating_rata_rata, summary.jumlah_ulasan);
                 if (ulasanSummaryNote) {
-                    ulasanSummaryNote.textContent = `Rata-rata ★ ${Number(summary.rating_rata_rata || 0).toFixed(1)} dari ${summary.jumlah_ulasan} ulasan`;
+                    ulasanSummaryNote.textContent = `★ ${Number(summary.rating_rata_rata || 0).toFixed(1)} (${summary.jumlah_ulasan} ulasan)`;
                 }
             }
 
@@ -366,12 +366,12 @@ export function initDetailPage(currentUser) {
                 ulasanLoadMoreBtn?.classList.remove('hidden');
             } else {
                 ulasanEndEl?.classList.remove('hidden');
-                if (ulasanEndEl) ulasanEndEl.textContent = `Semua ${ulasanState.total} ulasan telah ditampilkan`;
+                if (ulasanEndEl) ulasanEndEl.textContent = `${ulasanState.total} dari ${ulasanState.total} ulasan ditampilkan`;
             }
         } catch {
             if (seq === ulasanState.seq) {
                 ulasanLoadMoreBtn?.classList.remove('hidden');
-                if (ulasanLoadMoreBtn) ulasanLoadMoreBtn.textContent = 'Gagal Memuat Ulasan — Coba Lagi';
+                if (ulasanLoadMoreBtn) ulasanLoadMoreBtn.textContent = 'Muat Ulang';
             }
         } finally {
             if (seq === ulasanState.seq) {
@@ -478,8 +478,8 @@ export function initDetailPage(currentUser) {
             const ulasanId = delBtn.dataset.id;
             const confirmed = await openConfirmModal({
                 title: 'Hapus Ulasan',
-                message: 'Yakin ingin menghapus ulasan Anda ini? Tindakan ini tidak dapat dibatalkan.',
-                confirmLabel: 'Hapus Ulasan',
+                message: 'Hapus ulasan ini secara permanen?',
+                confirmLabel: 'Hapus',
                 variant: 'danger',
             });
             if (!confirmed) return;
@@ -550,17 +550,17 @@ export function initDetailPage(currentUser) {
         panelAudit?.classList.toggle('hidden', nextTab !== 'audit');
 
         if (nextTab === 'menu') {
-            if (tabTitle) tabTitle.textContent = 'Daftar Menu Gerai';
-            if (tabSubtitle) tabSubtitle.textContent = 'Scroll ke bawah untuk memuat daftar menu berikutnya secara otomatis.';
+            if (tabTitle) tabTitle.textContent = 'Daftar Menu';
+            if (tabSubtitle) tabSubtitle.textContent = 'Daftar menu dan harga gerai.';
         } else if (nextTab === 'ulasan') {
-            if (tabTitle) tabTitle.textContent = 'Ulasan Pelanggan & Balasan Gerai';
-            if (tabSubtitle) tabSubtitle.textContent = 'Scroll ke bawah untuk memuat ulasan lainnya secara otomatis.';
+            if (tabTitle) tabTitle.textContent = 'Ulasan Pelanggan';
+            if (tabSubtitle) tabSubtitle.textContent = 'Penilaian pelanggan dan tanggapan gerai.';
             if (!ulasanState.initialized) {
                 fetchUlasan({ reset: true });
             }
         } else {
-            if (tabTitle) tabTitle.textContent = 'Rapor Kelayakan 4 Pilar UMKM';
-            if (tabSubtitle) tabSubtitle.textContent = 'Formula terbobot: Higiene 30% + Keuangan/HPP 30% + Pemasaran 20% + Operasional 20%.';
+            if (tabTitle) tabTitle.textContent = 'Rapor Audit 4 Pilar';
+            if (tabSubtitle) tabSubtitle.textContent = 'Bobot: Higiene 30%, Keuangan 30%, Pemasaran 20%, Operasional 20%.';
         }
     }
 
@@ -582,7 +582,7 @@ export function initDetailPage(currentUser) {
         fetchMenus({ reset: true });
     });
     menuLoadMoreBtn?.addEventListener('click', () => {
-        if (menuLoadMoreBtn) menuLoadMoreBtn.textContent = 'Muat Menu Lainnya';
+        if (menuLoadMoreBtn) menuLoadMoreBtn.textContent = 'Muat Lainnya';
         fetchMenus({ reset: false });
     });
 
@@ -598,7 +598,7 @@ export function initDetailPage(currentUser) {
         fetchUlasan({ reset: true });
     });
     ulasanLoadMoreBtn?.addEventListener('click', () => {
-        if (ulasanLoadMoreBtn) ulasanLoadMoreBtn.textContent = 'Muat Ulasan Lainnya';
+        if (ulasanLoadMoreBtn) ulasanLoadMoreBtn.textContent = 'Muat Lainnya';
         fetchUlasan({ reset: false });
     });
 

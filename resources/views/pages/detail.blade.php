@@ -8,10 +8,10 @@
         {{-- Top Back Bar --}}
         <div class="mb-5 flex items-center justify-between gap-3">
             <a href="{{ route('beranda') }}" class="neo-btn neo-btn-outline">
-                &larr; Kembali ke Beranda
+                &larr; Beranda
             </a>
             <span class="font-mono text-xs font-bold uppercase text-neo-muted hidden sm:inline">
-                Detail Profil, Menu &amp; Ulasan Gerai
+                Detail Gerai
             </span>
         </div>
 
@@ -30,8 +30,8 @@
 
         {{-- Error State --}}
         <div id="detail-error" class="hidden neo-card p-8 text-center">
-            <p class="font-mono text-sm font-black uppercase text-red-700 mb-1">Gerai Tidak Dapat Dimuat</p>
-            <p id="detail-error-msg" class="text-sm text-neo-muted mb-4">Data gerai tidak ditemukan di server.</p>
+            <p class="font-mono text-sm font-black uppercase text-red-700 mb-1">Gerai Tidak Ditemukan</p>
+            <p id="detail-error-msg" class="text-sm text-neo-muted mb-4">Data gerai tidak tersedia.</p>
             <a href="{{ route('beranda') }}" class="neo-btn neo-btn-primary">Kembali ke Beranda</a>
         </div>
 
@@ -87,7 +87,7 @@
             {{-- Mini Location Map (OpenStreetMap + Fallback) --}}
             <section class="neo-card p-4">
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                    <h2 class="font-mono text-xs font-black uppercase tracking-wider">Lokasi Gerai di Peta</h2>
+                    <h2 class="font-mono text-xs font-black uppercase tracking-wider">Peta Lokasi</h2>
                     <span id="detail-coords" class="font-mono text-[11px] font-bold text-neo-muted">-</span>
                 </div>
                 <div id="detail-map-canvas" class="w-full h-56 border-2 border-neo-ink bg-neo-surface"></div>
@@ -99,10 +99,10 @@
                 <div class="p-4 sm:p-5 border-b-2 border-neo-ink bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h2 id="detail-tab-title" class="font-mono text-sm font-black uppercase tracking-wider">
-                            Daftar Menu Gerai
+                            Daftar Menu
                         </h2>
                         <p id="detail-tab-subtitle" class="text-xs text-neo-muted mt-0.5">
-                            Scroll ke bawah untuk memuat menu berikutnya secara otomatis.
+                            Daftar menu dan harga gerai.
                         </p>
                     </div>
 
@@ -138,20 +138,20 @@
 
                     <div id="detail-menu-empty" class="hidden p-8 text-center border-2 border-neo-ink bg-white">
                         <p class="font-mono text-xs font-black uppercase mb-1">Menu Tidak Ditemukan</p>
-                        <p class="text-xs text-neo-muted">Belum ada menu yang cocok dengan kata kunci pencarian.</p>
+                        <p class="text-xs text-neo-muted">Data menu tidak sesuai kata kunci.</p>
                     </div>
 
                     <div id="detail-menu-scroll-footer" class="flex flex-col items-center gap-2 pt-2">
                         <div id="detail-menu-sentinel" class="w-full h-2" aria-hidden="true"></div>
                         <div id="detail-menu-loading" class="hidden items-center gap-2 font-mono text-xs font-bold uppercase text-neo-muted">
                             <span class="w-4 h-4 border-2 border-neo-ink border-t-neo-mint rounded-full animate-spin inline-block"></span>
-                            Memuat menu lainnya...
+                            Memuat menu...
                         </div>
                         <button type="button" id="btn-load-more-menu" class="hidden neo-btn neo-btn-outline">
-                            Muat Menu Lainnya
+                            Muat Lainnya
                         </button>
                         <p id="detail-menu-end" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
-                            Semua menu telah ditampilkan
+                            Seluruh menu ditampilkan
                         </p>
                     </div>
                 </div>
@@ -180,9 +180,9 @@
                             </div>
 
                             <div>
-                                <label for="input-isi-ulasan" class="neo-label">Komentar Ulasan</label>
+                                <label for="input-isi-ulasan" class="neo-label">Ulasan</label>
                                 <textarea id="input-isi-ulasan" name="isi_ulasan" rows="3"
-                                          placeholder="Bagikan pengalaman rasa, kebersihan, dan pelayanan gerai ini..."
+                                          placeholder="Tulis penilaian rasa, kebersihan, atau layanan..."
                                           class="neo-input"></textarea>
                                 <span id="error-isi_ulasan" class="field-error"></span>
                             </div>
@@ -198,10 +198,10 @@
                     {{-- Guest CTA to Login for Review --}}
                     <div id="review-guest-cta" class="hidden border-2 border-neo-ink bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <p class="text-xs font-semibold text-neo-muted">
-                            Ingin menulis ulasan dan memberi rating untuk gerai ini? Masuk menggunakan akun Pengguna Anda.
+                            Masuk dengan akun Pengguna untuk menulis ulasan.
                         </p>
                         <a href="{{ route('login') }}" class="neo-btn neo-btn-primary shrink-0">
-                            Masuk untuk Mengulas
+                            Masuk
                         </a>
                     </div>
 
@@ -221,20 +221,20 @@
 
                     <div id="detail-ulasan-empty" class="hidden p-8 text-center border-2 border-neo-ink bg-white">
                         <p class="font-mono text-xs font-black uppercase mb-1">Belum Ada Ulasan</p>
-                        <p class="text-xs text-neo-muted">Tidak ada ulasan untuk filter yang dipilih.</p>
+                        <p class="text-xs text-neo-muted">Data ulasan tidak ditemukan.</p>
                     </div>
 
                     <div id="detail-ulasan-scroll-footer" class="flex flex-col items-center gap-2 pt-2">
                         <div id="detail-ulasan-sentinel" class="w-full h-2" aria-hidden="true"></div>
                         <div id="detail-ulasan-loading" class="hidden items-center gap-2 font-mono text-xs font-bold uppercase text-neo-muted">
                             <span class="w-4 h-4 border-2 border-neo-ink border-t-neo-mint rounded-full animate-spin inline-block"></span>
-                            Memuat ulasan lainnya...
+                            Memuat ulasan...
                         </div>
                         <button type="button" id="btn-load-more-ulasan" class="hidden neo-btn neo-btn-outline">
-                            Muat Ulasan Lainnya
+                            Muat Lainnya
                         </button>
                         <p id="detail-ulasan-end" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
-                            Semua ulasan telah ditampilkan
+                            Seluruh ulasan ditampilkan
                         </p>
                     </div>
                 </div>

@@ -10,19 +10,19 @@
     </div>
 
     <div id="admin-error" class="hidden neo-card p-8 text-center">
-        <p class="font-mono text-sm font-black uppercase text-red-700 mb-1">Gagal Memuat Data Pemilik UMKM</p>
-        <p id="admin-error-msg" class="text-sm text-neo-muted mb-4">Terjadi kesalahan saat menghubungi server.</p>
-        <button type="button" id="btn-retry-admin" class="neo-btn neo-btn-primary">Coba Lagi</button>
+        <p class="font-mono text-sm font-black uppercase text-red-700 mb-1">Data Gagal Dimuat</p>
+        <p id="admin-error-msg" class="text-sm text-neo-muted mb-4">Koneksi ke server terganggu.</p>
+        <button type="button" id="btn-retry-admin" class="neo-btn neo-btn-primary">Muat Ulang</button>
     </div>
 
     <div id="admin-content" class="hidden space-y-6">
         {{-- Header Panel --}}
         <section class="neo-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <span class="neo-badge bg-neo-mint mb-2">Panel Administrator</span>
+                <span class="neo-badge bg-neo-mint mb-2">Administrator</span>
                 <h1 class="text-xl sm:text-2xl font-black uppercase tracking-tight">Kelola Pemilik UMKM</h1>
                 <p class="text-xs sm:text-sm text-neo-muted mt-1">
-                    Tambah, ubah, atau hapus akun pemilik UMKM (Nama UMKM, Email, dan Kata Sandi). Gerai otomatis dibuat saat akun ditambahkan.
+                    Pengelolaan akun pemilik UMKM (Nama UMKM, Email, dan Kata Sandi).
                 </p>
             </div>
             <button type="button" id="btn-open-add-owner" class="neo-btn neo-btn-primary shrink-0">
@@ -61,8 +61,8 @@
                 </div>
 
                 <div id="admin-owner-empty" class="hidden p-8 text-center border-2 border-neo-ink bg-white">
-                    <p class="font-mono text-xs font-black uppercase mb-1">Pemilik UMKM Tidak Ditemukan</p>
-                    <p class="text-xs text-neo-muted">Belum ada data pemilik UMKM yang cocok dengan pencarian Anda.</p>
+                    <p class="font-mono text-xs font-black uppercase mb-1">Data Tidak Ditemukan</p>
+                    <p class="text-xs text-neo-muted">Pemilik UMKM tidak sesuai kata kunci.</p>
                 </div>
 
                 {{-- Scroll Pagination Footer --}}
@@ -70,13 +70,13 @@
                     <div id="admin-owner-sentinel" class="w-full h-2" aria-hidden="true"></div>
                     <div id="admin-owner-loading" class="hidden items-center gap-2 font-mono text-xs font-bold uppercase text-neo-muted">
                         <span class="w-4 h-4 border-2 border-neo-ink border-t-neo-mint rounded-full animate-spin inline-block"></span>
-                        Memuat daftar pemilik lainnya...
+                        Memuat data...
                     </div>
                     <button type="button" id="btn-admin-load-more" class="hidden neo-btn neo-btn-outline">
-                        Muat Lebih Banyak
+                        Muat Lainnya
                     </button>
                     <p id="admin-owner-end" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
-                        Semua pemilik UMKM telah ditampilkan
+                        Seluruh data ditampilkan
                     </p>
                 </div>
             </div>
@@ -90,7 +90,7 @@
                 Tambah Pemilik UMKM
             </h3>
             <p id="modal-owner-subtitle" class="text-xs text-neo-muted mb-4">
-                Atur Nama UMKM, Email login, dan Kata Sandi pemilik gerai.
+                Data akun dan gerai disinkronkan otomatis.
             </p>
 
             <form id="form-owner" class="space-y-3.5" novalidate>
@@ -112,7 +112,7 @@
                     <label for="owner-password" class="neo-label">Password</label>
                     <input id="owner-password" name="password" type="password" placeholder="Minimal 6 karakter" class="neo-input">
                     <span id="owner-password-hint" class="hidden text-[11px] text-neo-muted block mt-1">
-                        Kosongkan jika tidak ingin mengganti password saat ini.
+                        Kosongkan jika kata sandi tidak diubah.
                     </span>
                     <span id="error-owner-password" class="field-error"></span>
                 </div>

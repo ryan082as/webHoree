@@ -1,23 +1,23 @@
 const WEATHER_CODE_MAP = {
-    0: { label: 'Cerah', icon: '☀', kategori: 'Minuman & Kopi', saran: 'Cocok menikmati minuman dingin atau kopi segar' },
-    1: { label: 'Cerah Berawan', icon: '🌤', kategori: 'Minuman & Kopi', saran: 'Pas untuk nongkrong santai sambil ngopi' },
-    2: { label: 'Berawan', icon: '⛅', kategori: 'Snack & Oleh-oleh', saran: 'Cuaca adem pas untuk camilan dan pastry' },
-    3: { label: 'Mendung', icon: '☁', kategori: 'Bakery & Pastry', saran: 'Enak ditemani roti hangat atau bakso' },
-    45: { label: 'Berkabut', icon: '🌫', kategori: 'Makanan Berat', saran: 'Hangatkan badan dengan soto atau bakso kuah' },
-    51: { label: 'Gerimis Ringan', icon: '🌦', kategori: 'Makanan Berat', saran: 'Cocok menyantap bakso atau soto hangat' },
-    61: { label: 'Hujan Ringan', icon: '🌧', kategori: 'Makanan Berat', saran: 'Saatnya cari bakso kuah atau warteg hangat' },
-    63: { label: 'Hujan Sedang', icon: '🌧', kategori: 'Makanan Berat', saran: 'Rekomendasi makanan berkuah hangat sekitar UMM' },
-    65: { label: 'Hujan Lebat', icon: '⛈', kategori: 'Makanan Berat', saran: 'Pesan makanan hangat dari gerai terdekat' },
-    80: { label: 'Hujan Lokal', icon: '🌦', kategori: 'Makanan Berat', saran: 'Pas untuk bakso kuah atau soto Lamongan' },
-    95: { label: 'Hujan Petir', icon: '⛈', kategori: 'Makanan Berat', saran: 'Tetap aman, pilih gerai dengan layanan pesan antar' },
+    0: { label: 'Cerah', icon: '☀', kategori: 'Minuman & Kopi', saran: 'Rekomendasi kategori: Minuman & Kopi.' },
+    1: { label: 'Cerah Berawan', icon: '🌤', kategori: 'Minuman & Kopi', saran: 'Rekomendasi kategori: Minuman & Kopi.' },
+    2: { label: 'Berawan', icon: '⛅', kategori: 'Snack & Oleh-oleh', saran: 'Rekomendasi kategori: Snack & Oleh-oleh.' },
+    3: { label: 'Mendung', icon: '☁', kategori: 'Bakery & Pastry', saran: 'Rekomendasi kategori: Bakery & Pastry.' },
+    45: { label: 'Berkabut', icon: '🌫', kategori: 'Makanan Berat', saran: 'Suhu sejuk; direkomendasikan hidangan berkuah hangat.' },
+    51: { label: 'Gerimis Ringan', icon: '🌦', kategori: 'Makanan Berat', saran: 'Kondisi gerimis; direkomendasikan kategori Makanan Berat.' },
+    61: { label: 'Hujan Ringan', icon: '🌧', kategori: 'Makanan Berat', saran: 'Kondisi hujan; direkomendasikan hidangan berkuah hangat.' },
+    63: { label: 'Hujan Sedang', icon: '🌧', kategori: 'Makanan Berat', saran: 'Kondisi hujan; direkomendasikan kategori Makanan Berat.' },
+    65: { label: 'Hujan Lebat', icon: '⛈', kategori: 'Makanan Berat', saran: 'Kondisi hujan lebat; tersedia layanan pesan antar.' },
+    80: { label: 'Hujan Lokal', icon: '🌦', kategori: 'Makanan Berat', saran: 'Kondisi hujan; direkomendasikan hidangan berkuah hangat.' },
+    95: { label: 'Hujan Petir', icon: '⛈', kategori: 'Makanan Berat', saran: 'Kondisi hujan petir; tersedia layanan pesan antar.' },
 };
 
 function interpretWeatherCode(code) {
     if (WEATHER_CODE_MAP[code]) return WEATHER_CODE_MAP[code];
     if (code >= 51 && code <= 99) {
-        return { label: 'Hujan', icon: '🌧', kategori: 'Makanan Berat', saran: 'Cocok menyantap makanan hangat sekitar UMM' };
+        return { label: 'Hujan', icon: '🌧', kategori: 'Makanan Berat', saran: 'Kondisi hujan; direkomendasikan kategori Makanan Berat.' };
     }
-    return { label: 'Berawan', icon: '⛅', kategori: 'Makanan Berat', saran: 'Jelajahi kuliner UMKM pilihan sekitar Kampus UMM' };
+    return { label: 'Berawan', icon: '⛅', kategori: 'Makanan Berat', saran: 'Katalog kuliner UMKM sekitar Kampus UMM.' };
 }
 
 /**
@@ -51,10 +51,10 @@ export async function fetchMalangWeather() {
         return {
             ok: false,
             temperature: null,
-            label: 'Mode Offline / Fallback',
+            label: 'Tidak Tersedia',
             icon: '🍽',
             kategori: 'Makanan Berat',
-            saran: 'Data cuaca live tidak tersedia saat ini. Tetap jelajahi kuliner pilihan sekitar Kampus UMM!',
+            saran: 'Data cuaca tidak tersedia. Katalog kuliner tetap dapat diakses.',
         };
     } finally {
         clearTimeout(timer);
@@ -67,7 +67,7 @@ export async function fetchMalangWeather() {
 export async function geocodeAddress(address) {
     const clean = String(address || '').trim();
     if (clean.length < 4) {
-        return { ok: false, message: 'Masukkan alamat minimal 4 karakter terlebih dahulu.' };
+        return { ok: false, message: 'Alamat minimal 4 karakter.' };
     }
 
     const controller = new AbortController();
@@ -85,7 +85,7 @@ export async function geocodeAddress(address) {
         if (!Array.isArray(list) || list.length === 0) {
             return {
                 ok: false,
-                message: 'Koordinat alamat tidak ditemukan otomatis. Anda dapat mengisi Latitude & Longitude secara manual.',
+                message: 'Koordinat tidak ditemukan. Isi Latitude dan Longitude secara manual.',
             };
         }
 
@@ -98,7 +98,7 @@ export async function geocodeAddress(address) {
     } catch {
         return {
             ok: false,
-            message: 'Layanan Nominatim sedang tidak terjangkau (fallback aktif). Silakan isi koordinat manual.',
+            message: 'Layanan lokasi tidak tersedia. Isi koordinat secara manual.',
         };
     } finally {
         clearTimeout(timer);

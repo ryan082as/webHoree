@@ -47,7 +47,7 @@ class MenuController extends Controller
         ]);
 
         return (new MenuResource($menu))
-            ->additional(['message' => 'Menu baru berhasil ditambahkan.'])
+            ->additional(['message' => 'Menu ditambahkan.'])
             ->response()
             ->setStatusCode(201);
     }
@@ -67,7 +67,7 @@ class MenuController extends Controller
         $menu->update($validated);
 
         return (new MenuResource($menu))
-            ->additional(['message' => 'Data menu berhasil diperbarui.'])
+            ->additional(['message' => 'Menu diperbarui.'])
             ->response()
             ->setStatusCode(200);
     }
@@ -79,7 +79,7 @@ class MenuController extends Controller
         $menu->delete();
 
         return response()->json([
-            'message' => 'Menu berhasil dihapus dari katalog.',
+            'message' => 'Menu dihapus.',
         ], 200);
     }
 }

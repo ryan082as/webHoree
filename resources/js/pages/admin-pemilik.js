@@ -19,12 +19,12 @@ export function initAdminPemilikPage(currentUser) {
 
     // Route guard: khusus Admin
     if (!currentUser) {
-        setFlashToast('Silakan masuk sebagai Admin terlebih dahulu.', 'error');
+        setFlashToast('Akses memerlukan akun Admin.', 'error');
         window.location.href = '/login';
         return;
     }
     if (currentUser.role !== 'admin') {
-        setFlashToast('Halaman Kelola Pemilik UMKM hanya dapat diakses oleh Admin.', 'error');
+        setFlashToast('Akses Kelola Pemilik UMKM terbatas untuk Admin.', 'error');
         window.location.href = '/';
         return;
     }
@@ -154,7 +154,7 @@ export function initAdminPemilikPage(currentUser) {
                 loadMoreBtn?.classList.remove('hidden');
             } else {
                 endEl?.classList.remove('hidden');
-                if (endEl) endEl.textContent = `Semua ${state.total} pemilik UMKM telah ditampilkan`;
+                if (endEl) endEl.textContent = `${state.total} dari ${state.total} pemilik ditampilkan`;
             }
         } catch (err) {
             if (seq !== state.seq) return;
@@ -262,8 +262,8 @@ export function initAdminPemilikPage(currentUser) {
         if (delBtn) {
             const ok = await openConfirmModal({
                 title: 'Hapus Pemilik UMKM',
-                message: `Yakin ingin menghapus "${delBtn.dataset.nama}" (${delBtn.dataset.email})? Seluruh data gerai, menu, dan ulasannya akan ikut terhapus permanen.`,
-                confirmLabel: 'Hapus Permanen',
+                message: `Hapus akun "${delBtn.dataset.nama}" (${delBtn.dataset.email})? Data gerai, menu, dan ulasan terkait ikut terhapus.`,
+                confirmLabel: 'Hapus',
                 variant: 'danger',
             });
             if (!ok) return;
