@@ -55,7 +55,6 @@
                             <div class="flex flex-wrap items-center gap-2 mb-2">
                                 <span id="detail-kategori" class="neo-badge bg-white">-</span>
                                 <span id="detail-rating-pill" class="neo-badge bg-amber-100">★ 0.0 (0 ulasan)</span>
-                                <span id="detail-skor-pill" class="neo-badge bg-neo-mint-soft">Skor 0/100</span>
                             </div>
 
                             <h1 id="detail-nama" class="text-2xl sm:text-3xl font-black uppercase tracking-tight leading-tight">

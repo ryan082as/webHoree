@@ -29,7 +29,7 @@
                         <div class="flex flex-wrap items-center gap-2 mb-1.5">
                             <span id="kelola-status-badge" class="neo-badge bg-neo-mint-soft">-</span>
                             <span id="kelola-kategori-badge" class="neo-badge bg-white">-</span>
-                            <span id="kelola-skor-badge" class="neo-badge bg-amber-100">Skor Audit: -</span>
+                            <span id="kelola-skor-badge" class="neo-badge bg-amber-100">★ 0.0 (0 ulasan)</span>
                         </div>
                         <h1 id="kelola-nama-usaha" class="text-xl sm:text-2xl font-black uppercase tracking-tight break-words">-</h1>
                         <p id="kelola-meta-line" class="font-mono text-xs font-bold text-neo-muted mt-1">-</p>

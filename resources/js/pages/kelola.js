@@ -58,10 +58,11 @@ export function initKelolaPage(currentUser) {
         document.getElementById('kelola-foto').src = g.foto_url || '/images/petarasa-logo.png';
         document.getElementById('kelola-nama-usaha').textContent = g.nama_usaha;
         document.getElementById('kelola-kategori-badge').textContent = g.kategori;
-        const skorUlasan = Number(g.jumlah_ulasan || 0) > 0 ? Math.round(Number(g.rating_rata_rata || 0) * 20) : 0;
-        document.getElementById('kelola-skor-badge').textContent = `Skor: ${skorUlasan}/100 (${g.status_kelayakan})`;
+        const ratingAvg = Number(g.rating_rata_rata || 0).toFixed(1);
+        const ulasanCount = Number(g.jumlah_ulasan || 0);
+        document.getElementById('kelola-skor-badge').textContent = `★ ${ratingAvg} (${ulasanCount} ulasan)`;
         document.getElementById('kelola-meta-line').textContent =
-            `PEMILIK: ${g.nama_pemilik} • JAM ${g.jam_buka} - ${g.jam_tutup} • ★ ${Number(g.rating_rata_rata || 0).toFixed(1)}`;
+            `PEMILIK: ${g.nama_pemilik} • JAM ${g.jam_buka} - ${g.jam_tutup}`;
         document.getElementById('kelola-alamat').textContent = g.lokasi_kota;
         document.getElementById('kelola-ulasan-count').textContent = String(g.jumlah_ulasan ?? 0);
         document.getElementById('kelola-menu-total').textContent = String(g.jumlah_menu ?? 0);

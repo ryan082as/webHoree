@@ -1,6 +1,6 @@
 import { apiFetch } from '../core/api';
 import { fetchMalangWeather, loadLeaflet } from '../core/externalApis';
-import { createInfiniteScroll, debounce, escapeHTML, renderStarsHTML } from '../core/ui';
+import { createInfiniteScroll, debounce, escapeHTML } from '../core/ui';
 
 export function initBerandaPage() {
     const gridEl = document.getElementById('gerai-grid');
@@ -74,7 +74,6 @@ export function initBerandaPage() {
         const ratingVal = Number(item.rating_rata_rata || 0);
         const ratingNum = ratingVal.toFixed(1);
         const ulasanCount = Number(item.jumlah_ulasan || 0);
-        const menuCount = Number(item.jumlah_menu || 0);
         const fotoUrl = escapeHTML(item.foto_url || '/images/petarasa-logo.png');
 
         return `
@@ -88,7 +87,7 @@ export function initBerandaPage() {
                             ${statusText}
                         </span>
                         <span class="neo-badge bg-neo-mint absolute top-2.5 left-2.5">
-                            ★ ${escapeHTML(ratingNum)}
+                            ★ ${escapeHTML(ratingNum)} (${escapeHTML(ulasanCount)} ulasan)
                         </span>
                     </a>
 
@@ -105,12 +104,6 @@ export function initBerandaPage() {
                                 ${escapeHTML(item.nama_usaha)}
                             </a>
                         </h2>
-
-                        <div class="flex items-center gap-1.5 text-xs font-mono font-bold">
-                            <span>${renderStarsHTML(item.rating_rata_rata)}</span>
-                            <span>${escapeHTML(ratingNum)}</span>
-                            <span class="text-neo-muted">(${escapeHTML(ulasanCount)} ulasan &bull; ${escapeHTML(menuCount)} menu)</span>
-                        </div>
 
                         <p class="text-xs text-neo-muted line-clamp-2 leading-relaxed">
                             ${escapeHTML(item.lokasi_kota)}

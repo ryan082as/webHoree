@@ -68,10 +68,6 @@ export function initDetailPage(currentUser) {
         if (ratingPill) {
             ratingPill.textContent = `★ ${avg.toFixed(1)} (${count} ulasan)`;
         }
-        const skorPill = document.getElementById('detail-skor-pill');
-        if (skorPill) {
-            skorPill.textContent = `Skor ${skor}/100`;
-        }
         const statusBadge = document.getElementById('detail-status-kelayakan');
         if (statusBadge) {
             statusBadge.textContent = getStatusFromSkor(skor, count);
