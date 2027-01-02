@@ -12,10 +12,10 @@
             </span>
             <div>
                 <p id="weather-title" class="font-mono text-xs font-black uppercase tracking-wide">
-                    Cuaca Area UMM
+                    Cuaca Hari Ini
                 </p>
                 <p id="weather-subtitle" class="text-xs text-neo-muted mt-0.5">
-                    Memuat data cuaca Malang.
+                    Memuat data cuaca.
                 </p>
             </div>
         </div>

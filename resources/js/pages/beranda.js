@@ -412,8 +412,8 @@ export function initBerandaPage() {
         if (iconEl) iconEl.textContent = weather.icon;
         if (titleEl) {
             titleEl.textContent = weather.ok
-                ? `Cuaca UMM: ${weather.temperature}°C • ${weather.label}`
-                : 'Kuliner Area Kampus UMM';
+                ? `Cuaca Hari Ini: ${weather.temperature}°C • ${weather.label}`
+                : 'Cuaca Hari Ini';
         }
         if (subEl) subEl.textContent = weather.saran;
 
