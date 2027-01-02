@@ -7,14 +7,14 @@ export function initAuthPage(currentUser) {
 
     if (currentUser) {
         if (currentUser.role === 'admin') {
-            window.location.href = '/admin/pemilik';
+            window.location.replace('/admin/pemilik');
             return;
         }
         if (currentUser.role === 'pemilik_umkm') {
-            window.location.href = '/kelola';
+            window.location.replace('/kelola');
             return;
         }
-        window.location.href = '/';
+        window.location.replace('/');
         return;
     }
 
@@ -103,9 +103,9 @@ export function initAuthPage(currentUser) {
 
             const role = res.user?.role;
             setTimeout(() => {
-                if (role === 'admin') window.location.href = '/admin/pemilik';
-                else if (role === 'pemilik_umkm') window.location.href = '/kelola';
-                else window.location.href = '/';
+                if (role === 'admin') window.location.replace('/admin/pemilik');
+                else if (role === 'pemilik_umkm') window.location.replace('/kelola');
+                else window.location.replace('/');
             }, 350);
         } catch (err) {
             if (err.status === 422 && err.errors) {

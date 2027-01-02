@@ -23,12 +23,12 @@ export function initKelolaPage(currentUser) {
     // Route guard: khusus Pemilik UMKM
     if (!currentUser) {
         setFlashToast('Akses memerlukan akun Pemilik UMKM.', 'error');
-        window.location.href = '/login';
+        window.location.replace('/login');
         return;
     }
     if (currentUser.role !== 'pemilik_umkm') {
         setFlashToast('Akses Kelola Toko terbatas untuk Pemilik UMKM.', 'error');
-        window.location.href = '/';
+        window.location.replace('/');
         return;
     }
 

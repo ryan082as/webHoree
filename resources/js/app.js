@@ -1,4 +1,4 @@
-import { apiFetch, clearSession, getStoredUser, getToken, syncCurrentUser } from './core/api';
+import { apiFetch, clearSession, getToken, syncCurrentUser } from './core/api';
 import { consumeFlashToast, openConfirmModal, setFlashToast, showToast } from './core/ui';
 import { initBerandaPage } from './pages/beranda';
 import { initDetailPage } from './pages/detail';
@@ -12,9 +12,24 @@ const ROLE_LABELS = {
     admin: 'ADMIN',
 };
 
+function revealAppShell() {
+    document.getElementById('app-header')?.classList.remove('hidden');
+    document.getElementById('app-main')?.classList.remove('hidden');
+    document.getElementById('app-footer')?.classList.remove('hidden');
+}
+
+function redirectByRole(user) {
+    if (user?.role === 'admin') {
+        window.location.replace('/admin/pemilik');
+    } else if (user?.role === 'pemilik_umkm') {
+        window.location.replace('/kelola');
+    } else {
+        window.location.replace('/');
+    }
+}
+
 function renderNavbar(user) {
     const page = document.body.dataset.page || '';
-    const guestEl = document.getElementById('nav-auth-guest');
     const userEl = document.getElementById('nav-auth-user');
     const nameEl = document.getElementById('nav-user-name');
     const roleEl = document.getElementById('nav-user-role');
@@ -34,7 +49,6 @@ function renderNavbar(user) {
     });
 
     if (user && getToken()) {
-        guestEl?.classList.add('hidden');
         userEl?.classList.remove('hidden');
         userEl?.classList.add('flex');
 
@@ -55,7 +69,6 @@ function renderNavbar(user) {
         navAdminMobile?.classList.toggle('hidden', !isAdmin);
         navAdminMobile?.classList.toggle('block', isAdmin);
     } else {
-        guestEl?.classList.remove('hidden');
         userEl?.classList.add('hidden');
         userEl?.classList.remove('flex');
         mobileInfo?.classList.add('hidden');
@@ -85,7 +98,7 @@ async function handleLogout() {
         clearSession();
         renderNavbar(null);
         setFlashToast('Sesi diakhiri.', 'info');
-        window.location.href = '/';
+        window.location.replace('/login');
     }
 }
 
@@ -110,17 +123,31 @@ function setupGlobalEvents() {
 }
 
 async function bootstrapApp() {
-    setupGlobalEvents();
-    consumeFlashToast();
-
-    // Render cepat dari cache lokal lalu sinkronkan dengan /api/auth/me
-    const cachedUser = getStoredUser();
-    renderNavbar(cachedUser);
-
-    const verifiedUser = getToken() ? await syncCurrentUser() : null;
-    renderNavbar(verifiedUser);
-
     const page = document.body.dataset.page || 'beranda';
+    setupGlobalEvents();
+
+    const hadToken = Boolean(getToken());
+    const verifiedUser = hadToken ? await syncCurrentUser() : null;
+
+    // Wajib autentikasi untuk seluruh halaman selain /login
+    if (page !== 'auth' && !verifiedUser) {
+        clearSession();
+        if (hadToken) {
+            setFlashToast('Sesi berakhir. Masuk kembali untuk melanjutkan.', 'error');
+        }
+        window.location.replace('/login');
+        return;
+    }
+
+    // Jika sudah masuk dan membuka /login, arahkan ke halaman sesuai peran
+    if (page === 'auth' && verifiedUser) {
+        redirectByRole(verifiedUser);
+        return;
+    }
+
+    revealAppShell();
+    renderNavbar(verifiedUser);
+    consumeFlashToast();
 
     switch (page) {
         case 'beranda':

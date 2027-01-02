@@ -162,7 +162,7 @@ export function initDetailPage(currentUser) {
             });
             if (menuState.search) params.set('search', menuState.search);
 
-            const res = await apiFetch(`/gerai/${geraiId}/menus?${params.toString()}`, { skipAuthRedirect: true });
+            const res = await apiFetch(`/gerai/${geraiId}/menus?${params.toString()}`);
             if (seq !== menuState.seq) return;
 
             const rows = Array.isArray(res?.data) ? res.data : [];
@@ -321,7 +321,7 @@ export function initDetailPage(currentUser) {
             });
             if (ulasanState.rating) params.set('rating', ulasanState.rating);
 
-            const res = await apiFetch(`/gerai/${geraiId}/ulasan?${params.toString()}`, { skipAuthRedirect: true });
+            const res = await apiFetch(`/gerai/${geraiId}/ulasan?${params.toString()}`);
             if (seq !== ulasanState.seq) return;
 
             const rows = Array.isArray(res?.data) ? res.data : [];
@@ -396,11 +396,8 @@ export function initDetailPage(currentUser) {
 
     // Review form visibility based on role
     const reviewFormBox = document.getElementById('review-form-box');
-    const reviewGuestCta = document.getElementById('review-guest-cta');
     if (currentUser?.role === 'pengguna') {
         reviewFormBox?.classList.remove('hidden');
-    } else if (!currentUser) {
-        reviewGuestCta?.classList.remove('hidden');
     }
 
     // Create review submit
@@ -600,7 +597,7 @@ export function initDetailPage(currentUser) {
     });
 
     // Initial load Gerai detail
-    apiFetch(`/gerai/${geraiId}`, { skipAuthRedirect: true })
+    apiFetch(`/gerai/${geraiId}`)
         .then((res) => {
             const g = res?.data;
             if (!g) throw new Error('Data gerai tidak ditemukan.');

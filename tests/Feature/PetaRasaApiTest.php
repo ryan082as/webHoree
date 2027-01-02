@@ -22,65 +22,77 @@ class PetaRasaApiTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_public_catalog_supports_search_filter_sort_and_scroll_pagination(): void
+    public function test_catalog_requires_auth_and_supports_search_filter_sort_and_scroll_pagination(): void
     {
-        $page1 = $this->getJson('/api/gerai?per_page=6&page=1');
+        $gerai = UmkmGerai::firstOrFail();
+
+        // Seluruh endpoint katalog wajib autentikasi Bearer token (401 jika tanpa login)
+        $this->getJson('/api/gerai')->assertUnauthorized();
+        $this->getJson('/api/gerai/peta')->assertUnauthorized();
+        $this->getJson("/api/gerai/{$gerai->id}")->assertUnauthorized();
+        $this->getJson("/api/gerai/{$gerai->id}/menus")->assertUnauthorized();
+        $this->getJson("/api/gerai/{$gerai->id}/ulasan")->assertUnauthorized();
+
+        $pengguna = User::where('email', 'mahasiswa@petarasa.id')->firstOrFail();
+
+        $page1 = $this->actingAs($pengguna, 'sanctum')->getJson('/api/gerai?per_page=6&page=1');
         $page1->assertOk()
             ->assertJsonCount(6, 'data')
             ->assertJsonPath('meta.current_page', 1)
             ->assertJsonPath('meta.total', 14)
             ->assertJsonPath('has_more', true);
 
-        $page3 = $this->getJson('/api/gerai?per_page=6&page=3');
+        $page3 = $this->actingAs($pengguna, 'sanctum')->getJson('/api/gerai?per_page=6&page=3');
         $page3->assertOk()
             ->assertJsonCount(2, 'data')
             ->assertJsonPath('has_more', false);
 
-        $search = $this->getJson('/api/gerai?search=Bakso&kategori=Makanan%20%26%20Minuman&is_buka=1');
+        $search = $this->actingAs($pengguna, 'sanctum')->getJson('/api/gerai?search=Bakso&kategori=Makanan%20%26%20Minuman&is_buka=1');
         $search->assertOk()
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.nama_usaha', 'BAKSO MALANG CAK CULL');
 
-        $sortZa = $this->getJson('/api/gerai?sort=za&per_page=14');
+        $sortZa = $this->actingAs($pengguna, 'sanctum')->getJson('/api/gerai?sort=za&per_page=14');
         $sortZa->assertOk();
         $this->assertSame('Warung Lalapan Cak Udi', $sortZa->json('data.0.nama_usaha'));
 
-        $sortDesc = $this->getJson('/api/gerai?sort=rating_desc&per_page=14');
+        $sortDesc = $this->actingAs($pengguna, 'sanctum')->getJson('/api/gerai?sort=rating_desc&per_page=14');
         $sortDesc->assertOk();
-        $sortAsc = $this->getJson('/api/gerai?sort=rating_asc&per_page=14');
+        $sortAsc = $this->actingAs($pengguna, 'sanctum')->getJson('/api/gerai?sort=rating_asc&per_page=14');
         $sortAsc->assertOk();
         $this->assertGreaterThanOrEqual(
             (float) $sortAsc->json('data.0.rating_rata_rata'),
             (float) $sortDesc->json('data.0.rating_rata_rata')
         );
 
-        $peta = $this->getJson('/api/gerai/peta');
+        $peta = $this->actingAs($pengguna, 'sanctum')->getJson('/api/gerai/peta');
         $peta->assertOk()->assertJsonCount(14, 'data');
     }
 
     public function test_menu_and_ulasan_endpoints_support_pagination_search_and_filter(): void
     {
+        $pengguna = User::where('email', 'mahasiswa@petarasa.id')->firstOrFail();
         $gerai = UmkmGerai::where('nama_usaha', 'Kontainer Cafe UMM')->firstOrFail();
 
-        $menusPage1 = $this->getJson("/api/gerai/{$gerai->id}/menus?per_page=8&page=1&sort=termurah");
+        $menusPage1 = $this->actingAs($pengguna, 'sanctum')->getJson("/api/gerai/{$gerai->id}/menus?per_page=8&page=1&sort=termurah");
         $menusPage1->assertOk()
             ->assertJsonCount(8, 'data')
             ->assertJsonPath('meta.total', 16)
             ->assertJsonPath('has_more', true);
 
-        $menusSearch = $this->getJson("/api/gerai/{$gerai->id}/menus?search=Matcha");
+        $menusSearch = $this->actingAs($pengguna, 'sanctum')->getJson("/api/gerai/{$gerai->id}/menus?search=Matcha");
         $menusSearch->assertOk()
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.nama', 'Matcha Latte Ice');
 
-        $ulasanPage1 = $this->getJson("/api/gerai/{$gerai->id}/ulasan?per_page=5&page=1");
+        $ulasanPage1 = $this->actingAs($pengguna, 'sanctum')->getJson("/api/gerai/{$gerai->id}/ulasan?per_page=5&page=1");
         $ulasanPage1->assertOk()
             ->assertJsonCount(5, 'data')
             ->assertJsonPath('meta.total', 12)
             ->assertJsonPath('has_more', true)
             ->assertJsonPath('summary.jumlah_ulasan', 12);
 
-        $ulasanFiltered = $this->getJson("/api/gerai/{$gerai->id}/ulasan?rating=5");
+        $ulasanFiltered = $this->actingAs($pengguna, 'sanctum')->getJson("/api/gerai/{$gerai->id}/ulasan?rating=5");
         $ulasanFiltered->assertOk();
         foreach ($ulasanFiltered->json('data') as $row) {
             $this->assertSame(5, $row['rating_bintang']);

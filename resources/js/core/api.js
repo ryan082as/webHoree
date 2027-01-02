@@ -1,3 +1,5 @@
+import { setFlashToast } from './ui';
+
 const TOKEN_KEY = 'petarasa_access_token';
 const USER_KEY = 'petarasa_user_profile';
 
@@ -53,14 +55,8 @@ function handleExpiredSession(skipRedirect = false) {
 
     if (!skipRedirect && !expiredRedirectQueued && window.location.pathname !== '/login') {
         expiredRedirectQueued = true;
-        window.dispatchEvent(
-            new CustomEvent('petarasa:toast', {
-                detail: { type: 'error', message: 'Sesi login Anda telah berakhir. Silakan masuk kembali.' },
-            })
-        );
-        setTimeout(() => {
-            window.location.href = '/login';
-        }, 900);
+        setFlashToast('Sesi berakhir. Masuk kembali untuk melanjutkan.', 'error');
+        window.location.replace('/login');
     }
 }
 

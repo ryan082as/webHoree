@@ -109,7 +109,7 @@
                 </div>
                 <span id="map-marker-count" class="neo-badge bg-neo-mint">0 Lokasi</span>
             </div>
-            <div id="beranda-map-canvas" class="w-full h-[380px] sm:h-[440px] border-2 border-neo-ink bg-neo-surface"></div>
+            <div id="beranda-map-canvas" class="relative z-0 w-full h-[380px] sm:h-[440px] border-2 border-neo-ink bg-neo-surface"></div>
             <div id="beranda-map-fallback" class="hidden mt-3 p-4 border-2 border-neo-ink bg-amber-50 text-xs"></div>
         </div>
     </section>

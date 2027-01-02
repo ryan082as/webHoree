@@ -1,3 +1,6 @@
+@php
+    $isAuthPage = trim($__env->yieldContent('page')) === 'auth';
+@endphp
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,13 +9,24 @@
     <meta name="api-base-url" content="{{ url('/api') }}">
     <title>@yield('title', 'petaRasa — Petunjuk Pasti Kuliner Pilihan')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/petarasa-logo.png') }}">
+    @if(!$isAuthPage)
+        <script>
+            try {
+                if (!localStorage.getItem('petarasa_access_token')) {
+                    window.location.replace('/login');
+                }
+            } catch (e) {
+                window.location.replace('/login');
+            }
+        </script>
+    @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen flex flex-col bg-neo-bg text-neo-ink" data-page="@yield('page', 'beranda')">
     {{-- Sticky Top Neo-Brutalist Navbar --}}
-    <header class="sticky top-0 z-40 bg-neo-card border-b-2 border-neo-ink">
+    <header id="app-header" class="{{ $isAuthPage ? '' : 'hidden ' }}sticky top-0 z-40 bg-neo-card border-b-2 border-neo-ink">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-            <a href="{{ route('beranda') }}" class="flex items-center gap-2.5 shrink-0 group">
+            <a href="{{ $isAuthPage ? route('login') : route('beranda') }}" class="flex items-center gap-2.5 shrink-0 group">
                 <img
                     src="{{ asset('images/petarasa-logo.png') }}"
                     alt="Logo petaRasa"
@@ -21,79 +35,77 @@
                 <span class="text-base sm:text-lg font-black tracking-wider uppercase leading-none">PETARASA</span>
             </a>
 
-            {{-- Desktop Nav --}}
-            <nav class="hidden md:flex items-center gap-2" aria-label="Navigasi Utama">
-                <a href="{{ route('beranda') }}" data-nav="beranda"
-                   class="font-mono text-xs font-extrabold uppercase tracking-wider px-3 py-2 border-2 border-transparent hover:border-neo-ink hover:bg-white transition">
-                    Beranda
-                </a>
-
-                {{-- Menu khusus Pemilik UMKM (ditampilkan dinamis oleh JS sesuai role) --}}
-                <a href="{{ route('kelola') }}" id="nav-kelola-desktop" data-nav="kelola"
-                   class="hidden font-mono text-xs font-extrabold uppercase tracking-wider px-3 py-2 border-2 border-neo-ink bg-neo-mint shadow-[2px_2px_0_#111111] hover:bg-[#46a88c] transition">
-                    Kelola Toko
-                </a>
-
-                {{-- Menu khusus Admin (ditampilkan dinamis oleh JS sesuai role) --}}
-                <a href="{{ route('admin.pemilik') }}" id="nav-admin-desktop" data-nav="admin-pemilik"
-                   class="hidden font-mono text-xs font-extrabold uppercase tracking-wider px-3 py-2 border-2 border-neo-ink bg-neo-mint shadow-[2px_2px_0_#111111] hover:bg-[#46a88c] transition">
-                    Kelola Pemilik UMKM
-                </a>
-            </nav>
-
-            {{-- Auth / Account Controls --}}
-            <div class="flex items-center gap-2">
-                <div id="nav-auth-guest" class="flex items-center gap-2">
-                    <a href="{{ route('login') }}" class="neo-btn neo-btn-primary">
-                        Masuk / Daftar
+            @if(!$isAuthPage)
+                {{-- Desktop Nav --}}
+                <nav class="hidden md:flex items-center gap-2" aria-label="Navigasi Utama">
+                    <a href="{{ route('beranda') }}" data-nav="beranda"
+                       class="font-mono text-xs font-extrabold uppercase tracking-wider px-3 py-2 border-2 border-transparent hover:border-neo-ink hover:bg-white transition">
+                        Beranda
                     </a>
-                </div>
 
-                <div id="nav-auth-user" class="hidden items-center gap-2">
-                    <div class="hidden sm:flex flex-col items-end leading-tight mr-1">
-                        <span id="nav-user-name" class="text-xs font-extrabold max-w-[140px] truncate">Pengguna</span>
-                        <span id="nav-user-role" class="font-mono text-[10px] font-bold uppercase text-neo-muted">PENGGUNA</span>
+                    {{-- Menu khusus Pemilik UMKM (ditampilkan dinamis oleh JS sesuai role) --}}
+                    <a href="{{ route('kelola') }}" id="nav-kelola-desktop" data-nav="kelola"
+                       class="hidden font-mono text-xs font-extrabold uppercase tracking-wider px-3 py-2 border-2 border-neo-ink bg-neo-mint shadow-[2px_2px_0_#111111] hover:bg-[#46a88c] transition">
+                        Kelola Toko
+                    </a>
+
+                    {{-- Menu khusus Admin (ditampilkan dinamis oleh JS sesuai role) --}}
+                    <a href="{{ route('admin.pemilik') }}" id="nav-admin-desktop" data-nav="admin-pemilik"
+                       class="hidden font-mono text-xs font-extrabold uppercase tracking-wider px-3 py-2 border-2 border-neo-ink bg-neo-mint shadow-[2px_2px_0_#111111] hover:bg-[#46a88c] transition">
+                        Kelola Pemilik UMKM
+                    </a>
+                </nav>
+
+                {{-- Account Controls --}}
+                <div class="flex items-center gap-2">
+                    <div id="nav-auth-user" class="hidden items-center gap-2">
+                        <div class="hidden sm:flex flex-col items-end leading-tight mr-1">
+                            <span id="nav-user-name" class="text-xs font-extrabold max-w-[140px] truncate">Pengguna</span>
+                            <span id="nav-user-role" class="font-mono text-[10px] font-bold uppercase text-neo-muted">PENGGUNA</span>
+                        </div>
+                        <button type="button" id="btn-logout-desktop" class="neo-btn neo-btn-danger">
+                            Keluar
+                        </button>
                     </div>
-                    <button type="button" id="btn-logout-desktop" class="neo-btn neo-btn-danger">
-                        Keluar
+
+                    {{-- Mobile Hamburger --}}
+                    <button type="button" id="btn-mobile-menu"
+                            class="md:hidden neo-btn neo-btn-outline !px-2.5 !py-2"
+                            aria-label="Buka menu navigasi" aria-expanded="false">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
                     </button>
                 </div>
-
-                {{-- Mobile Hamburger --}}
-                <button type="button" id="btn-mobile-menu"
-                        class="md:hidden neo-btn neo-btn-outline !px-2.5 !py-2"
-                        aria-label="Buka menu navigasi" aria-expanded="false">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
-            </div>
+            @endif
         </div>
 
-        {{-- Mobile Collapsible Menu --}}
-        <div id="mobile-nav-drawer" class="hidden md:hidden border-t-2 border-neo-ink bg-neo-surface px-4 py-3 space-y-2">
-            <a href="{{ route('beranda') }}" class="block font-mono text-xs font-extrabold uppercase px-3 py-2 border-2 border-neo-ink bg-neo-card">
-                Beranda
-            </a>
-            <a href="{{ route('kelola') }}" id="nav-kelola-mobile" class="hidden font-mono text-xs font-extrabold uppercase px-3 py-2 border-2 border-neo-ink bg-neo-mint">
-                Kelola Toko
-            </a>
-            <a href="{{ route('admin.pemilik') }}" id="nav-admin-mobile" class="hidden font-mono text-xs font-extrabold uppercase px-3 py-2 border-2 border-neo-ink bg-neo-mint">
-                Kelola Pemilik UMKM
-            </a>
-            <div id="mobile-user-info" class="hidden pt-2 border-t border-neo-ink/20 text-xs font-mono">
-                Masuk sebagai: <strong id="mobile-user-label">-</strong>
+        @if(!$isAuthPage)
+            {{-- Mobile Collapsible Menu --}}
+            <div id="mobile-nav-drawer" class="hidden md:hidden border-t-2 border-neo-ink bg-neo-surface px-4 py-3 space-y-2">
+                <a href="{{ route('beranda') }}" class="block font-mono text-xs font-extrabold uppercase px-3 py-2 border-2 border-neo-ink bg-neo-card">
+                    Beranda
+                </a>
+                <a href="{{ route('kelola') }}" id="nav-kelola-mobile" class="hidden font-mono text-xs font-extrabold uppercase px-3 py-2 border-2 border-neo-ink bg-neo-mint">
+                    Kelola Toko
+                </a>
+                <a href="{{ route('admin.pemilik') }}" id="nav-admin-mobile" class="hidden font-mono text-xs font-extrabold uppercase px-3 py-2 border-2 border-neo-ink bg-neo-mint">
+                    Kelola Pemilik UMKM
+                </a>
+                <div id="mobile-user-info" class="hidden pt-2 border-t border-neo-ink/20 text-xs font-mono">
+                    Masuk sebagai: <strong id="mobile-user-label">-</strong>
+                </div>
             </div>
-        </div>
+        @endif
     </header>
 
     {{-- Main Page Content --}}
-    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <main id="app-main" class="{{ $isAuthPage ? '' : 'hidden ' }}flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         @yield('content')
     </main>
 
     {{-- Footer --}}
-    <footer class="mt-auto border-t-2 border-neo-ink bg-neo-card">
+    <footer id="app-footer" class="{{ $isAuthPage ? '' : 'hidden ' }}mt-auto border-t-2 border-neo-ink bg-neo-card">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
             <p class="font-mono text-xs font-bold text-neo-ink uppercase tracking-wide">
                 &copy; 2026 PETARASA UMKM &bull; PETUNJUK PASTI KULINER PILIHAN

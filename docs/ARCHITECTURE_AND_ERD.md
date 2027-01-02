@@ -10,9 +10,9 @@ Oleh karena itu, dirancang aplikasi web **petaRasa** (*"Petunjuk Pasti Kuliner P
 
 Sistem memisahkan hak akses dan tampilan antarmuka ke dalam tiga peran yang tegas:
 
-a. **Pengguna (`pengguna`) dan Pengunjung Publik**
-   - Mengakses **Beranda** untuk menjelajahi katalog gerai UMKM secara publik (*read-only*) dilengkapi pencarian asinkron (*debounce*), filter kategori, filter status *Sedang Buka*, pengurutan (*A–Z, Z–A, Rating Tertinggi*), *scroll pagination*, peta lokasi interaktif (*OpenStreetMap/Leaflet*), dan informasi cuaca Malang (*Open-Meteo*).
-   - Mengakses **Detail Gerai** untuk melihat profil usaha, peta lokasi mini, daftar menu terpaginasi (*scroll pagination*), rapor kelayakan 4 pilar, serta membaca ulasan beserta balasan resmi pemilik. Pengguna terautentikasi dapat menambah, mengubah, dan menghapus ulasan miliknya sendiri.
+a. **Pengguna (`pengguna`)**
+   - Mengakses **Beranda** (wajib autentikasi melalui `/login`) untuk menjelajahi katalog gerai UMKM dilengkapi pencarian asinkron (*debounce*), filter kategori (`Semua`, `Makanan`, `Minuman`, `Makanan & Minuman`), filter status `Buka`, pengurutan (`A–Z`, `Z–A`, `Tertinggi`, `Terendah`), *scroll pagination*, peta lokasi interaktif (*OpenStreetMap/Leaflet*), dan informasi cuaca Malang (*Open-Meteo*).
+   - Mengakses **Detail Gerai** untuk melihat profil usaha, peta lokasi mini, daftar menu terpaginasi (*scroll pagination*), serta membaca, menambah, mengubah, dan menghapus ulasan miliknya sendiri.
 
 b. **Pemilik UMKM (`pemilik_umkm`)**
    - Mengakses **Beranda** dan **Detail Gerai** sebagaimana pengguna umum.
@@ -123,11 +123,11 @@ dengan $H$ adalah skor higiene sanitasi, $K$ skor keuangan & HPP, $P$ skor pemas
 | `POST` | `/api/auth/login` | Publik | Autentikasi email & kata sandi; mengembalikan *Bearer token* dan data user | `200`, `401`, `422` |
 | `GET` | `/api/auth/me` | Bearer (`auth:sanctum`) | Mengambil profil pengguna aktif beserta ringkasan gerai (jika pemilik) | `200`, `401` |
 | `POST` | `/api/auth/logout` | Bearer (`auth:sanctum`) | Menghapus token akses aktif di server | `200`, `401` |
-| `GET` | `/api/gerai` | Publik | Katalog gerai (*search, kategori, is_buka, sort, scroll pagination*) | `200` |
-| `GET` | `/api/gerai/peta` | Publik | Daftar koordinat seluruh gerai untuk penanda peta Leaflet | `200` |
-| `GET` | `/api/gerai/{gerai}` | Publik | Detail gerai beserta `rating_rata_rata`, jumlah menu, dan jumlah ulasan | `200`, `404` |
-| `GET` | `/api/gerai/{gerai}/menus` | Publik | Daftar menu terpaginasi (*search, sort harga, scroll pagination*) | `200`, `404` |
-| `GET` | `/api/gerai/{gerai}/ulasan` | Publik | Daftar ulasan terpaginasi (*filter rating, scroll pagination*, *eager load* balasan) | `200`, `404` |
+| `GET` | `/api/gerai` | Bearer (`auth:sanctum`) | Katalog gerai (*search, kategori, is_buka, sort, scroll pagination*) | `200`, `401` |
+| `GET` | `/api/gerai/peta` | Bearer (`auth:sanctum`) | Daftar koordinat seluruh gerai untuk penanda peta Leaflet | `200`, `401` |
+| `GET` | `/api/gerai/{gerai}` | Bearer (`auth:sanctum`) | Detail gerai beserta `rating_rata_rata`, jumlah menu, dan jumlah ulasan | `200`, `401`, `404` |
+| `GET` | `/api/gerai/{gerai}/menus` | Bearer (`auth:sanctum`) | Daftar menu terpaginasi (*search, sort harga, scroll pagination*) | `200`, `401`, `404` |
+| `GET` | `/api/gerai/{gerai}/ulasan` | Bearer (`auth:sanctum`) | Daftar ulasan terpaginasi (*filter rating, scroll pagination*, *eager load* balasan) | `200`, `401`, `404` |
 | `POST` | `/api/gerai/{gerai}/ulasan` | Bearer (`pengguna`) | Menambahkan ulasan & rating 1–5 (1 ulasan per pengguna per gerai) | `201`, `403`, `409`, `422` |
 | `PATCH` | `/api/ulasan/{ulasan}` | Bearer (Pembuat ulasan) | Mengubah rating/isi ulasan milik sendiri | `200`, `403`, `404`, `422` |
 | `DELETE` | `/api/ulasan/{ulasan}` | Bearer (Pembuat / Pemilik gerai) | Menghapus ulasan beserta seluruh balasannya (*cascade*) | `200`, `403`, `404` |

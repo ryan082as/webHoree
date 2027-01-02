@@ -8,7 +8,7 @@ use App\Http\Controllers\Api\PemilikGeraiController;
 use App\Http\Controllers\Api\UlasanController;
 use Illuminate\Support\Facades\Route;
 
-// 1. Autentikasi (Publik & Protected)
+// 1. Autentikasi (Publik & Terproteksi)
 Route::prefix('auth')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:auth');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:auth');
@@ -19,17 +19,15 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-// 2. Endpoint Publik (Beranda, Peta, Detail Gerai, Menu, Ulasan)
-Route::middleware('throttle:api')->group(function () {
+// 2. Endpoint Terproteksi (Wajib Login — Sanctum Bearer Token + Role-Based Access Control)
+Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
+    // Katalog Gerai, Peta, Detail, Menu, & Ulasan (Semua peran terautentikasi)
     Route::get('/gerai', [GeraiController::class, 'index']);
     Route::get('/gerai/peta', [GeraiController::class, 'peta']);
     Route::get('/gerai/{gerai}', [GeraiController::class, 'show']);
     Route::get('/gerai/{gerai}/menus', [MenuController::class, 'index']);
     Route::get('/gerai/{gerai}/ulasan', [UlasanController::class, 'index']);
-});
 
-// 3. Endpoint Terproteksi (Auth + Role-Based Access Control)
-Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     // Aksi Ulasan Pengguna
     Route::post('/gerai/{gerai}/ulasan', [UlasanController::class, 'store'])
         ->middleware('role:pengguna');

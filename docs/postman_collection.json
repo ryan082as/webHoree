@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "a9c4b1e2-74d8-4f21-b865-91f2a701e84a",
     "name": "petaRasa Web — Laravel 12 RESTful API",
-    "description": "Koleksi lengkap 23 endpoint RESTful API petaRasa (Petunjuk Pasti Kuliner Pilihan) untuk UAS Pemrograman Web Informatika UMM. Mencakup Autentikasi Laravel Sanctum (Bearer Token), Katalog Publik dengan Scroll Pagination, CRUD Ulasan Pengguna, Panel Kelola Toko Pemilik UMKM, serta Panel Kelola Pemilik UMKM Admin.",
+    "description": "Koleksi lengkap 23 endpoint RESTful API petaRasa (Petunjuk Pasti Kuliner Pilihan) untuk UAS Pemrograman Web Informatika UMM. Mencakup Autentikasi Laravel Sanctum (Bearer Token), Katalog Terproteksi dengan Scroll Pagination, CRUD Ulasan Pengguna, Panel Kelola Toko Pemilik UMKM, serta Panel Kelola Pemilik UMKM Admin.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -56,8 +56,9 @@
                 "type": "text/javascript",
                 "exec": [
                   "const json = pm.response.json();",
-                  "if (json && json.data && json.data.token) {",
-                  "  pm.collectionVariables.set('bearer_token', json.data.token);",
+                  "const token = (json && json.token) || (json && json.data && json.data.token);",
+                  "if (token) {",
+                  "  pm.collectionVariables.set('bearer_token', token);",
                   "}"
                 ]
               }
@@ -101,12 +102,11 @@
       ]
     },
     {
-      "name": "2. Publik — Beranda, Peta, Detail, Menu & Ulasan",
+      "name": "2. Katalog Terproteksi — Beranda, Peta, Detail, Menu & Ulasan",
       "item": [
         {
           "name": "Daftar Gerai (Search, Filter, Sort, Scroll Pagination)",
           "request": {
-            "auth": { "type": "noauth" },
             "method": "GET",
             "header": [{ "key": "Accept", "value": "application/json" }],
             "url": {
@@ -127,7 +127,6 @@
         {
           "name": "Koordinat Peta Semua Gerai",
           "request": {
-            "auth": { "type": "noauth" },
             "method": "GET",
             "header": [{ "key": "Accept", "value": "application/json" }],
             "url": "{{base_url}}/gerai/peta"
@@ -136,7 +135,6 @@
         {
           "name": "Detail Gerai by ID",
           "request": {
-            "auth": { "type": "noauth" },
             "method": "GET",
             "header": [{ "key": "Accept", "value": "application/json" }],
             "url": "{{base_url}}/gerai/1"
@@ -145,7 +143,6 @@
         {
           "name": "Daftar Menu Gerai (Scroll Pagination)",
           "request": {
-            "auth": { "type": "noauth" },
             "method": "GET",
             "header": [{ "key": "Accept", "value": "application/json" }],
             "url": {
@@ -164,7 +161,6 @@
         {
           "name": "Daftar Ulasan Gerai + Balasan (Scroll Pagination)",
           "request": {
-            "auth": { "type": "noauth" },
             "method": "GET",
             "header": [{ "key": "Accept", "value": "application/json" }],
             "url": {

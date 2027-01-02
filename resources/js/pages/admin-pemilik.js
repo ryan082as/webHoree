@@ -20,12 +20,12 @@ export function initAdminPemilikPage(currentUser) {
     // Route guard: khusus Admin
     if (!currentUser) {
         setFlashToast('Akses memerlukan akun Admin.', 'error');
-        window.location.href = '/login';
+        window.location.replace('/login');
         return;
     }
     if (currentUser.role !== 'admin') {
         setFlashToast('Akses Kelola Pemilik UMKM terbatas untuk Admin.', 'error');
-        window.location.href = '/';
+        window.location.replace('/');
         return;
     }
 

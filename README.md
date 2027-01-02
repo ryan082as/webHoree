@@ -12,11 +12,11 @@ Berdasarkan permasalahan tersebut, dirancang sistem web **petaRasa** (*"Petunjuk
 
 ### 1.1. Ruang Lingkup Peran dan Fitur Utama
 
-Sistem menerapkan pemisahan tampilan dan hak akses berbasis tiga peran utama (*Role-Based Views*) tanpa menyertakan fitur pengikut (*follower*):
+Sistem menerapkan autentikasi wajib (*login-first*) sebelum pengguna mengakses halaman maupun layanan katalog, dengan pemisahan tampilan dan hak akses berbasis tiga peran utama (*Role-Based Views*) tanpa menyertakan fitur pengikut (*follower*):
 
-a. **Pengguna (`pengguna`) dan Pengunjung Publik**
-   - **Beranda (`/`):** Menampilkan katalog gerai UMKM kuliner secara publik (*read-only*) dilengkapi pencarian asinkron dengan jeda (*debounce*), filter kategori (`Semua`, `Makanan`, `Minuman`, `Makanan & Minuman`) dan status `Buka`, pengurutan (`A–Z`, `Z–A`, `Tertinggi`, `Terendah`), *scroll pagination* berbasis `IntersectionObserver`, tampilan peta interaktif (*OpenStreetMap/Leaflet*), dan informasi cuaca Malang secara *real-time* (*Open-Meteo*).
-   - **Detail Gerai (`/gerai/{id}`):** Menyajikan profil usaha, peta lokasi mini, tab **Menu** dengan *scroll pagination*, pencarian, dan pengurutan harga, serta tab **Ulasan** dengan *scroll pagination*, filter bintang, dan balasan resmi pemilik gerai. Pengguna terautentikasi dapat membuat, menyunting, dan menghapus ulasannya sendiri (dibatasi satu ulasan per pengguna per gerai).
+a. **Pengguna (`pengguna`)**
+   - **Beranda (`/`):** Menampilkan katalog gerai UMKM kuliner (wajib masuk melalui `/login`) dilengkapi pencarian asinkron dengan jeda (*debounce*), filter kategori (`Semua`, `Makanan`, `Minuman`, `Makanan & Minuman`) dan status `Buka`, pengurutan (`A–Z`, `Z–A`, `Tertinggi`, `Terendah`), *scroll pagination* berbasis `IntersectionObserver`, tampilan peta interaktif (*OpenStreetMap/Leaflet*), dan informasi cuaca Malang secara *real-time* (*Open-Meteo*).
+   - **Detail Gerai (`/gerai/{id}`):** Menyajikan profil usaha, peta lokasi mini dengan pintasan Google Maps, tab **Menu** dengan *scroll pagination*, pencarian, dan pengurutan harga, serta tab **Ulasan** dengan *scroll pagination*, filter bintang, dan balasan resmi pemilik gerai. Pengguna dapat membuat, menyunting, dan menghapus ulasannya sendiri (dibatasi satu ulasan per pengguna per gerai).
 
 b. **Pemilik UMKM (`pemilik_umkm`)**
    - Mengakses **Beranda** serta **Detail Gerai** seperti pengguna umum.
@@ -208,7 +208,7 @@ Spesifikasi lengkap, contoh *payload*, dan koleksi Postman siap impor tersedia p
 | Kelompok | Metode & Endpoint | Akses | Fungsi Utama |
 | :--- | :--- | :--- | :--- |
 | **Autentikasi** | `POST /api/auth/register` · `POST /api/auth/login` · `GET /api/auth/me` · `POST /api/auth/logout` | Publik / Bearer | Registrasi (`pengguna`), penerbitan *Bearer token*, cek sesi, & *revoke token* |
-| **Katalog Publik** | `GET /api/gerai` · `GET /api/gerai/peta` · `GET /api/gerai/{gerai}` · `GET /api/gerai/{gerai}/menus` · `GET /api/gerai/{gerai}/ulasan` | Publik | Katalog gerai, peta koordinat, detail gerai, menu, & ulasan + balasan (*search, filter, sort, scroll pagination*) |
+| **Katalog Gerai** | `GET /api/gerai` · `GET /api/gerai/peta` · `GET /api/gerai/{gerai}` · `GET /api/gerai/{gerai}/menus` · `GET /api/gerai/{gerai}/ulasan` | Bearer (`auth:sanctum`) | Katalog gerai, peta koordinat, detail gerai, menu, & ulasan + balasan (*search, filter, sort, scroll pagination*) |
 | **Ulasan Pengguna** | `POST /api/gerai/{gerai}/ulasan` · `PATCH /api/ulasan/{ulasan}` · `DELETE /api/ulasan/{ulasan}` | Bearer (`pengguna` / `pemilik_umkm`) | Tambah ulasan unik (1 per gerai), sunting ulasan sendiri, & hapus ulasan |
 | **Kelola Toko** | `GET /api/pemilik/gerai` · `PATCH /api/pemilik/gerai/{gerai}` · `PATCH /api/pemilik/gerai/{gerai}/status` · `POST /api/pemilik/gerai/{gerai}/menus` · `PATCH/DELETE /api/pemilik/menus/{menu}` · `POST /api/pemilik/ulasan/{ulasan}/balasan` | Bearer (`pemilik_umkm`) | Kelola profil & foto gerai (`_method=PATCH`), status `BUKA/TUTUP`, CRUD menu, & kirim balasan resmi |
 | **Kelola Pemilik** | `GET /api/admin/pemilik-umkm` · `POST /api/admin/pemilik-umkm` · `PATCH /api/admin/pemilik-umkm/{user}` · `DELETE /api/admin/pemilik-umkm/{user}` | Bearer (`admin`) | Manajemen akun pemilik UMKM (`nama_umkm`, `email`, `password`) secara atomik |
@@ -221,7 +221,7 @@ Pengujian dilakukan melalui dua lapisan verifikasi independen:
 
 | Lapisan Pengujian | Perintah / Lingkungan | Cakupan Verifikasi | Hasil |
 | :--- | :--- | :--- | :--- |
-| **Otomatis (PHPUnit)** | `php artisan test` (MySQL `petarasa_web_test`) | 9 skenario (*Unit & Feature*): formula audit, katalog + *scroll pagination*, anti-eskalasi *role*, kode `200/201/401/403/404/409/422`, *upload* foto, CRUD menu/ulasan/admin | **9/9 Passed (96 assertions, 2,83s)** |
+| **Otomatis (PHPUnit)** | `php artisan test` (MySQL `petarasa_web_test`) | 9 skenario (*Unit & Feature*): formula audit, katalog wajib autentikasi (`401`) + *scroll pagination*, anti-eskalasi *role*, kode `200/201/401/403/404/409/422`, *upload* foto, CRUD menu/ulasan/admin | **9/9 Passed (107 assertions, 2,25s)** |
 | **Antarmuka (*Browser E2E*)** | `http://127.0.0.1:8000` (`1280×800` & `375×812`) | Seluruh 5 alur peran (Publik, Detail, Pengguna, Pemilik UMKM, Admin), *scroll pagination*, Peta Leaflet, Cuaca Open-Meteo, validasi `422` per-kolom, *route guard* + *flash toast*, & modal konfirmasi kustom | **5/5 Alur Passed · 0 Console Errors** |
 
 ---
@@ -232,4 +232,4 @@ Berdasarkan tahapan perancangan, implementasi, dan pengujian empiris terhadap ap
 
 a. Arsitektur basis data relasional 5 tabel pada MySQL 8.0 yang dipadukan dengan 23 *endpoint* Laravel 12 RESTful API, autentikasi Sanctum *Bearer Token*, *role middleware*, *Policy*, dan `FormRequest` telah memenuhi standar keamanan akses, validasi ketat, serta konsistensi respons *JSON* lintas kode status (`200`, `201`, `401`, `403`, `404`, `409`, `422`).
 b. Integrasi antarmuka berbasis PHP Blade, Tailwind CSS v4 (*Neo-Brutalism*), dan JavaScript *Fetch API* berhasil menghadirkan pengalaman interaksi asinkron tanpa muat ulang halaman, lengkap dengan *scroll pagination* pada seluruh daftar data, lima *UI state* terkelola, serta integrasi API eksternal (OpenStreetMap/Nominatim & Open-Meteo) dengan mekanisme *fallback* yang tangguh.
-c. Verifikasi otomatis PHPUnit (9/9 *test*, 96 *assertion*) dan pengujian *end-to-end browser* pada seluruh peran (`pengguna`, `pemilik_umkm`, `admin`) menunjukkan bahwa seluruh fungsionalitas utama berjalan akurat tanpa galat pada *browser console*, sehingga aplikasi siap digunakan maupun dikembangkan lebih lanjut.
+c. Verifikasi otomatis PHPUnit (9/9 *test*, 107 *assertion*) dan pengujian *end-to-end browser* pada seluruh peran (`pengguna`, `pemilik_umkm`, `admin`) menunjukkan bahwa seluruh fungsionalitas utama berjalan akurat tanpa galat pada *browser console*, sehingga aplikasi siap digunakan maupun dikembangkan lebih lanjut.

@@ -46,11 +46,11 @@ Tabel 1 merangkum seluruh 23 endpoint aktif yang terdaftar pada `routes/api.php`
 | 2 | `POST` | `/api/auth/login` | Publik (`throttle:auth`) | Autentikasi email & kata sandi; menerbitkan *Bearer token* | `200`, `401`, `422` |
 | 3 | `GET` | `/api/auth/me` | Bearer (`auth:sanctum`) | Mengambil profil pengguna aktif & ringkasan gerai (jika pemilik) | `200`, `401` |
 | 4 | `POST` | `/api/auth/logout` | Bearer (`auth:sanctum`) | Mencabut (*revoke*) token aktif di basis data | `200`, `401` |
-| 5 | `GET` | `/api/gerai` | Publik | Katalog gerai (`search`, `kategori`, `is_buka`, `sort`, `per_page`, `page`) | `200` |
-| 6 | `GET` | `/api/gerai/peta` | Publik | Data koordinat `latitude`/`longitude` gerai untuk peta Leaflet | `200` |
-| 7 | `GET` | `/api/gerai/{gerai}` | Publik | Detail profil gerai, skor 4 pilar, rata-rata rating, & agregasi | `200`, `404` |
-| 8 | `GET` | `/api/gerai/{gerai}/menus` | Publik | Daftar menu gerai (`search`, `sort`, `per_page`, `page`) | `200`, `404` |
-| 9 | `GET` | `/api/gerai/{gerai}/ulasan` | Publik | Daftar ulasan & balasan resmi (`rating`, `per_page`, `page`) | `200`, `404` |
+| 5 | `GET` | `/api/gerai` | Bearer (`auth:sanctum`) | Katalog gerai (`search`, `kategori`, `is_buka`, `sort`, `per_page`, `page`) | `200`, `401` |
+| 6 | `GET` | `/api/gerai/peta` | Bearer (`auth:sanctum`) | Data koordinat `latitude`/`longitude` gerai untuk peta Leaflet | `200`, `401` |
+| 7 | `GET` | `/api/gerai/{gerai}` | Bearer (`auth:sanctum`) | Detail profil gerai, rata-rata rating, skor ulasan, & agregasi | `200`, `401`, `404` |
+| 8 | `GET` | `/api/gerai/{gerai}/menus` | Bearer (`auth:sanctum`) | Daftar menu gerai (`search`, `sort`, `per_page`, `page`) | `200`, `401`, `404` |
+| 9 | `GET` | `/api/gerai/{gerai}/ulasan` | Bearer (`auth:sanctum`) | Daftar ulasan & balasan resmi (`rating`, `per_page`, `page`) | `200`, `401`, `404` |
 | 10 | `POST` | `/api/gerai/{gerai}/ulasan` | Bearer (`pengguna`) | Menulis ulasan & rating 1–5 (dibatasi 1 ulasan per pengguna per gerai) | `201`, `401`, `403`, `409`, `422` |
 | 11 | `PATCH` | `/api/ulasan/{ulasan}` | Bearer (`pengguna` pembuat) | Menyunting rating & teks ulasan milik sendiri | `200`, `401`, `403`, `404`, `422` |
 | 12 | `DELETE` | `/api/ulasan/{ulasan}` | Bearer (`pengguna`/`pemilik_umkm`) | Menghapus ulasan (oleh pembuat atau pemilik gerai terkait) | `200`, `401`, `403`, `404` |
@@ -113,7 +113,7 @@ Pengujian otomatis dijalankan melalui perintah `php artisan test` pada basis dat
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | `AssessmentServiceTest` | Formula pembobotan skor 4 pilar ($0{,}30H + 0{,}30K + 0{,}20P + 0{,}20O$) | Akurasi skor & batas 4 klasifikasi kelayakan | **PASS** |
 | 2 | `ExampleTest` | Ketersediaan rute halaman Beranda (`/`) | HTTP `200` pada *Blade shell* | **PASS** |
-| 3 | `PetaRasaApiTest` | Katalog publik: pencarian, filter kategori & buka, pengurutan (`az`, `za`, `rating_desc`, `rating_asc`), *scroll pagination* | `200`, `has_more`, `meta.total`, `/gerai/peta` | **PASS** |
+| 3 | `PetaRasaApiTest` | Katalog terproteksi: penolakan `401` tanpa token, pencarian, filter kategori & buka, pengurutan (`az`, `za`, `rating_desc`, `rating_asc`), *scroll pagination* | `401`, `200`, `has_more`, `meta.total`, `/gerai/peta` | **PASS** |
 | 4 | `PetaRasaApiTest` | Paginasi, pencarian, pengurutan harga menu, serta filter rating ulasan | `200`, `404` untuk ID tidak ditemukan | **PASS** |
 | 5 | `PetaRasaApiTest` | Registrasi publik (anti-*privilege escalation*) dan pencabutan token *logout* | `201`, `role` tetap `pengguna`, `401` pasca-*logout* | **PASS** |
 | 6 | `PetaRasaApiTest` | Penolakan kredensial keliru dan masukan kosong pada *login* | `401` kredensial salah, `422` validasi kolom | **PASS** |
@@ -121,7 +121,7 @@ Pengujian otomatis dijalankan melalui perintah `php artisan test` pada basis dat
 | 8 | `PetaRasaApiTest` | Kelola Toko oleh `pemilik_umkm`: status, profil + *upload* foto, CRUD menu, balasan | `200`, `201`, `403` lintas-pemilik, `nama_usaha` tetap terkunci | **PASS** |
 | 9 | `PetaRasaApiTest` | Kelola Pemilik UMKM oleh `admin` (3 kolom inti) & blokir non-admin | `201`, `200`, `401`, `403`, `404`, `422` | **PASS** |
 
-**Ringkasan Metrik Otomatis:** `9 passed` dari `9` skenario (`96 assertions`, durasi total `2,83 detik`, tingkat keberhasilan `100%`).
+**Ringkasan Metrik Otomatis:** `9 passed` dari `9` skenario (`107 assertions`, durasi total `2,25 detik`, tingkat keberhasilan `100%`).
 
 ### 3.2. Pengujian *End-to-End* Antarmuka *Browser*
 

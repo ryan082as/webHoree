@@ -174,7 +174,7 @@ export function initBerandaPage() {
 
         try {
             const params = buildQueryParams(targetPage);
-            const res = await apiFetch(`/gerai?${params.toString()}`, { skipAuthRedirect: true });
+            const res = await apiFetch(`/gerai?${params.toString()}`);
             if (seq !== state.reqSeq) return;
 
             const rows = Array.isArray(res?.data) ? res.data : [];
@@ -232,7 +232,7 @@ export function initBerandaPage() {
         if (state.onlyOpen) params.set('is_buka', '1');
 
         try {
-            const res = await apiFetch(`/gerai/peta?${params.toString()}`, { skipAuthRedirect: true });
+            const res = await apiFetch(`/gerai/peta?${params.toString()}`);
             const markers = Array.isArray(res?.data) ? res.data : [];
             if (mapMarkerCount) mapMarkerCount.textContent = `${markers.length} Lokasi`;
 
