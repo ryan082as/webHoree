@@ -97,17 +97,9 @@
     {{-- Map View Panel (Leaflet + OpenStreetMap + Fallback) --}}
     <section id="gerai-map-section" class="hidden mb-6">
         <div class="neo-card p-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div>
-                    <h2 class="font-mono text-xs font-black uppercase tracking-wider">
-                        Peta Sebaran Gerai
-                    </h2>
-                    <p class="text-xs text-neo-muted">
-                        Pilih penanda untuk melihat ringkasan gerai.
-                    </p>
-                </div>
-                <span id="map-marker-count" class="neo-badge bg-neo-mint">0 Lokasi</span>
-            </div>
+            <h2 class="font-mono text-xs font-black uppercase tracking-wider mb-3">
+                Peta Sebaran Gerai
+            </h2>
             <div id="beranda-map-canvas" class="relative z-0 w-full h-[380px] sm:h-[440px] border-2 border-neo-ink bg-neo-surface"></div>
             <div id="beranda-map-fallback" class="hidden mt-3 p-4 border-2 border-neo-ink bg-amber-50 text-xs"></div>
         </div>
@@ -138,15 +130,12 @@
         </div>
 
         {{-- Scroll Pagination Sentinel + Status --}}
-        <div id="gerai-scroll-footer" class="mt-8 flex flex-col items-center justify-center gap-3">
+        <div id="gerai-scroll-footer" class="mt-6 flex flex-col items-center justify-center gap-3">
             <div id="gerai-sentinel" class="w-full h-2" aria-hidden="true"></div>
             <div id="gerai-loading-more" class="hidden items-center gap-2 font-mono text-xs font-bold uppercase text-neo-muted">
                 <span class="w-4 h-4 border-2 border-neo-ink border-t-neo-mint rounded-full animate-spin inline-block"></span>
                 Memuat data...
             </div>
-            <p id="gerai-end-note" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
-                Seluruh data ditampilkan
-            </p>
         </div>
     </section>
 @endsection

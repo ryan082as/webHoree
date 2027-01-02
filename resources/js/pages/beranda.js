@@ -22,7 +22,6 @@ export function initBerandaPage() {
     const errorMsg = document.getElementById('gerai-error-message');
     const emptyState = document.getElementById('gerai-empty-state');
     const loadingMoreEl = document.getElementById('gerai-loading-more');
-    const endNoteEl = document.getElementById('gerai-end-note');
     const sentinelEl = document.getElementById('gerai-sentinel');
 
     const btnViewGrid = document.getElementById('btn-view-grid');
@@ -31,7 +30,6 @@ export function initBerandaPage() {
     const mapSection = document.getElementById('gerai-map-section');
     const mapCanvas = document.getElementById('beranda-map-canvas');
     const mapFallback = document.getElementById('beranda-map-fallback');
-    const mapMarkerCount = document.getElementById('map-marker-count');
 
     const state = {
         search: '',
@@ -147,7 +145,6 @@ export function initBerandaPage() {
 
         errorState?.classList.add('hidden');
         emptyState?.classList.add('hidden');
-        endNoteEl?.classList.add('hidden');
         if (reset) {
             refreshIcon?.classList.add('animate-spin');
         }
@@ -185,11 +182,6 @@ export function initBerandaPage() {
 
             if (state.loadedCount === 0) {
                 emptyState?.classList.remove('hidden');
-            } else if (!state.hasMore) {
-                endNoteEl?.classList.remove('hidden');
-                if (endNoteEl) {
-                    endNoteEl.textContent = `${state.total} dari ${state.total} gerai ditampilkan`;
-                }
             }
         } catch (err) {
             if (seq !== state.reqSeq) return;
@@ -218,7 +210,6 @@ export function initBerandaPage() {
         try {
             const res = await apiFetch(`/gerai/peta?${params.toString()}`);
             const markers = Array.isArray(res?.data) ? res.data : [];
-            if (mapMarkerCount) mapMarkerCount.textContent = `${markers.length} Lokasi`;
 
             try {
                 const L = await loadLeaflet();
@@ -284,7 +275,7 @@ export function initBerandaPage() {
                 }
             }
         } catch {
-            if (mapMarkerCount) mapMarkerCount.textContent = 'Offline';
+            // Abaikan error jaringan peta jika fallback ditangani di atas
         }
     }
 

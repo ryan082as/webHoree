@@ -42,9 +42,6 @@
                 <div class="grid grid-cols-1 md:grid-cols-12">
                     <div class="md:col-span-4 relative border-b-2 md:border-b-0 md:border-r-2 border-neo-ink bg-neo-surface h-44 sm:h-48 md:h-auto md:max-h-[210px]">
                         <img id="detail-foto" src="" alt="Foto Gerai" class="w-full h-full object-cover">
-                        <span id="detail-status-kelayakan" class="neo-badge bg-neo-mint absolute top-2.5 left-2.5">
-                            -
-                        </span>
                         <span id="detail-open-badge" class="neo-badge absolute top-2.5 right-2.5 bg-white">
                             -
                         </span>
@@ -144,9 +141,6 @@
                         <button type="button" id="btn-load-more-menu" class="hidden neo-btn neo-btn-outline">
                             Muat Lainnya
                         </button>
-                        <p id="detail-menu-end" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
-                            Seluruh menu ditampilkan
-                        </p>
                     </div>
                 </div>
 
@@ -220,9 +214,6 @@
                         <button type="button" id="btn-load-more-ulasan" class="hidden neo-btn neo-btn-outline">
                             Muat Lainnya
                         </button>
-                        <p id="detail-ulasan-end" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
-                            Seluruh ulasan ditampilkan
-                        </p>
                     </div>
                 </div>
             </section>

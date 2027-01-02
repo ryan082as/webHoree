@@ -51,26 +51,13 @@ export function initDetailPage(currentUser) {
 
     let activeTab = 'menu';
 
-    function getStatusFromSkor(skor, ulasanCount) {
-        if (ulasanCount <= 0) return 'Belum Dinilai';
-        if (skor >= 85) return 'Sangat Layak';
-        if (skor >= 70) return 'Cukup Layak';
-        if (skor >= 55) return 'Perlu Pembinaan';
-        return 'Risiko Tinggi';
-    }
-
     function updateSummaryBadges(ratingAvg, ulasanCount, menuCount = null) {
         const avg = Number(ratingAvg || 0);
         const count = Number(ulasanCount || 0);
-        const skor = count > 0 ? Math.round(avg * 20) : 0;
 
         const ratingPill = document.getElementById('detail-rating-pill');
         if (ratingPill) {
             ratingPill.textContent = `★ ${avg.toFixed(1)} (${count} ulasan)`;
-        }
-        const statusBadge = document.getElementById('detail-status-kelayakan');
-        if (statusBadge) {
-            statusBadge.textContent = getStatusFromSkor(skor, count);
         }
         const tabUlasanCount = document.getElementById('tab-count-ulasan');
         if (tabUlasanCount) tabUlasanCount.textContent = String(count);
@@ -126,7 +113,6 @@ export function initDetailPage(currentUser) {
     const menuEmptyEl = document.getElementById('detail-menu-empty');
     const menuLoadingEl = document.getElementById('detail-menu-loading');
     const menuLoadMoreBtn = document.getElementById('btn-load-more-menu');
-    const menuEndEl = document.getElementById('detail-menu-end');
     const menuSentinel = document.getElementById('detail-menu-sentinel');
 
     async function fetchMenus({ reset = false } = {}) {
@@ -139,7 +125,6 @@ export function initDetailPage(currentUser) {
 
         menuEmptyEl?.classList.add('hidden');
         menuLoadMoreBtn?.classList.add('hidden');
-        menuEndEl?.classList.add('hidden');
         menuLoadingEl?.classList.remove('hidden');
         menuLoadingEl?.classList.add('flex');
 
@@ -198,9 +183,6 @@ export function initDetailPage(currentUser) {
                 menuEmptyEl?.classList.remove('hidden');
             } else if (menuState.hasMore) {
                 menuLoadMoreBtn?.classList.remove('hidden');
-            } else {
-                menuEndEl?.classList.remove('hidden');
-                if (menuEndEl) menuEndEl.textContent = `${menuState.total} dari ${menuState.total} menu ditampilkan`;
             }
         } catch {
             if (seq === menuState.seq) {
@@ -221,7 +203,6 @@ export function initDetailPage(currentUser) {
     const ulasanEmptyEl = document.getElementById('detail-ulasan-empty');
     const ulasanLoadingEl = document.getElementById('detail-ulasan-loading');
     const ulasanLoadMoreBtn = document.getElementById('btn-load-more-ulasan');
-    const ulasanEndEl = document.getElementById('detail-ulasan-end');
     const ulasanSentinel = document.getElementById('detail-ulasan-sentinel');
     const ulasanSummaryNote = document.getElementById('ulasan-summary-note');
 
@@ -299,7 +280,6 @@ export function initDetailPage(currentUser) {
 
         ulasanEmptyEl?.classList.add('hidden');
         ulasanLoadMoreBtn?.classList.add('hidden');
-        ulasanEndEl?.classList.add('hidden');
         ulasanLoadingEl?.classList.remove('hidden');
         ulasanLoadingEl?.classList.add('flex');
 
@@ -344,9 +324,6 @@ export function initDetailPage(currentUser) {
                 ulasanEmptyEl?.classList.remove('hidden');
             } else if (ulasanState.hasMore) {
                 ulasanLoadMoreBtn?.classList.remove('hidden');
-            } else {
-                ulasanEndEl?.classList.remove('hidden');
-                if (ulasanEndEl) ulasanEndEl.textContent = `${ulasanState.total} dari ${ulasanState.total} ulasan ditampilkan`;
             }
         } catch {
             if (seq === ulasanState.seq) {
@@ -606,12 +583,11 @@ export function initDetailPage(currentUser) {
             document.title = `${g.nama_usaha} — petaRasa`;
             document.getElementById('detail-foto').src = g.foto_url || '/images/petarasa-logo.png';
             document.getElementById('detail-foto').alt = g.nama_usaha;
-            document.getElementById('detail-status-kelayakan').textContent = g.status_kelayakan;
 
             const openBadge = document.getElementById('detail-open-badge');
             if (openBadge) {
                 openBadge.textContent = g.is_buka ? 'SEDANG BUKA' : 'SEDANG TUTUP';
-                openBadge.className = `neo-badge absolute top-3 right-3 ${
+                openBadge.className = `neo-badge absolute top-2.5 right-2.5 ${
                     g.is_buka ? 'bg-green-100 text-green-900' : 'bg-red-100 text-red-900'
                 }`;
             }

@@ -72,9 +72,6 @@
                     <button type="button" id="btn-admin-load-more" class="hidden neo-btn neo-btn-outline">
                         Muat Lainnya
                     </button>
-                    <p id="admin-owner-end" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
-                        Seluruh data ditampilkan
-                    </p>
                 </div>
             </div>
         </section>

@@ -104,9 +104,6 @@
                     <button type="button" id="btn-kelola-load-more-menu" class="hidden neo-btn neo-btn-outline">
                         Muat Lainnya
                     </button>
-                    <p id="kelola-menu-end" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
-                        Seluruh menu ditampilkan
-                    </p>
                 </div>
             </div>
         </section>
@@ -271,9 +268,6 @@
                     <button type="button" id="btn-owner-load-more-ulasan" class="hidden neo-btn neo-btn-outline">
                         Muat Lainnya
                     </button>
-                    <p id="owner-ulasan-end" class="hidden font-mono text-[11px] font-bold uppercase text-neo-muted">
-                        Seluruh ulasan ditampilkan
-                    </p>
                 </div>
             </div>
         </div>
