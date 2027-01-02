@@ -16,14 +16,14 @@
         </div>
 
         {{-- Initial Skeleton --}}
-        <div id="detail-skeleton" class="neo-card p-6 space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-                <div class="md:col-span-5 h-56 skeleton-pulse border-2 border-neo-ink"></div>
-                <div class="md:col-span-7 space-y-3">
-                    <div class="h-7 w-2/3 skeleton-pulse"></div>
+        <div id="detail-skeleton" class="neo-card p-4 space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-4 h-44 skeleton-pulse border-2 border-neo-ink"></div>
+                <div class="md:col-span-8 space-y-2.5">
+                    <div class="h-6 w-2/3 skeleton-pulse"></div>
                     <div class="h-4 w-1/2 skeleton-pulse"></div>
                     <div class="h-4 w-full skeleton-pulse"></div>
-                    <div class="h-10 w-1/2 skeleton-pulse"></div>
+                    <div class="h-8 w-1/2 skeleton-pulse"></div>
                 </div>
             </div>
         </div>
@@ -36,41 +36,41 @@
         </div>
 
         {{-- Main Detail Content --}}
-        <div id="detail-content" class="hidden space-y-6">
+        <div id="detail-content" class="hidden space-y-4">
             {{-- Hero Store Profile --}}
             <section class="neo-card overflow-hidden">
                 <div class="grid grid-cols-1 md:grid-cols-12">
-                    <div class="md:col-span-5 relative border-b-2 md:border-b-0 md:border-r-2 border-neo-ink bg-neo-surface min-h-[230px]">
-                        <img id="detail-foto" src="" alt="Foto Gerai" class="w-full h-full max-h-[320px] object-cover">
-                        <span id="detail-status-kelayakan" class="neo-badge bg-neo-mint absolute top-3 left-3">
+                    <div class="md:col-span-4 relative border-b-2 md:border-b-0 md:border-r-2 border-neo-ink bg-neo-surface h-44 sm:h-48 md:h-auto md:max-h-[210px]">
+                        <img id="detail-foto" src="" alt="Foto Gerai" class="w-full h-full object-cover">
+                        <span id="detail-status-kelayakan" class="neo-badge bg-neo-mint absolute top-2.5 left-2.5">
                             -
                         </span>
-                        <span id="detail-open-badge" class="neo-badge absolute top-3 right-3 bg-white">
+                        <span id="detail-open-badge" class="neo-badge absolute top-2.5 right-2.5 bg-white">
                             -
                         </span>
                     </div>
 
-                    <div class="md:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+                    <div class="md:col-span-8 p-4 sm:p-5 flex flex-col justify-between gap-3">
                         <div>
-                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
                                 <span id="detail-kategori" class="neo-badge bg-white">-</span>
                                 <span id="detail-rating-pill" class="neo-badge bg-amber-100">★ 0.0 (0 ulasan)</span>
                             </div>
 
-                            <h1 id="detail-nama" class="text-2xl sm:text-3xl font-black uppercase tracking-tight leading-tight">
+                            <h1 id="detail-nama" class="text-xl sm:text-2xl font-black uppercase tracking-tight leading-tight">
                                 -
                             </h1>
 
-                            <p id="detail-meta" class="font-mono text-xs font-bold text-neo-muted uppercase mt-1.5">
+                            <p id="detail-meta" class="font-mono text-[11px] font-bold text-neo-muted uppercase mt-1">
                                 -
                             </p>
 
-                            <p id="detail-alamat" class="text-sm font-medium mt-3 leading-relaxed">
+                            <p id="detail-alamat" class="text-xs sm:text-sm font-medium mt-2 leading-relaxed">
                                 -
                             </p>
                         </div>
 
-                        <div class="pt-3 border-t-2 border-neo-ink/15 flex items-center justify-between gap-2 text-xs font-mono font-bold">
+                        <div class="pt-2.5 border-t-2 border-neo-ink/15 flex items-center justify-between gap-2 text-xs font-mono font-bold">
                             <span id="detail-jam">Jam Operasional: -</span>
                         </div>
                     </div>
@@ -78,23 +78,23 @@
             </section>
 
             {{-- Mini Location Map (OpenStreetMap + Fallback) --}}
-            <section class="neo-card p-4">
-                <div class="flex items-center justify-between gap-2 mb-2.5">
+            <section class="neo-card p-3 sm:p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-2">
                     <h2 class="font-mono text-xs font-black uppercase tracking-wider">Peta Lokasi</h2>
                     <span id="detail-coords" class="font-mono text-[11px] font-bold text-neo-muted">-</span>
                 </div>
                 <div class="relative">
-                    <div id="detail-map-canvas" class="relative z-0 w-full h-56 border-2 border-neo-ink bg-neo-surface"></div>
+                    <div id="detail-map-canvas" class="relative z-0 w-full h-36 sm:h-40 border-2 border-neo-ink bg-neo-surface"></div>
                     <a id="detail-gmaps-link" href="#" target="_blank" rel="noopener noreferrer"
                        title="Buka Rute di Google Maps" aria-label="Buka Rute di Google Maps"
-                       class="absolute bottom-7 right-3 z-20 w-11 h-11 rounded-full border-2 border-neo-ink bg-white hover:bg-neo-mint shadow-[3px_3px_0_#111111] flex items-center justify-center transition hover:-translate-x-0.5 hover:-translate-y-0.5">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                       class="absolute bottom-6 right-2.5 z-20 w-9 h-9 rounded-full border-2 border-neo-ink bg-white hover:bg-neo-mint shadow-[2px_2px_0_#111111] flex items-center justify-center transition hover:-translate-x-0.5 hover:-translate-y-0.5">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#52B79B" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
                             <circle cx="12" cy="9" r="2.5" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
                         </svg>
                     </a>
                 </div>
-                <div id="detail-map-fallback" class="hidden p-3.5 border-2 border-neo-ink bg-amber-50 text-xs"></div>
+                <div id="detail-map-fallback" class="hidden p-3 border-2 border-neo-ink bg-amber-50 text-xs"></div>
             </section>
 
             {{-- Tabs Card: MENU | ULASAN --}}
