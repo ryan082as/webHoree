@@ -95,14 +95,9 @@
             {{-- Tabs Card: MENU | ULASAN | RAPOR AUDIT --}}
             <section class="neo-card overflow-hidden">
                 <div class="p-4 sm:p-5 border-b-2 border-neo-ink bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 id="detail-tab-title" class="font-mono text-sm font-black uppercase tracking-wider">
-                            Daftar Menu
-                        </h2>
-                        <p id="detail-tab-subtitle" class="text-xs text-neo-muted mt-0.5">
-                            Daftar menu dan harga gerai.
-                        </p>
-                    </div>
+                    <h2 id="detail-tab-title" class="font-mono text-sm font-black uppercase tracking-wider">
+                        Daftar Menu
+                    </h2>
 
                     <div class="inline-flex border-2 border-neo-ink bg-neo-card self-start sm:self-auto" role="tablist">
                         <button type="button" data-tab="menu" role="tab"

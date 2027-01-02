@@ -26,7 +26,6 @@ export function initDetailPage(currentUser) {
     const panelMenu = document.getElementById('panel-menu');
     const panelUlasan = document.getElementById('panel-ulasan');
     const tabTitle = document.getElementById('detail-tab-title');
-    const tabSubtitle = document.getElementById('detail-tab-subtitle');
 
     const menuState = {
         search: '',
@@ -535,10 +534,8 @@ export function initDetailPage(currentUser) {
 
         if (nextTab === 'menu') {
             if (tabTitle) tabTitle.textContent = 'Daftar Menu';
-            if (tabSubtitle) tabSubtitle.textContent = 'Daftar menu dan harga gerai.';
         } else {
             if (tabTitle) tabTitle.textContent = 'Ulasan Pelanggan';
-            if (tabSubtitle) tabSubtitle.textContent = 'Penilaian pelanggan dan tanggapan gerai.';
             if (!ulasanState.initialized) {
                 fetchUlasan({ reset: true });
             }
