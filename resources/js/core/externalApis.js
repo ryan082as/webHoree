@@ -1,23 +1,23 @@
 const WEATHER_CODE_MAP = {
-    0: { label: 'Cerah', icon: '☀', kategori: 'Minuman', saran: 'Rekomendasi kategori: Minuman.' },
-    1: { label: 'Cerah Berawan', icon: '🌤', kategori: 'Minuman', saran: 'Rekomendasi kategori: Minuman.' },
-    2: { label: 'Berawan', icon: '⛅', kategori: 'Makanan & Minuman', saran: 'Rekomendasi kategori: Makanan & Minuman.' },
-    3: { label: 'Mendung', icon: '☁', kategori: 'Makanan & Minuman', saran: 'Rekomendasi kategori: Makanan & Minuman.' },
-    45: { label: 'Berkabut', icon: '🌫', kategori: 'Makanan', saran: 'Suhu sejuk; direkomendasikan hidangan berkuah hangat.' },
-    51: { label: 'Gerimis Ringan', icon: '🌦', kategori: 'Makanan', saran: 'Kondisi gerimis; direkomendasikan kategori Makanan.' },
-    61: { label: 'Hujan Ringan', icon: '🌧', kategori: 'Makanan', saran: 'Kondisi hujan; direkomendasikan hidangan berkuah hangat.' },
-    63: { label: 'Hujan Sedang', icon: '🌧', kategori: 'Makanan', saran: 'Kondisi hujan; direkomendasikan kategori Makanan.' },
-    65: { label: 'Hujan Lebat', icon: '⛈', kategori: 'Makanan', saran: 'Kondisi hujan lebat; tersedia layanan pesan antar.' },
-    80: { label: 'Hujan Lokal', icon: '🌦', kategori: 'Makanan', saran: 'Kondisi hujan; direkomendasikan hidangan berkuah hangat.' },
-    95: { label: 'Hujan Petir', icon: '⛈', kategori: 'Makanan', saran: 'Kondisi hujan petir; tersedia layanan pesan antar.' },
+    0: { label: 'Cerah', icon: '☀' },
+    1: { label: 'Cerah Berawan', icon: '🌤' },
+    2: { label: 'Berawan', icon: '⛅' },
+    3: { label: 'Mendung', icon: '☁' },
+    45: { label: 'Berkabut', icon: '🌫' },
+    51: { label: 'Gerimis Ringan', icon: '🌦' },
+    61: { label: 'Hujan Ringan', icon: '🌧' },
+    63: { label: 'Hujan Sedang', icon: '🌧' },
+    65: { label: 'Hujan Lebat', icon: '⛈' },
+    80: { label: 'Hujan Lokal', icon: '🌦' },
+    95: { label: 'Hujan Petir', icon: '⛈' },
 };
 
 function interpretWeatherCode(code) {
     if (WEATHER_CODE_MAP[code]) return WEATHER_CODE_MAP[code];
     if (code >= 51 && code <= 99) {
-        return { label: 'Hujan', icon: '🌧', kategori: 'Makanan', saran: 'Kondisi hujan; direkomendasikan kategori Makanan.' };
+        return { label: 'Hujan', icon: '🌧' };
     }
-    return { label: 'Berawan', icon: '⛅', kategori: 'Makanan & Minuman', saran: 'Katalog kuliner UMKM sekitar Kampus UMM.' };
+    return { label: 'Berawan', icon: '⛅' };
 }
 
 /**
@@ -44,8 +44,6 @@ export async function fetchMalangWeather() {
             temperature: temp,
             label: info.label,
             icon: info.icon,
-            kategori: info.kategori,
-            saran: info.saran,
         };
     } catch {
         return {
@@ -53,8 +51,6 @@ export async function fetchMalangWeather() {
             temperature: null,
             label: 'Tidak Tersedia',
             icon: '🍽',
-            kategori: 'Makanan',
-            saran: 'Data cuaca tidak tersedia. Katalog kuliner tetap dapat diakses.',
         };
     } finally {
         clearTimeout(timer);
