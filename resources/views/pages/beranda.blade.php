@@ -32,7 +32,8 @@
                 <label for="search-gerai" class="sr-only">Cari gerai kuliner</label>
                 <input
                     id="search-gerai"
-                    type="search"
+                    type="text"
+                    inputmode="search"
                     placeholder="Cari gerai, pemilik, atau lokasi..."
                     class="neo-input pr-10"
                     autocomplete="off"
