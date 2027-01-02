@@ -73,7 +73,6 @@ export function initBerandaPage() {
         const ratingVal = Number(item.rating_rata_rata || 0);
         const ratingNum = ratingVal.toFixed(1);
         const ulasanCount = Number(item.jumlah_ulasan || 0);
-        const skorUlasan = ulasanCount > 0 ? Math.round(ratingVal * 20) : 0;
         const menuCount = Number(item.jumlah_menu || 0);
         const fotoUrl = escapeHTML(item.foto_url || '/images/petarasa-logo.png');
 
@@ -88,7 +87,7 @@ export function initBerandaPage() {
                             ${statusText}
                         </span>
                         <span class="neo-badge bg-neo-mint absolute top-2.5 left-2.5">
-                            Skor ${escapeHTML(skorUlasan)}
+                            ★ ${escapeHTML(ratingNum)}
                         </span>
                     </a>
 
