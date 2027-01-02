@@ -38,13 +38,13 @@
                 </button>
             </div>
 
-            {{-- View Mode Toggle: Grid / Peta (External API #2: Leaflet OSM) --}}
+            {{-- View Mode Toggle: Toko / Map (External API #2: Leaflet OSM) --}}
             <div class="inline-flex border-2 border-neo-ink bg-neo-card shrink-0 self-end sm:self-auto" role="group" aria-label="Mode tampilan">
                 <button type="button" id="btn-view-grid" class="font-mono text-xs font-black uppercase px-3 py-2 bg-neo-mint border-r-2 border-neo-ink cursor-pointer">
-                    Grid
+                    Toko
                 </button>
                 <button type="button" id="btn-view-map" class="font-mono text-xs font-extrabold uppercase px-3 py-2 bg-neo-card hover:bg-white cursor-pointer">
-                    Peta
+                    Map
                 </button>
             </div>
         </div>
