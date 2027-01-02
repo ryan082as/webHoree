@@ -407,27 +407,12 @@ export function initBerandaPage() {
     fetchMalangWeather().then((weather) => {
         const iconEl = document.getElementById('weather-icon');
         const titleEl = document.getElementById('weather-title');
-        const subEl = document.getElementById('weather-subtitle');
-        const ctaBtn = document.getElementById('weather-cta-btn');
 
         if (iconEl) iconEl.textContent = weather.icon;
         if (titleEl) {
             titleEl.textContent = weather.ok
                 ? `Cuaca Hari Ini: ${weather.temperature}°C • ${weather.label}`
                 : 'Cuaca Hari Ini';
-        }
-        if (subEl) subEl.textContent = weather.saran;
-
-        if (ctaBtn) {
-            ctaBtn.textContent = `Filter: ${weather.kategori}`;
-            ctaBtn.classList.remove('hidden');
-            ctaBtn.onclick = () => {
-                state.kategori = weather.kategori;
-                categoryContainer?.querySelectorAll('[data-kategori]').forEach((btn) => {
-                    btn.classList.toggle('neo-chip-active', btn.dataset.kategori === weather.kategori);
-                });
-                applyFilterChange();
-            };
         }
     });
 

@@ -4,24 +4,14 @@
 @section('page', 'beranda')
 
 @section('content')
-    {{-- External API #1: Malang Weather & Smart Culinary Recommendation Banner (Open-Meteo + Fallback) --}}
-    <section id="weather-banner" class="neo-card-sm p-3.5 sm:p-4 mb-6 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-            <span id="weather-icon" class="w-10 h-10 flex items-center justify-center border-2 border-neo-ink bg-neo-mint text-lg font-black shrink-0">
-                &#9728;
-            </span>
-            <div>
-                <p id="weather-title" class="font-mono text-xs font-black uppercase tracking-wide">
-                    Cuaca Hari Ini
-                </p>
-                <p id="weather-subtitle" class="text-xs text-neo-muted mt-0.5">
-                    Memuat data cuaca.
-                </p>
-            </div>
-        </div>
-        <button type="button" id="weather-cta-btn" class="hidden neo-btn neo-btn-primary shrink-0">
-            Lihat Rekomendasi
-        </button>
+    {{-- External API #1: Malang Weather Banner (Open-Meteo + Fallback) --}}
+    <section id="weather-banner" class="neo-card-sm p-3.5 sm:p-4 mb-6 bg-white flex items-center gap-3">
+        <span id="weather-icon" class="w-10 h-10 flex items-center justify-center border-2 border-neo-ink bg-neo-mint text-lg font-black shrink-0">
+            &#9728;
+        </span>
+        <p id="weather-title" class="font-mono text-xs font-black uppercase tracking-wide">
+            Cuaca Hari Ini
+        </p>
     </section>
 
     {{-- Catalog Toolbar: Search, View Switcher, Category/Open Chips & Sort --}}
